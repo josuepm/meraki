@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Meraki Control · Registradora, Citas y Personal</title>
-  <link id="meraki-favicon" rel="icon" type="image/png" href="logo.png" />
+  <link id="meraki-favicon" rel="icon" type="image/svg+xml" href="" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,34 +26,34 @@
   <!-- Notificación flotante no bloqueante -->
   <div id="toast-box" class="fixed bottom-4 right-4 z-50 hidden max-w-sm rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold shadow-2xl border transition-all"></div>
 
-  <!-- Barra superior de estado y acceso rápido -->
+  <!-- Barra superior limpia de Meraki Studio -->
   <header class="sticky top-0 z-40 bg-stone-900 text-stone-100 border-b border-stone-800 shadow-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <!-- Logo oficial de Meraki Studio (toma logo.png del mismo folder con fallback SVG limpio) -->
-        <div class="w-11 h-11 rounded-2xl bg-white/95 border border-stone-700 overflow-hidden flex items-center justify-center shadow-inner shrink-0 p-1">
-          <img id="meraki-header-logo" src="logo.png" alt="Logo Meraki Studio"
-               class="w-full h-full object-contain"
-               onerror="this.onerror=null; this.src=MERAKI_FALLBACK_LOGO;" />
+        <!-- Logo oficial embebido de Meraki Studio con soporte de override en vivo -->
+        <div class="w-11 h-11 rounded-2xl bg-emerald-950 border border-amber-400/40 overflow-hidden flex items-center justify-center shadow-inner shrink-0">
+          <img id="meraki-header-logo" src="" alt="Logo Meraki Studio"
+               class="w-full h-full object-cover" />
         </div>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 id="header-business-name" class="text-base sm:text-lg font-extrabold tracking-tight text-white">
-              Meraki Studio
-            </h1>
-            <span id="sheets-status-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              Google Sheets Conectado
-            </span>
-          </div>
-          <p class="text-[11px] text-stone-400">
-            Sistema Portátil · Citas, Checador y Caja
-          </p>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <h1 id="header-business-name" class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+            Meraki Studio
+          </h1>
+          <span id="sheets-status-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Google Sheets
+          </span>
         </div>
       </div>
 
-      <!-- Indicador de sesión activa y botón de cambio de PIN -->
-      <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Indicador de sesión activa, modo Demo/Vivo y acceso rápido -->
+      <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+        <button type="button" id="btn-toggle-mode" onclick="alternarModoDemoVivo()"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer shadow-xs"
+                title="Cambiar entre modo Vivo (datos reales en blanco/limpios) y Demo (datos de prueba)">
+          ● Modo: Vivo
+        </button>
+
         <div id="active-user-pill" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-stone-800 border border-stone-700 text-xs">
           <span class="w-2 h-2 rounded-full bg-amber-400"></span>
           <span id="active-user-name" class="font-bold text-white">Usuario</span>
@@ -79,12 +79,11 @@
       <!-- Panel izquierdo: Teclado PIN táctil -->
       <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-stone-200/90">
         <div class="text-center mb-5">
-          <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-stone-50 border border-stone-200 p-1.5 flex items-center justify-center shadow-xs">
-            <img src="logo.png" alt="Meraki Studio" class="w-full h-full object-contain"
-                 onerror="this.onerror=null; this.src=MERAKI_FALLBACK_LOGO;" />
+          <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-emerald-950 border border-amber-400/40 overflow-hidden flex items-center justify-center shadow-sm">
+            <img id="meraki-login-logo" src="" alt="Meraki Studio" class="w-full h-full object-cover" />
           </div>
           <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wider mb-1.5">
-            Acceso Rápido por PIN
+            Acceso por PIN
           </span>
           <h2 class="text-2xl font-extrabold text-stone-900">Ingresa tu PIN</h2>
           <p class="text-xs sm:text-sm text-stone-500 mt-1">
@@ -119,32 +118,23 @@
         </div>
       </div>
 
-      <!-- Panel derecho: Equipo configurado (SIN mostrar PINs) -->
+      <!-- Panel derecho: Equipo configurado -->
       <div class="lg:col-span-6 space-y-4">
         <div class="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm space-y-3">
-          <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold uppercase">
-            Equipo Meraki Studio
-          </span>
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold uppercase">
+              Equipo Meraki Studio
+            </span>
+            <button type="button" onclick="alternarModoDemoVivo()" class="text-xs font-extrabold text-emerald-700 hover:underline cursor-pointer">
+              Cambiar Demo / Vivo ⇄
+            </button>
+          </div>
           <h3 class="text-lg font-extrabold text-stone-900">Personal Activo</h3>
           <p class="text-xs text-stone-600 leading-relaxed">
-            Ingresa tu PIN personal en el teclado para abrir tu espacio de trabajo. Cada especialista ve su flujo de citas en tiempo real y envía los servicios terminados directo a caja.
+            Ingresa tu PIN personal en el teclado para abrir tu espacio de trabajo. Cada especialista ve sus citas en tiempo real y envía los servicios terminados directo a caja.
           </p>
 
           <div id="demo-pins-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2"></div>
-        </div>
-
-        <div class="bg-stone-900 text-stone-200 rounded-3xl p-5 border border-stone-800 text-xs space-y-2">
-          <div class="flex items-center justify-between">
-            <p class="font-extrabold text-amber-400 uppercase tracking-wider">Base de Datos Conectada (Google Sheets)</p>
-            <a href="https://docs.google.com/spreadsheets/d/1y6xm0uutO5NG6ylmQJ2Kc6eYQlAAZmznuIxQG22E_BE/edit?usp=sharing"
-               target="_blank" rel="noopener noreferrer"
-               class="text-emerald-300 hover:underline font-bold">
-              Abrir Hoja ↗
-            </a>
-          </div>
-          <p class="text-stone-300 leading-relaxed">
-            Los servicios, precios, citas con teléfono/correo y cobros se sincronizan automáticamente con la base de datos de Meraki Studio manteniendo la información existente.
-          </p>
         </div>
       </div>
     </div>
@@ -156,15 +146,15 @@
     <!-- Barra de navegación de módulos permitidos para el usuario activo -->
     <nav id="role-nav-tabs" class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-2xl border border-stone-200 shadow-xs"></nav>
 
-    <!-- MÓDULO A: VISTA DE ESPECIALISTA (Feed en tiempo real sin precios + Nueva Cita sin adelanto + Mis Ganancias) -->
+    <!-- MÓDULO A: VISTA DE ESPECIALISTA -->
     <section id="mod-especialista" class="hidden space-y-5">
       <div id="esp-admin-switcher" class="hidden bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span class="font-extrabold text-amber-950">Modo Supervisión: Viendo feed de citas y ganancias de:</span>
+        <span class="font-extrabold text-amber-950">Supervisión de feed y ganancias de:</span>
         <select id="esp-switcher-select" onchange="renderizarVistaEspecialista()" class="rounded-xl border border-amber-300 bg-white px-3 py-1.5 font-bold text-stone-900 outline-none"></select>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Columna izquierda: Feed en vivo de citas por atender (SIN precios ni bloques extra abajo) -->
+        <!-- Columna izquierda: Feed en vivo de citas por atender -->
         <div class="lg:col-span-7 space-y-4">
           <div class="bg-white rounded-3xl p-5 border border-stone-200 shadow-xs space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -188,13 +178,13 @@
           </div>
         </div>
 
-        <!-- Columna derecha: Transparencia en "Mis Ganancias" + Estado de Checador -->
+        <!-- Columna derecha: Mis Ganancias y Estado de Checador -->
         <div class="lg:col-span-5 space-y-4">
           <div class="bg-gradient-to-br from-stone-900 via-stone-800 to-emerald-950 text-white rounded-3xl p-5 sm:p-6 shadow-lg border border-stone-700 space-y-4">
             <div class="flex items-center justify-between">
               <div>
                 <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
-                  Transparencia Total
+                  Resumen de Ingresos
                 </span>
                 <h2 class="text-xl font-extrabold mt-0.5">Mis Ganancias</h2>
               </div>
@@ -206,7 +196,7 @@
             <!-- Ganancia de HOY -->
             <div class="bg-white/10 rounded-2xl p-4 border border-white/10 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-stone-300 uppercase">Ganancia de Hoy (Cobrado en Caja)</span>
+                <span class="text-xs font-bold text-stone-300 uppercase">Ganancia de Hoy</span>
                 <span id="esp-ganancia-hoy-total" class="text-2xl font-extrabold text-emerald-300">$0.00</span>
               </div>
               <div class="grid grid-cols-2 gap-2 pt-1 text-xs border-t border-white/10">
@@ -215,16 +205,16 @@
                   <strong id="esp-ganancia-hoy-base" class="text-white">$0.00</strong>
                 </div>
                 <div>
-                  <span class="text-stone-400 block">Propinas (100% tuyas):</span>
+                  <span class="text-stone-400 block">Propinas:</span>
                   <strong id="esp-ganancia-hoy-propinas" class="text-amber-300">$0.00</strong>
                 </div>
               </div>
             </div>
 
-            <!-- Ganancia de la SEMANA (Corte al Viernes) -->
+            <!-- Ganancia de la SEMANA (Corte Semanal · Viernes) -->
             <div class="bg-white/10 rounded-2xl p-4 border border-white/10 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-stone-300 uppercase">Acumulado Semanal (Viernes)</span>
+                <span class="text-xs font-bold text-stone-300 uppercase">Corte Semanal · Viernes</span>
                 <span id="esp-ganancia-sem-total" class="text-2xl font-extrabold text-amber-300">$0.00</span>
               </div>
               <div class="grid grid-cols-2 gap-2 pt-1 text-xs border-t border-white/10">
@@ -238,7 +228,7 @@
                 </div>
               </div>
               <p class="text-[11px] text-stone-300 pt-1">
-                * Solo refleja servicios ya cobrados en caja. Servicios enviados pero aún pendientes de cobro: <strong id="esp-pendientes-cobro-count" class="text-white">0</strong>.
+                Servicios enviados pendientes de cobro: <strong id="esp-pendientes-cobro-count" class="text-white">0</strong>.
               </p>
             </div>
 
@@ -263,7 +253,7 @@
       <!-- Resumen rápido de caja del día -->
       <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
         <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-xs">
-          <p class="text-[11px] font-extrabold uppercase text-stone-500">Por Cobrar (Terminados)</p>
+          <p class="text-[11px] font-extrabold uppercase text-stone-500">Por Cobrar</p>
           <p id="caja-kpi-cola" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
         </div>
         <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-xs">
@@ -275,7 +265,7 @@
           <p id="caja-kpi-digital" class="text-2xl font-extrabold text-blue-700 mt-1">$0.00</p>
         </div>
         <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-xs">
-          <p class="text-[11px] font-extrabold uppercase text-stone-500">Propinas Recaudadas Hoy</p>
+          <p class="text-[11px] font-extrabold uppercase text-stone-500">Propinas Hoy</p>
           <p id="caja-kpi-propinas" class="text-2xl font-extrabold text-purple-700 mt-1">$0.00</p>
         </div>
         <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-xs col-span-2 lg:col-span-1">
@@ -285,17 +275,15 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Columna izquierda: Cola de trabajos terminados listos para cobrar -->
+        <!-- Columna izquierda: Cola de trabajos terminados listos para cobrar o cancelar si no están pagados -->
         <div class="lg:col-span-5 bg-white rounded-3xl p-5 border border-stone-200 shadow-xs space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">
-                Directo a Caja
-              </span>
-              <h2 class="text-lg font-extrabold text-stone-900 mt-1">Listos para Cobrar</h2>
+              <h2 class="text-lg font-extrabold text-stone-900">Cola de Cobro</h2>
+              <p class="text-xs text-stone-500">Cobra servicios terminados, cancela cargos no pagados o registra cobro directo.</p>
             </div>
             <button type="button" onclick="abrirModalCobroDirecto()"
-                    class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer">
+                    class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
               + Cobro Directo
             </button>
           </div>
@@ -303,14 +291,15 @@
           <div id="caja-cola-cobro" class="space-y-3"></div>
         </div>
 
-        <!-- Columna derecha: Calendario Visual de Citas + Salidas de Caja -->
+        <!-- Columna derecha: Calendario global de citas y salidas de caja -->
         <div class="lg:col-span-7 space-y-5">
-          <!-- Calendario Visual Interactivo -->
           <div class="bg-white rounded-3xl p-5 border border-stone-200 shadow-xs space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 class="text-lg font-extrabold text-stone-900">Calendario de Citas Agendadas</h2>
-                <p class="text-xs text-stone-500">Selecciona un día para ver citas, registrar pagos parciales (adelantos) o reagendar.</p>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+                  Agenda Visual
+                </span>
+                <h3 class="text-lg font-extrabold text-stone-900 mt-1">Calendario de Citas</h3>
               </div>
               <button type="button" onclick="abrirModalNuevaCita()"
                       class="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold transition cursor-pointer">
@@ -318,48 +307,38 @@
               </button>
             </div>
 
-            <!-- Calendario mensual visual -->
-            <div id="caja-calendario-widget" class="bg-stone-50 rounded-2xl p-3.5 border border-stone-200"></div>
-
-            <!-- Lista de citas del día seleccionado -->
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <h3 id="caja-dia-seleccionado-label" class="text-xs font-extrabold uppercase tracking-wider text-stone-600">Citas del Día</h3>
-                <button type="button" onclick="seleccionarFechaCalendario('todas')" class="text-xs font-bold text-emerald-700 hover:underline cursor-pointer">
-                  Ver todas las pendientes
-                </button>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+              <div id="caja-calendario-widget" class="md:col-span-5 bg-stone-50 rounded-2xl p-3.5 border border-stone-200"></div>
+              <div class="md:col-span-7 space-y-2">
+                <h4 id="caja-dia-seleccionado-label" class="text-xs font-extrabold uppercase tracking-wider text-stone-600">Citas del Día</h4>
+                <div id="caja-citas-globales" class="space-y-2"></div>
               </div>
-              <div id="caja-citas-globales" class="space-y-2.5"></div>
             </div>
           </div>
 
-          <!-- Salidas de dinero / Gastos operativos -->
+          <!-- Salida de efectivo / Gasto rápido de caja -->
           <div class="bg-white rounded-3xl p-5 border border-stone-200 shadow-xs space-y-3">
-            <div>
-              <h3 class="text-base font-extrabold text-stone-900">Salidas de Caja / Gastos</h3>
-              <p class="text-xs text-stone-500">Insumos, agua, limpieza o vales pagados desde el cajón.</p>
-            </div>
-            <form onsubmit="registrarGastoCaja(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-              <input type="text" id="gasto-concepto" required placeholder="Concepto (ej. Toallas / Café)"
-                     class="sm:col-span-6 rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-xs sm:text-sm outline-none focus:border-emerald-600" />
+            <h3 class="text-base font-extrabold text-stone-900">Salida de Efectivo / Gasto de Caja</h3>
+            <form onsubmit="registrarGastoCaja(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <input type="text" id="gasto-concepto" required placeholder="Concepto (ej. Insumos, Hielo, Limpieza)"
+                     class="sm:col-span-7 rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-xs font-semibold outline-none focus:border-emerald-600" />
               <input type="number" id="gasto-monto" required min="1" step="any" placeholder="Monto MXN"
-                     class="sm:col-span-3 rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-xs sm:text-sm outline-none focus:border-emerald-600" />
-              <button type="submit"
-                      class="sm:col-span-3 py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition cursor-pointer">
-                Registrar Salida
+                     class="sm:col-span-3 rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-xs font-semibold outline-none focus:border-emerald-600" />
+              <button type="submit" class="sm:col-span-2 py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold cursor-pointer">
+                Registrar
               </button>
             </form>
-            <div id="caja-gastos-list" class="space-y-1.5 text-xs pt-1"></div>
+            <div id="caja-gastos-list" class="space-y-1.5 text-xs"></div>
           </div>
         </div>
       </div>
 
-      <!-- Últimos tickets cobrados hoy -->
+      <!-- Tickets cobrados hoy y reversos/devoluciones con PIN de Manager -->
       <div class="bg-white rounded-3xl p-5 border border-stone-200 shadow-xs space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-base font-extrabold text-stone-900">Tickets Cobrados Hoy</h3>
-            <span class="text-xs text-stone-500">Historial de pagos liquidados del día</span>
+            <span class="text-xs text-stone-500">Reversos y devoluciones requieren PIN de Manager o Admin.</span>
           </div>
           <button type="button" onclick="generarCorteZDiario()"
                   class="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-300 text-xs font-extrabold cursor-pointer">
@@ -367,16 +346,17 @@
           </button>
         </div>
         <div id="caja-tickets-hoy" class="overflow-x-auto"></div>
+        <div id="caja-reversos-log" class="space-y-1.5 text-xs pt-2"></div>
       </div>
     </section>
 
-    <!-- MÓDULO C: DASHBOARD CONTABLE, CALENDARIO Y CORTE SEMANAL DE NÓMINA (Manager / Admin) -->
+    <!-- MÓDULO C: DASHBOARD CONTABLE, CALENDARIO Y CORTE SEMANAL · VIERNES -->
     <section id="mod-dashboard" class="hidden space-y-5">
       <!-- Filtros de fechas -->
       <div class="bg-white rounded-3xl p-5 border border-stone-200 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-800 bg-blue-100 px-2.5 py-0.5 rounded-full">
-            Control Financiero y Fiscal
+            Control Financiero
           </span>
           <h2 class="text-xl font-extrabold text-stone-900 mt-1">Dashboard de Ingresos, Agenda y Nómina</h2>
         </div>
@@ -393,7 +373,7 @@
           </div>
           <button type="button" onclick="exportarReporteContableCSV()"
                   class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
-            ⬇ Exportar Contabilidad CSV
+            ⬇ Exportar CSV
           </button>
         </div>
       </div>
@@ -403,7 +383,7 @@
         <div class="bg-white rounded-3xl p-5 border border-stone-200 shadow-xs">
           <p class="text-[11px] font-extrabold uppercase text-stone-500">Ingresos Totales del Periodo</p>
           <p id="dash-total-ingresos" class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1">$0.00</p>
-          <p class="text-xs text-stone-500 mt-1">Servicios + adelantos (sin propinas)</p>
+          <p class="text-xs text-stone-500 mt-1">Servicios netos (sin propinas)</p>
         </div>
 
         <div class="bg-white rounded-3xl p-5 border border-emerald-200 shadow-xs">
@@ -421,18 +401,18 @@
         <div class="bg-white rounded-3xl p-5 border border-amber-200 shadow-xs">
           <p class="text-[11px] font-extrabold uppercase text-amber-700">Utilidad Neta Estimada</p>
           <p id="dash-utilidad-neta" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">$0.00</p>
-          <p class="text-xs text-stone-500 mt-1">Ingresos menos nómina y gastos</p>
+          <p class="text-xs text-stone-500 mt-1">Ingresos menos nómina base y gastos</p>
         </div>
       </div>
 
-      <!-- Calendario visible también para Manager -->
+      <!-- Calendario visible para Manager / Admin -->
       <div class="bg-white rounded-3xl p-5 border border-stone-200 shadow-xs space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
               Agenda General
             </span>
-            <h3 class="text-lg font-extrabold text-stone-900 mt-1">Calendario de Citas del Estudio</h3>
+            <h3 class="text-lg font-extrabold text-stone-900 mt-1">Calendario de Citas</h3>
           </div>
           <button type="button" onclick="abrirModalNuevaCita()"
                   class="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold transition cursor-pointer">
@@ -448,7 +428,7 @@
         </div>
       </div>
 
-      <!-- Desglose por método de pago + Corte semanal de viernes por empleado -->
+      <!-- Desglose por método de pago + Corte Semanal · Viernes -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <div class="lg:col-span-4 bg-white rounded-3xl p-5 border border-stone-200 shadow-xs space-y-3">
           <h3 class="text-base font-extrabold text-stone-900">Desglose por Método de Pago</h3>
@@ -459,13 +439,17 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="text-[11px] font-extrabold uppercase tracking-wider text-purple-700 bg-purple-100 px-2.5 py-0.5 rounded-full">
-                Corte Semanal (Viernes)
+                Corte Semanal · Viernes
               </span>
               <h3 class="text-lg font-extrabold text-stone-900 mt-1">Pago Bancario a Personal</h3>
               <p class="text-xs text-stone-500">
-                Monto exacto a transferir (comisión/sueldo + propinas cobradas) y control de confirmación bancaria.
+                Monto a transferir (comisión, hora o día + propinas cobradas) y control de confirmación.
               </p>
             </div>
+            <button type="button" onclick="sincronizarCorteViernesSheets()"
+                    class="px-3.5 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-extrabold cursor-pointer">
+              ↻ Registrar Corte en Sheets
+            </button>
           </div>
 
           <div id="dash-nomina-list" class="space-y-3"></div>
@@ -473,7 +457,7 @@
       </div>
     </section>
 
-    <!-- MÓDULO D: ADMINISTRACIÓN (Manager: Personal, Tareas asignadas, Asistencia Verde/Rojo, Servicios y Sincronización Sheets) -->
+    <!-- MÓDULO D: ADMINISTRACIÓN -->
     <section id="mod-admin" class="hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <!-- Gestión de Personal, Tareas y Esquemas de Pago -->
@@ -482,7 +466,7 @@
             <div>
               <h2 class="text-lg font-extrabold text-stone-900">Equipo, Tareas Asignadas y Asistencia</h2>
               <p class="text-xs text-stone-500">
-                Crea o edita usuarios, asigna qué servicios/tareas realiza cada quien y controla su entrada (verde) o salida (rojo).
+                Crea o edita usuarios, asigna servicios/tareas y controla su entrada (verde) o salida (rojo).
               </p>
             </div>
             <button type="button" onclick="limpiarFormEmpleado()" class="text-xs font-bold text-emerald-700 hover:underline cursor-pointer">
@@ -514,7 +498,7 @@
               </div>
               <div class="sm:col-span-2">
                 <label class="block text-[11px] font-bold text-stone-600 mb-1">Esquema</label>
-                <select id="emp-esquema" class="w-full rounded-xl border border-stone-300 bg-white px-2 py-2 text-xs font-semibold outline-none">
+                <select id="emp-esquema" class="w-full rounded-xl border border-stone-300 bg-white px-2.5 py-2 text-xs font-semibold outline-none">
                   <option value="porcentaje">% Comisión</option>
                   <option value="dia">Fijo Día ($)</option>
                   <option value="hora">Fijo Hora ($)</option>
@@ -527,11 +511,11 @@
               </div>
             </div>
 
-            <!-- Selección de tareas / servicios asignados al especialista -->
+            <!-- Selección de tareas / servicios asignados -->
             <div class="space-y-1.5">
               <div class="flex items-center justify-between">
                 <label class="text-[11px] font-extrabold uppercase tracking-wider text-stone-700">
-                  Tareas / Servicios Asignados a este Usuario:
+                  Tareas / Servicios Asignados:
                 </label>
                 <div class="flex gap-2 text-[11px]">
                   <button type="button" onclick="seleccionarTodasTareasEmp(true)" class="font-bold text-emerald-700 hover:underline cursor-pointer">Marcar todas</button>
@@ -543,17 +527,17 @@
             </div>
 
             <button type="submit" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-extrabold cursor-pointer">
-              ✓ Guardar Usuario y Tareas Asignadas
+              ✓ Guardar Usuario y Tareas
             </button>
           </form>
 
           <div id="admin-empleados-list" class="space-y-2.5"></div>
         </div>
 
-        <!-- Configuración del Negocio, CoDi, Google Sheets y Respaldo Portátil -->
+        <!-- Configuración del Negocio, Logo, CoDi, Google Sheets, Píxel y Modo Demo/Vivo -->
         <div class="lg:col-span-5 space-y-5">
           <div class="bg-white rounded-3xl p-5 border border-stone-200 shadow-xs space-y-3">
-            <h3 class="text-base font-extrabold text-stone-900">Configuración de Caja, CoDi® y Google Sheets</h3>
+            <h3 class="text-base font-extrabold text-stone-900">Configuración, Logo y Google Sheets</h3>
             <form onsubmit="guardarConfiguracionNegocio(event)" class="space-y-3 text-xs">
               <div>
                 <label class="block font-bold text-stone-700 mb-1">Nombre del Negocio</label>
@@ -568,25 +552,76 @@
                 <input type="text" id="cfg-codi-clabe" placeholder="Ej. 012180001234567890 · MERAKI STUDIO" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 font-semibold outline-none" />
               </div>
               <div>
-                <label class="block font-bold text-stone-700 mb-1">URL Web App Google Apps Script (Base de Datos)</label>
+                <label class="block font-bold text-stone-700 mb-1">Logo Personalizado (URL o Data URI opcional)</label>
+                <input type="text" id="cfg-custom-logo" placeholder="Vacío usa el monograma oficial de Meraki Studio" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 font-semibold outline-none" />
+              </div>
+              <div>
+                <label class="block font-bold text-stone-700 mb-1">URL Web App Google Apps Script</label>
                 <input type="url" id="cfg-sheets-webhook" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 font-semibold outline-none" />
                 <p class="text-[11px] text-stone-500 mt-1">
-                  Conectado a la hoja de Meraki Studio para enviar citas (nombre, teléfono, correo) y cobros sin sobrescribir los datos existentes.
+                  Hoja de cálculo: <a href="https://docs.google.com/spreadsheets/d/1y6xm0uutO5NG6ylmQJ2Kc6eYQlAAZmznuIxQG22E_BE/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-bold underline">Abrir hoja Meraki Studio</a>.
                 </p>
               </div>
-              <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold cursor-pointer">
-                Guardar Configuración
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                <button type="submit" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold cursor-pointer">
+                  Guardar Configuración
+                </button>
+                <button type="button" onclick="sincronizarTodoConBaseDatos()" class="py-2.5 px-3 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-300 font-extrabold cursor-pointer">
+                  ↻ Sincronizar Sheets
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Bloque de Píxel de Seguimiento -->
+          <div class="bg-white rounded-3xl p-5 border border-stone-200 shadow-xs space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-stone-900">Bloque de Píxel</h3>
+                <p class="text-xs text-stone-500">ID o código de píxel de seguimiento.</p>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-extrabold text-stone-700 cursor-pointer">
+                <input type="checkbox" id="pixel-activo" class="rounded text-emerald-600" />
+                <span>Activo</span>
+              </label>
+            </div>
+            <form onsubmit="guardarBloquePixel(event)" class="space-y-2.5 text-xs">
+              <div>
+                <label class="block font-bold text-stone-700 mb-1">ID de Píxel</label>
+                <input type="text" id="pixel-id-input" placeholder="Ej. 123456789012345 o G-XXXXXXXXXX"
+                       class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 font-semibold outline-none" />
+              </div>
+              <div>
+                <label class="block font-bold text-stone-700 mb-1">Código / Snippet del Píxel</label>
+                <textarea id="pixel-code-input" rows="3" placeholder="<!-- Pega aquí tu etiqueta o snippet de píxel -->"
+                          class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 font-mono text-[11px] outline-none"></textarea>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-900 hover:bg-blue-950 text-white font-extrabold cursor-pointer">
+                ✓ Guardar Píxel
               </button>
             </form>
           </div>
 
-          <!-- Respaldo Portátil USB / Dropbox / Drive -->
+          <!-- Modo Demo / Vivo, Limpieza a Cero y Respaldo Portátil -->
           <div class="bg-white rounded-3xl p-5 border border-stone-200 shadow-xs space-y-3">
-            <h3 class="text-base font-extrabold text-stone-900">Sincronización y Respaldo de Archivo</h3>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-extrabold text-stone-900">Modo Demo / Vivo y Respaldo</h3>
+              <span id="admin-modo-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase bg-emerald-100 text-emerald-800">
+                VIVO
+              </span>
+            </div>
             <p class="text-xs text-stone-600 leading-relaxed">
-              Exporta o importa una copia de seguridad en <code class="text-emerald-700 font-bold">.json</code> o sincroniza con tu hoja de cálculo de Google Sheets.
+              Alterna entre <strong>Demo</strong> (datos de prueba) y <strong>Vivo</strong> (registros reales en blanco/cero), limpia Vivo a cero o respalda en <code class="text-emerald-700 font-bold">.json</code>.
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" onclick="alternarModoDemoVivo()"
+                      class="py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-extrabold cursor-pointer">
+                ⇄ Cambiar Demo / Vivo
+              </button>
+              <button type="button" onclick="limpiarDatosVivoACero()"
+                      class="py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold cursor-pointer">
+                🧹 Limpiar Vivo a Cero
+              </button>
               <button type="button" onclick="exportarRespaldoJSON()"
                       class="py-2.5 px-3 rounded-xl bg-blue-900 hover:bg-blue-950 text-white text-xs font-extrabold cursor-pointer">
                 ⬇ Guardar Respaldo (.JSON)
@@ -600,12 +635,12 @@
         </div>
       </div>
 
-      <!-- Catálogo de Servicios y Precios (Agregar, Editar y Quitar servicios) -->
+      <!-- Catálogo de Servicios y Precios -->
       <div class="bg-white rounded-3xl p-5 border border-stone-200 shadow-xs space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-lg font-extrabold text-stone-900">Catálogo de Servicios y Precios</h3>
-            <p class="text-xs text-stone-500">Agrega, edita o quita servicios. Se reflejan de inmediato en agendar citas y en caja.</p>
+            <p class="text-xs text-stone-500">Agrega, edita o quita servicios disponibles en citas y caja.</p>
           </div>
           <button type="button" onclick="limpiarFormServicio()" class="text-xs font-bold text-emerald-700 hover:underline cursor-pointer">
             + Limpiar Formulario
@@ -614,9 +649,9 @@
 
         <form onsubmit="guardarServicioCatalogo(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-stone-50 p-3.5 rounded-2xl border border-stone-200">
           <input type="hidden" id="srv-edit-id" />
-          <input type="text" id="srv-nombre" required placeholder="Nombre del servicio (ej. Masaje Relajante 40 min)"
+          <input type="text" id="srv-nombre" required placeholder="Nombre del servicio"
                  class="sm:col-span-5 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold outline-none" />
-          <input type="text" id="srv-categoria" required placeholder="Categoría (ej. Spa / Uñas / Pestañas)"
+          <input type="text" id="srv-categoria" required placeholder="Categoría"
                  class="sm:col-span-3 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold outline-none" />
           <input type="number" id="srv-precio" required min="0" step="any" placeholder="Precio MXN"
                  class="sm:col-span-2 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold outline-none" />
@@ -668,7 +703,7 @@
     </div>
   </div>
 
-  <!-- MODAL 2: COBRO EN CAJA (Efectivo MXN/USD, Tarjeta, Transferencia, Mixto, CoDi QR sin monto y Propinas Flexibles) -->
+  <!-- MODAL 2: COBRO EN CAJA -->
   <div id="modal-cobro" class="fixed inset-0 z-50 hidden bg-stone-950/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-xl w-full border border-stone-200 shadow-2xl overflow-hidden my-4">
       <div class="bg-emerald-900 text-white px-5 py-4 flex items-center justify-between">
@@ -725,9 +760,9 @@
           </div>
         </div>
 
-        <!-- Pago parcial / adelanto previo si existiera -->
+        <!-- Monto ya cubierto previamente en caja si existiera -->
         <div id="cobro-adelanto-row" class="hidden bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
-          <span class="font-bold text-amber-900">Pago parcial / adelanto ya dejado en caja:</span>
+          <span class="font-bold text-amber-900">Monto previo registrado en caja:</span>
           <strong id="cobro-adelanto-monto" class="text-amber-900">-$0.00</strong>
         </div>
 
@@ -747,7 +782,7 @@
           </div>
         </div>
 
-        <!-- Total a cobrar: MXN grande y USD abajo más chico (SIN mostrar tipo de cambio) -->
+        <!-- Total a cobrar -->
         <div class="bg-stone-900 text-white rounded-2xl p-4 flex items-center justify-between">
           <div>
             <span class="text-[11px] uppercase tracking-wider text-stone-400 block">Total a Cobrar</span>
@@ -790,13 +825,13 @@
           </div>
         </div>
 
-        <!-- Panel dinámico para CoDi QR (SIN monto precargado para que la clienta ponga la cantidad de caja) -->
+        <!-- Panel dinámico para CoDi QR -->
         <div id="panel-pago-codi" class="hidden bg-blue-50 border border-blue-200 rounded-2xl p-4 text-center space-y-2">
           <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-900 text-white text-[10px] font-extrabold uppercase">
             Cobro Digital CoDi® · QR Abierto
           </span>
           <p class="text-xs text-blue-950 font-bold">
-            Pide a la clienta escanear este QR e ingresar el total que marca la caja (<strong id="codi-monto-indicar">$0.00 MXN</strong>):
+            Escanea este QR e ingresa el total que marca la caja (<strong id="codi-monto-indicar">$0.00 MXN</strong>):
           </p>
           <div class="inline-block bg-white p-2.5 rounded-2xl border-2 border-blue-900 shadow-xs">
             <img id="codi-qr-img" src="" alt="Código QR CoDi" class="w-36 h-36 mx-auto" />
@@ -842,10 +877,9 @@
     </div>
   </div>
 
-  <!-- MODAL 3: CREAR / REAGENDAR CITA VISUAL CON MÚLTIPLES SERVICIOS (+ y X), TELÉFONO Y CORREO -->
+  <!-- MODAL 3: CREAR / REAGENDAR CITA VISUAL CON MÚLTIPLES SERVICIOS -->
   <div id="modal-cita" class="fixed inset-0 z-50 hidden bg-stone-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-2xl w-full border border-stone-200 shadow-2xl overflow-hidden my-4">
-      <!-- Cabecera elegante del modal de citas -->
       <div class="bg-gradient-to-r from-stone-900 via-stone-800 to-emerald-950 text-white px-6 py-4 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-amber-300 font-extrabold">
@@ -862,7 +896,6 @@
       <form onsubmit="guardarCitaForm(event)" class="p-5 sm:p-6 space-y-4 text-xs sm:text-sm">
         <input type="hidden" id="cita-edit-id" />
 
-        <!-- Datos de la clienta -->
         <div class="bg-stone-50 rounded-2xl p-4 border border-stone-200 space-y-3">
           <p class="text-[11px] font-extrabold uppercase tracking-wider text-stone-500">1. Datos de la Clienta</p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -884,7 +917,6 @@
           </div>
         </div>
 
-        <!-- Fecha, Hora y Especialista -->
         <div class="bg-stone-50 rounded-2xl p-4 border border-stone-200 space-y-3">
           <p class="text-[11px] font-extrabold uppercase tracking-wider text-stone-500">2. Fecha, Hora y Especialista</p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -905,12 +937,11 @@
           </div>
         </div>
 
-        <!-- Selección visual de múltiples servicios con "+" y "X" -->
         <div class="bg-emerald-50/50 rounded-2xl p-4 border border-emerald-200 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">3. Servicios de la Cita (Uno o Varios)</p>
-              <p class="text-[11px] text-stone-600">Usa <strong>+ Añadir servicio</strong> si la clienta agenda más de un tratamiento en su visita.</p>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">3. Servicios de la Cita</p>
+              <p class="text-[11px] text-stone-600">Usa <strong>+ Añadir servicio</strong> si incluye más de un tratamiento.</p>
             </div>
             <button type="button" onclick="agregarFilaServicioCita()"
                     class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs transition cursor-pointer shrink-0">
@@ -919,21 +950,18 @@
             </button>
           </div>
 
-          <!-- Lista dinámica de filas de servicios -->
           <div id="cita-servicios-rows" class="space-y-2"></div>
 
-          <!-- Tarjetas rápidas visuales de catálogo (1 clic para añadir) -->
           <div class="pt-1">
-            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-stone-500 mb-1.5">Catálogo rápido (toca para agregar):</span>
+            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-stone-500 mb-1.5">Catálogo rápido:</span>
             <div id="cita-catalogo-visual" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto"></div>
           </div>
         </div>
 
-        <!-- Pago parcial / Adelanto: SOLO visible en Caja / Manager / Admin (NUNCA para Especialistas) -->
         <div id="cita-adelanto-wrapper" class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 space-y-1.5">
           <div class="flex items-center justify-between">
-            <label class="text-xs font-extrabold text-amber-950">Pago Parcial / Adelanto dejado en Caja (MXN)</label>
-            <span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-extrabold uppercase">Solo Caja</span>
+            <label class="text-xs font-extrabold text-amber-950">Monto Previo Registrado en Caja (MXN)</label>
+            <span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-extrabold uppercase">Caja</span>
           </div>
           <input type="number" id="cita-adelanto" min="0" step="any" value="0"
                  class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 font-extrabold text-stone-900 outline-none" />
@@ -957,12 +985,62 @@
     </div>
   </div>
 
+  <!-- MODAL 4: REVERSO / DEVOLUCIÓN DE DINERO CON CONFIRMACIÓN DE MANAGER -->
+  <div id="modal-reverso-manager" class="fixed inset-0 z-50 hidden bg-stone-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full border border-stone-200 shadow-2xl overflow-hidden">
+      <div class="bg-rose-900 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-200">Autorización de Manager</span>
+          <h3 class="text-lg font-extrabold">Reverso / Devolución de Dinero</h3>
+        </div>
+        <button type="button" onclick="cerrarModalReversoManager()" class="text-rose-200 hover:text-white font-bold cursor-pointer">✕</button>
+      </div>
+
+      <form onsubmit="confirmarReversoConManager(event)" class="p-5 space-y-3.5 text-xs sm:text-sm">
+        <input type="hidden" id="rev-ticket-id" />
+        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-xs space-y-1">
+          <p class="font-extrabold text-rose-950" id="rev-ticket-resumen">Ticket</p>
+          <p class="text-rose-800">Se requiere el PIN de un Manager o Admin para ejecutar devoluciones o reversos.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Monto a devolver / revertir (MXN)</label>
+          <input type="number" id="rev-monto" required min="0.01" step="any"
+                 class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 font-extrabold text-stone-900 outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Motivo del reverso o devolución</label>
+          <input type="text" id="rev-motivo" required placeholder="Ej. Error de cobro / Devolución autorizada"
+                 class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 font-semibold outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">PIN de Confirmación (Manager / Admin)</label>
+          <input type="password" id="rev-manager-pin" required maxlength="6" placeholder="••••"
+                 class="w-full rounded-2xl border-2 border-rose-300 bg-rose-50/40 px-4 py-2.5 text-center text-lg font-extrabold tracking-[0.4em] outline-none focus:border-rose-600" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="cerrarModalReversoManager()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold cursor-pointer">
+            Autorizar y Revertir
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
-    const STORAGE_KEY = "meraki_portable_pos_state_v2";
+    const MODE_STORAGE_KEY = "meraki_pos_active_mode_v3";
+    const VIVO_STORAGE_KEY = "meraki_pos_vivo_v3";
+    const DEMO_STORAGE_KEY = "meraki_pos_demo_v3";
     const MERAKI_SHEET_URL = "https://docs.google.com/spreadsheets/d/1y6xm0uutO5NG6ylmQJ2Kc6eYQlAAZmznuIxQG22E_BE/edit?usp=sharing";
 
-    // Fallback SVG elegante del logo Meraki si aún no se encuentra logo.png local
-    const MERAKI_FALLBACK_LOGO = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='mg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23065f46'/%3E%3Cstop offset='100%25' stop-color='%23115e59'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='28' fill='url(%23mg)'/%3E%3Ccircle cx='60' cy='60' r='44' fill='none' stroke='%23fcd34d' stroke-width='2.5' stroke-opacity='0.6'/%3E%3Cpath d='M32 78V42l28 24 28-24v36' fill='none' stroke='%23ffffff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='60' cy='28' r='4' fill='%23fcd34d'/%3E%3C/svg%3E";
+    // Logo oficial embebido en SVG Data URI para Meraki Studio (sin texto extra ni dependencia de archivos externos)
+    const MERAKI_OFFICIAL_LOGO_DATA_URI = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23064e3b'/%3E%3Cstop offset='55%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231c1917'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde68a'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='30' fill='url(%23bg)'/%3E%3Crect x='10' y='10' width='108' height='108' rx='22' fill='none' stroke='url(%23gold)' stroke-width='2' stroke-opacity='0.65'/%3E%3Cpath d='M30 86V42l34 28 34-28v44' fill='none' stroke='%23ffffff' stroke-width='8.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='64' cy='31' r='5' fill='url(%23gold)'/%3E%3C/svg%3E";
 
     function hoyISO() {
       const d = new Date();
@@ -974,7 +1052,6 @@
       return d.toTimeString().slice(0, 5);
     }
 
-    // Catálogo completo con costos de Meraki Studio (preservando sus servicios reales)
     const MERAKI_CATALOGO_SERVICIOS = [
       { id: "srv-1", name: "Masaje Relajante 40 min", category: "Spa & Masajes", price: 650 },
       { id: "srv-2", name: "Masaje Relajante 60 min", category: "Spa & Masajes", price: 850 },
@@ -996,130 +1073,170 @@
       { id: "srv-18", name: "Pedicura Clínico / Reconstructivo", category: "Pies", price: 600 }
     ];
 
-    const DEFAULT_STATE = {
-      config: {
-        businessName: "Meraki Studio",
-        exchangeRate: 19.50,
-        codiClabe: "012180001234567890 · MERAKI STUDIO",
-        sheetsWebhookUrl: "",
-        sheetUrl: MERAKI_SHEET_URL
+    const BASE_EMPLOYEES = [
+      {
+        id: "emp-sofia",
+        name: "Sofía (Spa)",
+        pin: "1111",
+        role: "especialista",
+        payType: "porcentaje",
+        payValue: 40,
+        assignedServices: ["srv-1", "srv-2", "srv-3", "srv-4", "srv-5", "srv-6", "srv-7", "srv-8"]
       },
-      employees: [
-        {
-          id: "emp-sofia",
-          name: "Sofía (Spa)",
-          pin: "1111",
-          role: "especialista",
-          payType: "porcentaje",
-          payValue: 40,
-          assignedServices: ["srv-1", "srv-2", "srv-3", "srv-4", "srv-5", "srv-6", "srv-7", "srv-8"]
-        },
-        {
-          id: "emp-camila",
-          name: "Camila (Uñas)",
-          pin: "2222",
-          role: "especialista",
-          payType: "hora",
-          payValue: 95,
-          assignedServices: ["srv-9", "srv-10", "srv-11", "srv-12", "srv-13", "srv-14", "srv-15", "srv-16", "srv-17", "srv-18"]
-        },
-        {
-          id: "emp-tia",
-          name: "Tía (Caja)",
-          pin: "3333",
-          role: "caja",
-          payType: "dia",
-          payValue: 550,
-          assignedServices: []
-        },
-        {
-          id: "emp-hermana",
-          name: "Hermana (Manager)",
-          pin: "9999",
-          role: "manager",
-          payType: "porcentaje",
-          payValue: 0,
-          assignedServices: []
-        },
-        {
-          id: "emp-admin",
-          name: "Admin Sistema",
-          pin: "0000",
-          role: "admin",
-          payType: "porcentaje",
-          payValue: 0,
-          assignedServices: []
-        }
-      ],
-      services: MERAKI_CATALOGO_SERVICIOS,
-      appointments: [
-        {
-          id: "cit-101",
-          client: "Fernanda Ríos",
-          phone: "656 234 8812",
-          email: "fernanda.rios@correo.com",
-          date: hoyISO(),
-          time: "10:30",
-          employeeId: "emp-sofia",
-          serviceIds: ["srv-1", "srv-6"],
-          advancePaid: 200,
-          notes: "Prefiere aroma lavanda y presión media",
-          status: "agendada"
-        },
-        {
-          id: "cit-102",
-          client: "Daniela Cruz",
-          phone: "656 891 3045",
-          email: "daniela.cruz@correo.com",
-          date: hoyISO(),
-          time: "12:00",
-          employeeId: "emp-camila",
-          serviceIds: ["srv-14", "srv-17"],
-          advancePaid: 0,
-          notes: "Tono nude natural en manos y pies",
-          status: "agendada"
-        }
-      ],
-      readyToPay: [
-        {
-          id: "cola-201",
-          client: "Andrea Lozano",
-          employeeId: "emp-sofia",
-          serviceId: "srv-6",
-          serviceName: "Limpieza Facial Profunda",
-          price: 700,
-          advancePaid: 0,
-          finishedAt: "09:45"
-        }
-      ],
-      tickets: [
-        {
-          id: "tck-501",
-          date: hoyISO(),
-          time: "09:15",
-          client: "Paola Méndez",
-          employeeId: "emp-sofia",
-          serviceName: "Masaje Relajante 40 min",
-          serviceAmount: 650,
-          tipAmount: 100,
-          method: "codi",
-          cashMxn: 0,
-          digitalMxn: 750
-        }
-      ],
-      expenses: [],
-      timeLogs: [
-        {
-          id: "log-1",
-          employeeId: "emp-sofia",
-          date: hoyISO(),
-          type: "entrada",
-          time: "08:55"
-        }
-      ],
-      weeklyPayrollStatus: {}
-    };
+      {
+        id: "emp-camila",
+        name: "Camila (Uñas)",
+        pin: "2222",
+        role: "especialista",
+        payType: "hora",
+        payValue: 95,
+        assignedServices: ["srv-9", "srv-10", "srv-11", "srv-12", "srv-13", "srv-14", "srv-15", "srv-16", "srv-17", "srv-18"]
+      },
+      {
+        id: "emp-tia",
+        name: "Tía (Caja)",
+        pin: "3333",
+        role: "caja",
+        payType: "dia",
+        payValue: 550,
+        assignedServices: []
+      },
+      {
+        id: "emp-hermana",
+        name: "Hermana (Manager)",
+        pin: "9999",
+        role: "manager",
+        payType: "porcentaje",
+        payValue: 0,
+        assignedServices: []
+      },
+      {
+        id: "emp-admin",
+        name: "Admin Sistema",
+        pin: "0000",
+        role: "admin",
+        payType: "porcentaje",
+        payValue: 0,
+        assignedServices: []
+      }
+    ];
 
+    function createCleanVivoState(prevConfig = null, prevPixel = null) {
+      return {
+        config: {
+          businessName: (prevConfig && prevConfig.businessName) || "Meraki Studio",
+          exchangeRate: (prevConfig && prevConfig.exchangeRate) || 19.50,
+          codiClabe: (prevConfig && prevConfig.codiClabe) || "012180001234567890 · MERAKI STUDIO",
+          sheetsWebhookUrl: (prevConfig && prevConfig.sheetsWebhookUrl) || "",
+          customLogoUrl: (prevConfig && prevConfig.customLogoUrl) || "",
+          sheetUrl: MERAKI_SHEET_URL
+        },
+        pixel: {
+          active: Boolean(prevPixel && prevPixel.active),
+          pixelId: (prevPixel && prevPixel.pixelId) || "",
+          snippet: (prevPixel && prevPixel.snippet) || ""
+        },
+        employees: JSON.parse(JSON.stringify(BASE_EMPLOYEES)),
+        services: JSON.parse(JSON.stringify(MERAKI_CATALOGO_SERVICIOS)),
+        appointments: [],
+        readyToPay: [],
+        tickets: [],
+        refunds: [],
+        expenses: [],
+        timeLogs: [],
+        weeklyPayrollStatus: {}
+      };
+    }
+
+    function createDemoState() {
+      return {
+        config: {
+          businessName: "Meraki Studio",
+          exchangeRate: 19.50,
+          codiClabe: "012180001234567890 · MERAKI STUDIO",
+          sheetsWebhookUrl: "",
+          customLogoUrl: "",
+          sheetUrl: MERAKI_SHEET_URL
+        },
+        pixel: {
+          active: false,
+          pixelId: "",
+          snippet: ""
+        },
+        employees: JSON.parse(JSON.stringify(BASE_EMPLOYEES)),
+        services: JSON.parse(JSON.stringify(MERAKI_CATALOGO_SERVICIOS)),
+        appointments: [
+          {
+            id: "cit-demo-101",
+            client: "Fernanda Ríos",
+            phone: "656 234 8812",
+            email: "fernanda.rios@correo.com",
+            date: hoyISO(),
+            time: "10:30",
+            employeeId: "emp-sofia",
+            serviceIds: ["srv-1", "srv-6"],
+            advancePaid: 0,
+            notes: "Demo · Prefiere aroma lavanda",
+            status: "agendada"
+          },
+          {
+            id: "cit-demo-102",
+            client: "Daniela Cruz",
+            phone: "656 891 3045",
+            email: "daniela.cruz@correo.com",
+            date: hoyISO(),
+            time: "12:00",
+            employeeId: "emp-camila",
+            serviceIds: ["srv-14", "srv-17"],
+            advancePaid: 0,
+            notes: "Demo · Tono nude natural",
+            status: "agendada"
+          }
+        ],
+        readyToPay: [
+          {
+            id: "cola-demo-201",
+            client: "Andrea Lozano",
+            employeeId: "emp-sofia",
+            serviceId: "srv-6",
+            serviceName: "Limpieza Facial Profunda",
+            price: 700,
+            advancePaid: 0,
+            finishedAt: "09:45"
+          }
+        ],
+        tickets: [
+          {
+            id: "tck-demo-501",
+            date: hoyISO(),
+            time: "09:15",
+            client: "Paola Méndez",
+            employeeId: "emp-sofia",
+            serviceName: "Masaje Relajante 40 min",
+            serviceAmount: 650,
+            tipAmount: 100,
+            method: "codi",
+            cashMxn: 0,
+            digitalMxn: 750,
+            refundedAmount: 0
+          }
+        ],
+        refunds: [],
+        expenses: [],
+        timeLogs: [
+          {
+            id: "log-demo-1",
+            employeeId: "emp-sofia",
+            date: hoyISO(),
+            type: "entrada",
+            time: "08:55"
+          }
+        ],
+        weeklyPayrollStatus: {}
+      };
+    }
+
+    let activeMode = "vivo";
     let appState = null;
     let currentUser = null;
     let pinBuffer = "";
@@ -1129,6 +1246,47 @@
     let calendarMonthCursor = new Date();
     let selectedCalendarDate = hoyISO();
     let pendingDeleteEmpId = null;
+
+    function getActiveLogoSrc() {
+      const custom = (appState && appState.config && appState.config.customLogoUrl || "").trim();
+      return custom || MERAKI_OFFICIAL_LOGO_DATA_URI;
+    }
+
+    function aplicarLogoYMarca() {
+      const logoSrc = getActiveLogoSrc();
+      const headerLogo = document.getElementById("meraki-header-logo");
+      const loginLogo = document.getElementById("meraki-login-logo");
+      const favicon = document.getElementById("meraki-favicon");
+      const badge = document.getElementById("sheets-status-badge");
+
+      if (headerLogo) {
+        headerLogo.src = logoSrc;
+        headerLogo.onerror = function() {
+          this.onerror = null;
+          this.src = MERAKI_OFFICIAL_LOGO_DATA_URI;
+        };
+      }
+      if (loginLogo) {
+        loginLogo.src = logoSrc;
+        loginLogo.onerror = function() {
+          this.onerror = null;
+          this.src = MERAKI_OFFICIAL_LOGO_DATA_URI;
+        };
+      }
+      if (favicon) {
+        favicon.href = logoSrc;
+      }
+      if (badge) {
+        const hasWebhook = Boolean(appState && appState.config && (appState.config.sheetsWebhookUrl || "").trim());
+        badge.innerHTML = hasWebhook
+          ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Sheets Activo'
+          : '<span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>Sheets Listo';
+      }
+    }
+
+    function storageKeyForMode(mode) {
+      return mode === "demo" ? DEMO_STORAGE_KEY : VIVO_STORAGE_KEY;
+    }
 
     function normalizarCitaServicios(cita) {
       if (Array.isArray(cita.serviceIds) && cita.serviceIds.length > 0) {
@@ -1149,31 +1307,150 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const savedMode = localStorage.getItem(MODE_STORAGE_KEY);
+        activeMode = (savedMode === "demo") ? "demo" : "vivo";
+        const key = storageKeyForMode(activeMode);
+        const raw = localStorage.getItem(key);
+
         if (!raw) {
-          appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+          appState = activeMode === "demo" ? createDemoState() : createCleanVivoState();
           saveState();
-          return;
+        } else {
+          const parsed = JSON.parse(raw);
+          const base = activeMode === "demo" ? createDemoState() : createCleanVivoState();
+          appState = Object.assign({}, base, parsed);
+          appState.config = Object.assign({}, base.config, parsed.config || {});
+          appState.pixel = Object.assign({ active: false, pixelId: "", snippet: "" }, parsed.pixel || {});
+          appState.refunds = Array.isArray(parsed.refunds) ? parsed.refunds : [];
+          appState.employees = (appState.employees || base.employees).map(e => ({
+            ...e,
+            role: e.role === "duena" ? "manager" : e.role,
+            assignedServices: Array.isArray(e.assignedServices) ? e.assignedServices : []
+          }));
         }
-        const parsed = JSON.parse(raw);
-        appState = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
-        // Migrar cualquier rol antiguo 'duena' a 'manager'
-        appState.employees = (appState.employees || []).map(e => ({
-          ...e,
-          role: e.role === "duena" ? "manager" : e.role,
-          assignedServices: Array.isArray(e.assignedServices) ? e.assignedServices : []
-        }));
+        actualizarIndicadoresModo();
+        aplicarLogoYMarca();
+        aplicarBloquePixelEnPagina();
       } catch (e) {
-        appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        appState = createCleanVivoState();
+        aplicarLogoYMarca();
       }
     }
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        localStorage.setItem(MODE_STORAGE_KEY, activeMode);
+        localStorage.setItem(storageKeyForMode(activeMode), JSON.stringify(appState));
       } catch (e) {
         console.error("Error guardando estado local:", e);
       }
+    }
+
+    function actualizarIndicadoresModo() {
+      const btn = document.getElementById("btn-toggle-mode");
+      const adminBadge = document.getElementById("admin-modo-badge");
+      const isDemo = activeMode === "demo";
+
+      if (btn) {
+        btn.textContent = isDemo ? "● Modo: Demo" : "● Modo: Vivo";
+        btn.className = isDemo
+          ? "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer shadow-xs bg-amber-400 text-stone-950 border-amber-300"
+          : "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer shadow-xs bg-emerald-500/20 text-emerald-300 border-emerald-400/40";
+      }
+
+      if (adminBadge) {
+        adminBadge.textContent = isDemo ? "DEMO (PRUEBA)" : "VIVO (REAL)";
+        adminBadge.className = isDemo
+          ? "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase bg-amber-100 text-amber-900"
+          : "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase bg-emerald-100 text-emerald-800";
+      }
+    }
+
+    function alternarModoDemoVivo() {
+      saveState();
+      const siguienteModo = activeMode === "vivo" ? "demo" : "vivo";
+      activeMode = siguienteModo;
+      localStorage.setItem(MODE_STORAGE_KEY, activeMode);
+
+      const raw = localStorage.getItem(storageKeyForMode(activeMode));
+      if (!raw) {
+        appState = activeMode === "demo" ? createDemoState() : createCleanVivoState();
+        saveState();
+      } else {
+        loadState();
+      }
+
+      document.getElementById("header-business-name").textContent = appState.config.businessName;
+      actualizarIndicadoresModo();
+      aplicarLogoYMarca();
+      aplicarBloquePixelEnPagina();
+      renderDemoPins();
+
+      if (currentUser && activeModule) {
+        mostrarModulo(activeModule);
+      }
+
+      showToast(activeMode === "demo"
+        ? "Modo DEMO activado."
+        : "Modo VIVO activado.");
+    }
+
+    function limpiarDatosVivoACero() {
+      const clean = createCleanVivoState(appState.config, appState.pixel);
+      appState = clean;
+      activeMode = "vivo";
+      saveState();
+      aplicarLogoYMarca();
+      renderDemoPins();
+      if (currentUser && activeModule) {
+        mostrarModulo(activeModule);
+      }
+      showToast("✓ Datos de VIVO limpiados a cero.");
+    }
+
+    // --- BLOQUE DE PÍXEL ---
+    function guardarBloquePixel(event) {
+      event.preventDefault();
+      appState.pixel = {
+        active: document.getElementById("pixel-activo").checked,
+        pixelId: document.getElementById("pixel-id-input").value.trim(),
+        snippet: document.getElementById("pixel-code-input").value.trim()
+      };
+      saveState();
+      aplicarBloquePixelEnPagina();
+      showToast("✓ Bloque de píxel guardado.");
+    }
+
+    function aplicarBloquePixelEnPagina() {
+      const oldEl = document.getElementById("meraki-injected-pixel-container");
+      if (oldEl) oldEl.remove();
+
+      if (!appState.pixel || !appState.pixel.active) return;
+
+      const container = document.createElement("div");
+      container.id = "meraki-injected-pixel-container";
+      container.className = "hidden";
+
+      if (appState.pixel.pixelId) {
+        container.setAttribute("data-pixel-id", appState.pixel.pixelId);
+      }
+
+      if (appState.pixel.snippet) {
+        const temp = document.createElement("div");
+        temp.innerHTML = appState.pixel.snippet;
+        Array.from(temp.childNodes).forEach(node => {
+          if (node.nodeName === "SCRIPT") {
+            const s = document.createElement("script");
+            Array.from(node.attributes).forEach(attr => s.setAttribute(attr.name, attr.value));
+            s.textContent = node.textContent;
+            container.appendChild(s);
+          } else {
+            container.appendChild(node.cloneNode(true));
+          }
+        });
+      }
+
+      document.body.appendChild(container);
     }
 
     function showToast(msg, type = "ok") {
@@ -1202,10 +1479,10 @@
         .replace(/'/g, "&#39;");
     }
 
-    // Sincronización no destructiva con Google Sheets (append de citas y cobros)
+    // Sincronización con Google Sheets (modo agregar / no destructivo)
     async function enviarAGoogleSheets(tipoRegistro, datos) {
       const webhook = (appState.config.sheetsWebhookUrl || "").trim();
-      if (!webhook) return;
+      if (!webhook) return false;
       try {
         await fetch(webhook, {
           method: "POST",
@@ -1214,17 +1491,68 @@
           body: JSON.stringify({
             spreadsheetUrl: MERAKI_SHEET_URL,
             mode: "append_only",
+            environment: activeMode,
             tipo: tipoRegistro,
             timestamp: new Date().toISOString(),
             data: datos
           })
         });
+        return true;
       } catch (err) {
-        console.warn("Sincronización en segundo plano pendiente:", err);
+        console.warn("Sincronización pendiente:", err);
+        return false;
       }
     }
 
-    // --- LÓGICA DE LOGIN POR PIN (SIN MOSTRAR PIN EN PANTALLA) ---
+    async function sincronizarTodoConBaseDatos() {
+      const webhook = (appState.config.sheetsWebhookUrl || "").trim();
+      if (!webhook) {
+        showToast("Configura primero la URL Web App de Google Apps Script.", "error");
+        return;
+      }
+      await enviarAGoogleSheets("sync_snapshot", {
+        employeesCount: appState.employees.length,
+        appointmentsCount: appState.appointments.length,
+        ticketsCount: appState.tickets.length,
+        refundsCount: appState.refunds.length,
+        expensesCount: appState.expenses.length,
+        timeLogsCount: appState.timeLogs.length
+      });
+      showToast("✓ Paquete de sincronización enviado a Google Sheets.");
+    }
+
+    async function sincronizarCorteViernesSheets() {
+      const start = document.getElementById("dash-fecha-inicio").value || hoyISO();
+      const end = document.getElementById("dash-fecha-fin").value || hoyISO();
+      const resumenNomina = appState.employees.map(emp => {
+        const calc = calcularGananciaEmpleado(emp, start, end);
+        return {
+          employeeId: emp.id,
+          name: emp.name,
+          role: emp.role,
+          payType: emp.payType,
+          hours: calc.hours,
+          days: calc.days,
+          pagoBase: calc.pagoBase,
+          propinas: calc.propinas,
+          totalPagar: calc.totalPagar
+        };
+      });
+
+      const enviado = await enviarAGoogleSheets("corte_semanal_viernes", {
+        periodStart: start,
+        periodEnd: end,
+        payroll: resumenNomina
+      });
+
+      if (enviado) {
+        showToast("✓ Corte semanal registrado en Google Sheets.");
+      } else {
+        showToast("✓ Corte semanal calculado. Configura el Webhook de Sheets para enviarlo a la nube.");
+      }
+    }
+
+    // --- LÓGICA DE LOGIN POR PIN ---
     function renderDemoPins() {
       const container = document.getElementById("demo-pins-list");
       if (!container) return;
@@ -1362,12 +1690,12 @@
       if (modId === "admin") renderizarAdmin();
     }
 
-    // --- ESTADO DE ASISTENCIA (BOTÓN VERDE ENTRADA / ROJO SALIDA) ---
+    // --- ESTADO DE ASISTENCIA ---
     function obtenerEstadoAsistenciaHoy(employeeId) {
       const hoy = hoyISO();
       const logsHoy = appState.timeLogs.filter(l => l.employeeId === employeeId && l.date === hoy);
       if (logsHoy.length === 0) return "fuera";
-      const ultimo = logsHoy[0]; // Se insertan con unshift (más reciente primero)
+      const ultimo = logsHoy[0];
       if (ultimo.type === "entrada" || ultimo.type === "regreso_descanso") return "activo";
       return "fuera";
     }
@@ -1376,22 +1704,23 @@
       const emp = appState.employees.find(e => e.id === employeeId);
       if (!emp) return;
 
-      appState.timeLogs.unshift({
+      const nuevoLog = {
         id: "log-" + Date.now(),
         employeeId: emp.id,
         date: hoyISO(),
         type: tipo,
         time: horaActual()
-      });
+      };
+      appState.timeLogs.unshift(nuevoLog);
 
       saveState();
+      enviarAGoogleSheets("checador_reloj", { ...nuevoLog, employeeName: emp.name });
       renderizarAdmin();
       showToast(tipo === "entrada"
         ? `🟢 ${emp.name}: Entrada marcada (${horaActual()})`
         : `🔴 ${emp.name}: Salida marcada (${horaActual()})`);
     }
 
-    // --- CÁLCULO DE HORAS EFECTIVAS DEL CHECADOR ---
     function calcularHorasTrabajadas(employeeId, fechaInicio, fechaFin) {
       const logs = appState.timeLogs
         .filter(l => l.employeeId === employeeId && l.date >= fechaInicio && l.date <= fechaFin)
@@ -1459,7 +1788,10 @@
         t => t.employeeId === emp.id && t.date >= fechaInicio && t.date <= fechaFin
       );
 
-      const ventasServicios = ticketsEmp.reduce((acc, t) => acc + Number(t.serviceAmount || 0), 0);
+      const ventasServicios = ticketsEmp.reduce((acc, t) => {
+        const neto = Math.max(0, Number(t.serviceAmount || 0) - Number(t.refundedAmount || 0));
+        return acc + neto;
+      }, 0);
       const propinas = ticketsEmp.reduce((acc, t) => acc + Number(t.tipAmount || 0), 0);
       const asistencia = calcularHorasTrabajadas(emp.id, fechaInicio, fechaFin);
 
@@ -1482,7 +1814,7 @@
       };
     }
 
-    // --- VISTA ESPECIALISTA (FEED EN VIVO SIN PRECIOS + MÚLTIPLES SERVICIOS POR CITA + SIN BLOQUES EXTRA) ---
+    // --- VISTA ESPECIALISTA ---
     function renderizarVistaEspecialista() {
       const switcherBox = document.getElementById("esp-admin-switcher");
       const switcherSel = document.getElementById("esp-switcher-select");
@@ -1506,7 +1838,6 @@
       const hoy = hoyISO();
       const semana = obtenerRangoSemanaActual();
 
-      // Feed en tiempo real de citas agendadas (SIN precios ni adelantos)
       const citas = appState.appointments
         .filter(a => a.employeeId === targetEmp.id && a.status === "agendada")
         .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
@@ -1546,7 +1877,6 @@
                   ${c.notes ? `<p class="text-xs text-stone-600">Nota: ${escapeHtml(c.notes)}</p>` : ""}
                 </div>
 
-                <!-- Acciones de reagendar o cancelar si solo se hizo un servicio y la clienta se tuvo que ir -->
                 <div class="flex items-center gap-1.5">
                   <button type="button" onclick="editarCitaModal('${escapeHtml(c.id)}')"
                           class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-stone-100 border border-stone-300 text-[11px] font-bold text-stone-700 cursor-pointer">
@@ -1559,7 +1889,6 @@
                 </div>
               </div>
 
-              <!-- Lista individual de servicios de la cita para cobrar solo lo realizado -->
               <div class="space-y-1.5">
                 ${serviciosHtml}
               </div>
@@ -1568,7 +1897,6 @@
         }).join("");
       }
 
-      // Transparencia en "Mis Ganancias"
       const esquemaTxt = targetEmp.payType === "porcentaje"
         ? `${targetEmp.payValue}% comisión`
         : targetEmp.payType === "hora"
@@ -1592,8 +1920,6 @@
       document.getElementById("esp-horas-hoy").textContent = `${ganHoy.hours} hrs`;
     }
 
-    // Marca UN servicio específico de la cita como terminado:
-    // Si hay otros servicios en esa cita (ej. uñas + pedi) y la clienta se va, los demás se quedan en agenda para reagendar o cancelar, y en caja solo se cobra lo que sí se hizo.
     function marcarServicioIndividualTerminado(citaId, serviceIndex) {
       const idx = appState.appointments.findIndex(a => a.id === citaId);
       if (idx === -1) return;
@@ -1604,8 +1930,6 @@
 
       const srv = appState.services.find(s => s.id === targetSrvId);
       const adelantoAplicar = Number(cita.advancePaid || 0);
-
-      // Si había un adelanto en la cita, se aplica al primer servicio que pasa a caja y se pone en 0 para los restantes
       cita.advancePaid = 0;
 
       appState.readyToPay.unshift({
@@ -1619,7 +1943,6 @@
         finishedAt: horaActual()
       });
 
-      // Quitar solo el servicio ya terminado de la cita; los pendientes se conservan
       srvIds.splice(serviceIndex, 1);
       cita.serviceIds = srvIds;
 
@@ -1627,7 +1950,7 @@
         cita.status = "en_caja";
         showToast(`✓ "${srv ? srv.name : "Servicio"}" enviado a Caja.`);
       } else {
-        showToast(`✓ "${srv ? srv.name : "Servicio"}" enviado a Caja. Queda(n) ${srvIds.length} servicio(s) pendiente(s) por atender o reagendar.`);
+        showToast(`✓ "${srv ? srv.name : "Servicio"}" enviado a Caja. Queda(n) ${srvIds.length} pendiente(s).`);
       }
 
       saveState();
@@ -1639,16 +1962,126 @@
     function cancelarCitaRestante(citaId) {
       const idx = appState.appointments.findIndex(a => a.id === citaId);
       if (idx === -1) return;
-      appState.appointments[idx].status = "cancelada";
+      const cita = appState.appointments[idx];
+      cita.status = "cancelada";
       saveState();
+      enviarAGoogleSheets("cancelacion_no_pagada", {
+        tipo: "cita_no_pagada",
+        citaId: cita.id,
+        client: cita.client,
+        date: cita.date,
+        time: cita.time,
+        cancelledBy: currentUser ? currentUser.name : "Sistema"
+      });
       if (activeModule === "especialista") renderizarVistaEspecialista();
       if (activeModule === "caja") renderizarCaja();
       if (activeModule === "dashboard") renderizarDashboard();
-      showToast("Cita pendiente cancelada.");
+      showToast("✓ Cita no pagada cancelada.");
     }
 
-    // --- CALENDARIO VISUAL COMPARTIDO (CAJA Y MANAGER) ---
-    function renderizarCalendarioVisual(containerId, targetMode) {
+    // --- CANCELACIÓN DIRECTA DE LO NO PAGADO EN CAJA ---
+    function cancelarItemColaNoPagado(colaId) {
+      const item = appState.readyToPay.find(r => r.id === colaId);
+      if (!item) return;
+      appState.readyToPay = appState.readyToPay.filter(r => r.id !== colaId);
+      saveState();
+      enviarAGoogleSheets("cancelacion_no_pagada", {
+        tipo: "cola_no_pagada",
+        colaId: item.id,
+        client: item.client,
+        serviceName: item.serviceName,
+        price: item.price,
+        cancelledBy: currentUser ? currentUser.name : "Caja"
+      });
+      renderizarCaja();
+      showToast(`✓ Cargo no pagado de ${item.client} cancelado.`);
+    }
+
+    // --- REVERSO / DEVOLUCIÓN DE DINERO CON CONFIRMACIÓN OBLIGATORIA DE MANAGER ---
+    function abrirModalReversoManager(ticketId) {
+      const ticket = appState.tickets.find(t => t.id === ticketId);
+      if (!ticket) return;
+      const disponible = Math.max(0, Number(ticket.serviceAmount || 0) - Number(ticket.refundedAmount || 0));
+      if (disponible <= 0) {
+        showToast("Este ticket ya fue revertido o devuelto en su totalidad.", "error");
+        return;
+      }
+
+      document.getElementById("rev-ticket-id").value = ticket.id;
+      document.getElementById("rev-ticket-resumen").textContent =
+        `${ticket.client} · ${ticket.serviceName} (Disponible para reverso: ${formatMoney(disponible)})`;
+      document.getElementById("rev-monto").value = disponible.toFixed(2);
+      document.getElementById("rev-monto").max = disponible.toFixed(2);
+      document.getElementById("rev-motivo").value = "";
+      document.getElementById("rev-manager-pin").value = "";
+      document.getElementById("modal-reverso-manager").classList.remove("hidden");
+    }
+
+    function cerrarModalReversoManager() {
+      document.getElementById("modal-reverso-manager").classList.add("hidden");
+    }
+
+    function confirmarReversoConManager(event) {
+      event.preventDefault();
+      const ticketId = document.getElementById("rev-ticket-id").value;
+      const monto = Number(document.getElementById("rev-monto").value || 0);
+      const motivo = document.getElementById("rev-motivo").value.trim();
+      const managerPin = document.getElementById("rev-manager-pin").value.trim();
+
+      const autorizador = appState.employees.find(
+        e => String(e.pin) === managerPin && (e.role === "manager" || e.role === "duena" || e.role === "admin")
+      );
+
+      if (!autorizador) {
+        showToast("Se requiere un PIN válido de Manager o Admin para confirmar reversos/devoluciones.", "error");
+        return;
+      }
+
+      const ticket = appState.tickets.find(t => t.id === ticketId);
+      if (!ticket) return;
+
+      const disponible = Math.max(0, Number(ticket.serviceAmount || 0) - Number(ticket.refundedAmount || 0));
+      if (monto <= 0 || monto > disponible) {
+        showToast("Monto de reverso inválido o superior al disponible del ticket.", "error");
+        return;
+      }
+
+      ticket.refundedAmount = Number(ticket.refundedAmount || 0) + monto;
+
+      if (Number(ticket.cashMxn || 0) >= monto) {
+        ticket.cashMxn = Number(ticket.cashMxn || 0) - monto;
+      } else if (Number(ticket.digitalMxn || 0) >= monto) {
+        ticket.digitalMxn = Number(ticket.digitalMxn || 0) - monto;
+      } else {
+        const restante = monto - Number(ticket.cashMxn || 0);
+        ticket.cashMxn = 0;
+        ticket.digitalMxn = Math.max(0, Number(ticket.digitalMxn || 0) - restante);
+      }
+
+      const registroReverso = {
+        id: "rev-" + Date.now(),
+        date: hoyISO(),
+        time: horaActual(),
+        ticketId: ticket.id,
+        client: ticket.client,
+        serviceName: ticket.serviceName,
+        amount: monto,
+        reason: motivo,
+        approvedBy: autorizador.name,
+        requestedBy: currentUser ? currentUser.name : "Caja"
+      };
+
+      appState.refunds.unshift(registroReverso);
+      saveState();
+      enviarAGoogleSheets("reverso_devolucion_autorizado", registroReverso);
+      cerrarModalReversoManager();
+      renderizarCaja();
+      if (activeModule === "dashboard") renderizarDashboard();
+      showToast(`✓ Reverso/devolución de ${formatMoney(monto)} aprobado por ${autorizador.name}.`);
+    }
+
+    // --- CALENDARIO VISUAL COMPARTIDO ---
+    function renderizarCalendarioVisual(containerId) {
       const container = document.getElementById(containerId);
       if (!container) return;
 
@@ -1659,7 +2092,6 @@
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       const hoy = hoyISO();
 
-      // Contar citas agendadas por fecha
       const conteoPorFecha = {};
       appState.appointments
         .filter(a => a.status === "agendada")
@@ -1759,14 +2191,18 @@
               </p>
               ${c.advancePaid > 0 ? `
                 <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-extrabold text-[11px]">
-                  Pago parcial / Adelanto en caja: ${formatMoney(c.advancePaid)}
+                  Registrado en caja: ${formatMoney(c.advancePaid)}
                 </span>
               ` : ""}
             </div>
             <div class="flex flex-wrap gap-1.5">
               <button type="button" onclick="editarCitaModal('${escapeHtml(c.id)}')"
                       class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-stone-100 border border-stone-300 font-bold cursor-pointer">
-                Pago Parcial / Editar
+                Editar / Reagendar
+              </button>
+              <button type="button" onclick="cancelarCitaRestante('${escapeHtml(c.id)}')"
+                      class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold cursor-pointer">
+                Cancelar No Pagada
               </button>
               ${permitirCobroRapido ? `
                 <button type="button" onclick="marcarServicioIndividualTerminado('${escapeHtml(c.id)}', 0)"
@@ -1785,6 +2221,7 @@
       const hoy = hoyISO();
       const ticketsHoy = appState.tickets.filter(t => t.date === hoy);
       const gastosHoy = appState.expenses.filter(g => g.date === hoy);
+      const reversosHoy = appState.refunds.filter(r => r.date === hoy);
 
       const efectivoMxn = ticketsHoy.reduce((acc, t) => acc + Number(t.cashMxn || 0), 0);
       const digitalMxn = ticketsHoy.reduce((acc, t) => acc + Number(t.digitalMxn || 0), 0);
@@ -1797,7 +2234,6 @@
       document.getElementById("caja-kpi-propinas").textContent = formatMoney(propinasMxn);
       document.getElementById("caja-kpi-gastos").textContent = formatMoney(gastosTotal);
 
-      // Cola de trabajos listos para cobrar
       const colaEl = document.getElementById("caja-cola-cobro");
       if (appState.readyToPay.length === 0) {
         colaEl.innerHTML = '<p class="text-xs text-stone-500 py-6 text-center">No hay servicios pendientes de cobro.</p>';
@@ -1814,27 +2250,31 @@
                 <h3 class="text-base font-extrabold text-stone-900 mt-1">${escapeHtml(item.client)}</h3>
                 <p class="text-xs text-stone-700 font-semibold">
                   ${escapeHtml(item.serviceName)} — <strong class="text-emerald-700">${formatMoney(item.price)}</strong>
-                  ${item.advancePaid > 0 ? `<span class="block text-amber-800 font-extrabold mt-0.5">Pago parcial adelantado: -${formatMoney(item.advancePaid)}</span>` : ""}
+                  ${item.advancePaid > 0 ? `<span class="block text-amber-800 font-extrabold mt-0.5">Registrado previo: -${formatMoney(item.advancePaid)}</span>` : ""}
                 </p>
               </div>
-              <button type="button" onclick="abrirModalCobro('${escapeHtml(item.id)}')"
-                      class="px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md cursor-pointer shrink-0">
-                Cobrar Ahora
-              </button>
+              <div class="flex flex-wrap gap-1.5 shrink-0">
+                <button type="button" onclick="cancelarItemColaNoPagado('${escapeHtml(item.id)}')"
+                        class="px-3 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold cursor-pointer">
+                  Cancelar
+                </button>
+                <button type="button" onclick="abrirModalCobro('${escapeHtml(item.id)}')"
+                        class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md cursor-pointer">
+                  Cobrar Ahora
+                </button>
+              </div>
             </div>
           `;
         }).join("");
       }
 
-      // Calendario Visual y Citas en Caja
-      renderizarCalendarioVisual("caja-calendario-widget", "caja");
+      renderizarCalendarioVisual("caja-calendario-widget");
       renderizarTarjetasCitasAgendadas(
         document.getElementById("caja-citas-globales"),
         document.getElementById("caja-dia-seleccionado-label"),
         true
       );
 
-      // Salidas / Gastos hoy
       const gastosEl = document.getElementById("caja-gastos-list");
       gastosEl.innerHTML = gastosHoy.length === 0
         ? '<p class="text-stone-400">Sin salidas de caja registradas hoy.</p>'
@@ -1845,13 +2285,12 @@
             </div>
           `).join("");
 
-      // Tabla de tickets cobrados hoy
       const ticketsEl = document.getElementById("caja-tickets-hoy");
       if (ticketsHoy.length === 0) {
         ticketsEl.innerHTML = '<p class="text-xs text-stone-500 py-3">Aún no se han cobrado tickets hoy.</p>';
       } else {
         ticketsEl.innerHTML = `
-          <table class="w-full text-left border-collapse text-xs min-w-[600px]">
+          <table class="w-full text-left border-collapse text-xs min-w-[680px]">
             <thead>
               <tr class="border-b border-stone-200 text-stone-500 uppercase text-[10px]">
                 <th class="py-2 px-2">Hora</th>
@@ -1859,13 +2298,15 @@
                 <th class="py-2 px-2">Servicio</th>
                 <th class="py-2 px-2">Especialista</th>
                 <th class="py-2 px-2">Método</th>
-                <th class="py-2 px-2">Servicio</th>
+                <th class="py-2 px-2">Cobrado</th>
                 <th class="py-2 px-2">Propina</th>
+                <th class="py-2 px-2">Reverso (Manager)</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-stone-100">
               ${ticketsHoy.map(t => {
                 const emp = appState.employees.find(e => e.id === t.employeeId);
+                const devuelto = Number(t.refundedAmount || 0);
                 return `
                   <tr>
                     <td class="py-2 px-2 font-semibold">${escapeHtml(t.time)}</td>
@@ -1873,8 +2314,17 @@
                     <td class="py-2 px-2">${escapeHtml(t.serviceName)}</td>
                     <td class="py-2 px-2">${escapeHtml(emp ? emp.name : "-")}</td>
                     <td class="py-2 px-2 uppercase font-bold text-blue-800">${escapeHtml(t.method)}</td>
-                    <td class="py-2 px-2 font-extrabold text-emerald-700">${formatMoney(t.serviceAmount)}</td>
+                    <td class="py-2 px-2 font-extrabold text-emerald-700">
+                      ${formatMoney(t.serviceAmount)}
+                      ${devuelto > 0 ? `<span class="block text-[10px] text-rose-600">Devuelto: -${formatMoney(devuelto)}</span>` : ""}
+                    </td>
                     <td class="py-2 px-2 font-bold text-purple-700">${formatMoney(t.tipAmount)}</td>
+                    <td class="py-2 px-2">
+                      <button type="button" onclick="abrirModalReversoManager('${escapeHtml(t.id)}')"
+                              class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold cursor-pointer">
+                        Reverso / Devolución
+                      </button>
+                    </td>
                   </tr>
                 `;
               }).join("")}
@@ -1882,6 +2332,16 @@
           </table>
         `;
       }
+
+      const revLogEl = document.getElementById("caja-reversos-log");
+      revLogEl.innerHTML = reversosHoy.length === 0
+        ? ""
+        : reversosHoy.map(r => `
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-950 font-semibold">
+              <span>Reverso de <strong>${escapeHtml(r.client)}</strong> (${escapeHtml(r.reason)}) · Autorizó: <strong>${escapeHtml(r.approvedBy)}</strong></span>
+              <strong class="text-rose-700">-${formatMoney(r.amount)}</strong>
+            </div>
+          `).join("");
     }
 
     function registrarGastoCaja(event) {
@@ -1890,21 +2350,23 @@
       const amount = Number(document.getElementById("gasto-monto").value || 0);
       if (!concept || amount <= 0) return;
 
-      appState.expenses.unshift({
+      const nuevoGasto = {
         id: "gas-" + Date.now(),
         date: hoyISO(),
         time: horaActual(),
         concept,
         amount
-      });
+      };
+      appState.expenses.unshift(nuevoGasto);
       document.getElementById("gasto-concepto").value = "";
       document.getElementById("gasto-monto").value = "";
       saveState();
+      enviarAGoogleSheets("salida_caja", nuevoGasto);
       renderizarCaja();
       showToast("Salida de caja registrada.");
     }
 
-    // --- MODAL DE COBRO Y CODI (SIN MOSTRAR TIPO DE CAMBIO Y QR CODI SIN MONTO FIJO) ---
+    // --- MODAL DE COBRO Y CODI ---
     let cobroActualAdvance = 0;
     let cobroActualServiceName = "";
     let cobroActualClient = "";
@@ -2021,7 +2483,6 @@
       const tc = Number(appState.config.exchangeRate || 19.5);
       const totalUsd = totalMxn / tc;
 
-      // Mostrar MXN grande y USD abajo más chico, SIN mostrar el tipo de cambio
       document.getElementById("cobro-propina-calculada").textContent = `${formatMoney(propina)} MXN`;
       document.getElementById("cobro-total-mxn").textContent = `${formatMoney(totalMxn)} MXN`;
       document.getElementById("cobro-total-usd-ref").textContent = `$${totalUsd.toFixed(2)} USD`;
@@ -2033,7 +2494,6 @@
       const cambio = Math.max(0, recibidoEnMxn - totalMxn);
       document.getElementById("cobro-cambio-display").textContent = `${formatMoney(cambio)} MXN`;
 
-      // QR de CoDi SIN monto fijo (para que la clienta ingrese la cantidad que dice la caja)
       const codiPayloadAbierto = `CODI|${appState.config.codiClabe}|BENEFICIARIO:${appState.config.businessName}|SIN_MONTO`;
       document.getElementById("codi-qr-img").src =
         "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(codiPayloadAbierto);
@@ -2089,7 +2549,8 @@
         tipAmount: calc.propina,
         method: method,
         cashMxn: cashMxn,
-        digitalMxn: digitalMxn
+        digitalMxn: digitalMxn,
+        refundedAmount: 0
       };
 
       appState.tickets.unshift(nuevoTicket);
@@ -2108,44 +2569,56 @@
       const hoy = hoyISO();
       const ticketsHoy = appState.tickets.filter(t => t.date === hoy);
       const gastosHoy = appState.expenses.filter(g => g.date === hoy);
+      const reversosHoy = appState.refunds.filter(r => r.date === hoy);
 
-      const totalServicios = ticketsHoy.reduce((acc, t) => acc + Number(t.serviceAmount || 0), 0);
+      const totalServicios = ticketsHoy.reduce((acc, t) => acc + Math.max(0, Number(t.serviceAmount || 0) - Number(t.refundedAmount || 0)), 0);
       const totalPropinas = ticketsHoy.reduce((acc, t) => acc + Number(t.tipAmount || 0), 0);
       const totalEfectivo = ticketsHoy.reduce((acc, t) => acc + Number(t.cashMxn || 0), 0);
       const totalDigital = ticketsHoy.reduce((acc, t) => acc + Number(t.digitalMxn || 0), 0);
       const totalGastos = gastosHoy.reduce((acc, g) => acc + Number(g.amount || 0), 0);
+      const totalReversos = reversosHoy.reduce((acc, r) => acc + Number(r.amount || 0), 0);
       const netoCajon = totalEfectivo - totalGastos;
 
       const resumen = [
         `==========================================`,
-        `CORTE Z DE CAJA — ${appState.config.businessName.toUpperCase()}`,
+        `CORTE Z DE CAJA — ${appState.config.businessName.toUpperCase()} (${activeMode.toUpperCase()})`,
         `Fecha: ${hoy} · Hora de corte: ${horaActual()}`,
         `==========================================`,
         `Tickets cobrados hoy: ${ticketsHoy.length}`,
-        `Ingresos por servicios: ${formatMoney(totalServicios)}`,
-        `Propinas recaudadas:    ${formatMoney(totalPropinas)}`,
+        `Ingresos netos por servicios: ${formatMoney(totalServicios)}`,
+        `Reversos/devoluciones hoy:  -${formatMoney(totalReversos)}`,
+        `Propinas recaudadas:         ${formatMoney(totalPropinas)}`,
         `------------------------------------------`,
         `Total Efectivo recibido: ${formatMoney(totalEfectivo)}`,
         `Total Digital (CoDi/Tarj/Transf): ${formatMoney(totalDigital)}`,
         `Salidas / Gastos de caja: -${formatMoney(totalGastos)}`,
         `EFECTIVO NETO EN CAJÓN:  ${formatMoney(netoCajon)}`,
-        `==========================================`,
-        `DETALLE DE MOVIMIENTOS:`,
-        ...ticketsHoy.map(t => `- [${t.time}] ${t.client} | ${t.serviceName} | ${t.method.toUpperCase()} | Serv: ${formatMoney(t.serviceAmount)} | Prop: ${formatMoney(t.tipAmount)}`),
-        ...(gastosHoy.length ? ["", "SALIDAS DE CAJA:", ...gastosHoy.map(g => `- [${g.time}] ${g.concept}: -${formatMoney(g.amount)}`)] : [])
+        `==========================================`
       ].join("\n");
 
       const blob = new Blob([resumen], { type: "text/plain;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `corte-z-${hoy}.txt`;
+      a.download = `corte-z-${activeMode}-${hoy}.txt`;
       a.click();
       URL.revokeObjectURL(url);
+      enviarAGoogleSheets("corte_z_diario", {
+        date: hoy,
+        time: horaActual(),
+        ticketsCount: ticketsHoy.length,
+        totalServicios,
+        totalReversos,
+        totalPropinas,
+        totalEfectivo,
+        totalDigital,
+        totalGastos,
+        netoCajon
+      });
       showToast("✓ Corte Z diario descargado.");
     }
 
-    // --- CITAS VISUALES CON MÚLTIPLES SERVICIOS (+ y X), TELÉFONO, CORREO Y RESTRICCIÓN DE ADELANTO ---
+    // --- CITAS VISUALES CON MÚLTIPLES SERVICIOS ---
     let citaServiceRowsData = [];
 
     function abrirModalNuevaCita() {
@@ -2165,7 +2638,6 @@
       renderizarFilasServiciosCita();
       renderizarCatalogoVisualCita();
 
-      // Especialistas NO pueden pedir ni registrar adelantos; eso se hace en Caja
       const esEspecialista = currentUser && currentUser.role === "especialista";
       document.getElementById("cita-adelanto-wrapper").classList.toggle("hidden", esEspecialista);
 
@@ -2301,6 +2773,7 @@
             data.advancePaid = Number(appState.appointments[idx].advancePaid || 0);
           }
           appState.appointments[idx] = Object.assign({}, appState.appointments[idx], data);
+          enviarAGoogleSheets("cita_actualizada", appState.appointments[idx]);
         }
       } else {
         const nuevaCita = Object.assign({ id: "cit-" + Date.now() }, data);
@@ -2313,7 +2786,7 @@
       if (activeModule === "especialista") renderizarVistaEspecialista();
       if (activeModule === "caja") renderizarCaja();
       if (activeModule === "dashboard") renderizarDashboard();
-      showToast("✓ Cita guardada y reflejada en el feed en vivo.");
+      showToast("✓ Cita guardada.");
     }
 
     // --- CHECADOR DE TIEMPO CON DESCANSO ---
@@ -2342,15 +2815,17 @@
         salida: "Salida de turno"
       };
 
-      appState.timeLogs.unshift({
+      const nuevoLog = {
         id: "log-" + Date.now(),
         employeeId: emp.id,
         date: hoyISO(),
         type: type,
         time: horaActual()
-      });
+      };
+      appState.timeLogs.unshift(nuevoLog);
 
       saveState();
+      enviarAGoogleSheets("checador_reloj", { ...nuevoLog, employeeName: emp.name });
       renderizarLogChecadorHoy();
       if (activeModule === "especialista") renderizarVistaEspecialista();
       if (activeModule === "admin") renderizarAdmin();
@@ -2371,7 +2846,7 @@
       }).join("");
     }
 
-    // --- DASHBOARD CONTABLE, AGENDA Y CORTE DE VIERNES ---
+    // --- DASHBOARD CONTABLE ---
     function aplicarFiltroRapidoDashboard(tipo) {
       const hoy = hoyISO();
       if (tipo === "hoy") {
@@ -2395,7 +2870,7 @@
       const tickets = appState.tickets.filter(t => t.date >= start && t.date <= end);
       const gastos = appState.expenses.filter(g => g.date >= start && g.date <= end);
 
-      const ingresosServicios = tickets.reduce((acc, t) => acc + Number(t.serviceAmount || 0), 0);
+      const ingresosServicios = tickets.reduce((acc, t) => acc + Math.max(0, Number(t.serviceAmount || 0) - Number(t.refundedAmount || 0)), 0);
       const totalEfectivo = tickets.reduce((acc, t) => acc + Number(t.cashMxn || 0), 0);
       const totalDigital = tickets.reduce((acc, t) => acc + Number(t.digitalMxn || 0), 0);
       const totalGastos = gastos.reduce((acc, g) => acc + Number(g.amount || 0), 0);
@@ -2414,15 +2889,13 @@
       document.getElementById("dash-col-digital").textContent = formatMoney(totalDigital);
       document.getElementById("dash-utilidad-neta").textContent = formatMoney(utilidadNeta);
 
-      // Calendario visual también en el panel del Manager
-      renderizarCalendarioVisual("dash-calendario-widget", "dashboard");
+      renderizarCalendarioVisual("dash-calendario-widget");
       renderizarTarjetasCitasAgendadas(
         document.getElementById("dash-citas-lista"),
         document.getElementById("dash-dia-seleccionado-label"),
         false
       );
 
-      // Desglose por método de pago
       const metodos = ["efectivo_mxn", "efectivo_usd", "codi", "tarjeta", "transferencia", "mixto"];
       const nombresMetodo = {
         efectivo_mxn: "💵 Efectivo MXN",
@@ -2445,7 +2918,6 @@
         `;
       }).join("");
 
-      // Lista de Corte Semanal (Viernes)
       const periodoKey = `${start}_${end}`;
       document.getElementById("dash-nomina-list").innerHTML = nominaPorEmpleado.map(({ emp, calc }) => {
         const statusKey = `${periodoKey}_${emp.id}`;
@@ -2491,6 +2963,7 @@
     function cambiarEstadoPagoNomina(statusKey, value) {
       appState.weeklyPayrollStatus[statusKey] = value;
       saveState();
+      enviarAGoogleSheets("estado_nomina_semanal", { statusKey, status: value });
       renderizarDashboard();
       showToast(`Estado de pago actualizado a: ${value.toUpperCase()}`);
     }
@@ -2500,7 +2973,7 @@
       const end = document.getElementById("dash-fecha-fin").value || hoyISO();
       const tickets = appState.tickets.filter(t => t.date >= start && t.date <= end);
 
-      const headers = ["Fecha", "Hora", "Clienta", "Servicio", "Especialista", "Metodo", "Monto_Servicio_MXN", "Propina_MXN", "Columna_Efectivo", "Columna_Digital_Fiscal"];
+      const headers = ["Fecha", "Hora", "Clienta", "Servicio", "Especialista", "Metodo", "Monto_Servicio_MXN", "Devuelto_MXN", "Propina_MXN", "Columna_Efectivo", "Columna_Digital_Fiscal"];
       const rows = tickets.map(t => {
         const emp = appState.employees.find(e => e.id === t.employeeId);
         return [
@@ -2511,6 +2984,7 @@
           emp ? emp.name : "",
           t.method,
           Number(t.serviceAmount || 0).toFixed(2),
+          Number(t.refundedAmount || 0).toFixed(2),
           Number(t.tipAmount || 0).toFixed(2),
           Number(t.cashMxn || 0).toFixed(2),
           Number(t.digitalMxn || 0).toFixed(2)
@@ -2528,13 +3002,20 @@
       showToast("✓ Reporte contable CSV descargado.");
     }
 
-    // --- ADMINISTRACIÓN (MANAGER: EQUIPO, TAREAS ASIGNADAS, BOTONES VERDE/ROJO Y CATÁLOGO) ---
+    // --- ADMINISTRACIÓN ---
     function renderizarAdmin() {
       document.getElementById("cfg-nombre-negocio").value = appState.config.businessName || "Meraki Studio";
       document.getElementById("cfg-tipo-cambio").value = appState.config.exchangeRate || 19.5;
       document.getElementById("cfg-codi-clabe").value = appState.config.codiClabe || "";
+      document.getElementById("cfg-custom-logo").value = appState.config.customLogoUrl || "";
       document.getElementById("cfg-sheets-webhook").value = appState.config.sheetsWebhookUrl || "";
 
+      document.getElementById("pixel-activo").checked = Boolean(appState.pixel && appState.pixel.active);
+      document.getElementById("pixel-id-input").value = (appState.pixel && appState.pixel.pixelId) || "";
+      document.getElementById("pixel-code-input").value = (appState.pixel && appState.pixel.snippet) || "";
+
+      actualizarIndicadoresModo();
+      aplicarLogoYMarca();
       renderizarCheckboxesTareasEmpleado([]);
 
       document.getElementById("admin-empleados-list").innerHTML = appState.employees.map(emp => {
@@ -2562,7 +3043,6 @@
                 </div>
               </div>
 
-              <!-- Botón Verde (Entrada) y Botón Rojo (Salida) junto al nombre -->
               <div class="flex flex-wrap items-center gap-1.5">
                 <button type="button" onclick="marcarAsistenciaRapidaManager('${escapeHtml(emp.id)}', 'entrada')"
                         class="px-2.5 py-1 rounded-xl ${esActivo ? 'bg-emerald-600 text-white shadow-xs' : 'bg-emerald-100 hover:bg-emerald-200 text-emerald-900'} font-extrabold cursor-pointer">
@@ -2661,12 +3141,16 @@
       if (pendingDeleteEmpId !== empId) {
         pendingDeleteEmpId = empId;
         renderizarAdmin();
-        showToast("Presiona 'Confirmar Borrar' para eliminar definitivamente al usuario.", "error");
+        showToast("Presiona 'Confirmar Borrar' para eliminar al usuario.", "error");
         return;
       }
       pendingDeleteEmpId = null;
+      const eliminado = appState.employees.find(e => e.id === empId);
       appState.employees = appState.employees.filter(e => e.id !== empId);
       saveState();
+      if (eliminado) {
+        enviarAGoogleSheets("empleado_eliminado", { id: eliminado.id, name: eliminado.name });
+      }
       renderizarAdmin();
       showToast("✓ Usuario eliminado del equipo.");
     }
@@ -2687,10 +3171,11 @@
       const idxByPin = appState.employees.findIndex(e => String(e.pin) === pin && e.id !== editId);
 
       if (idxByPin !== -1) {
-        showToast("Ese PIN ya está asignado a otro usuario. Usa otro PIN.", "error");
+        showToast("Ese PIN ya está asignado a otro usuario.", "error");
         return;
       }
 
+      let registroEmp = null;
       if (idxById !== -1) {
         appState.employees[idxById] = {
           ...appState.employees[idxById],
@@ -2701,8 +3186,9 @@
           payValue,
           assignedServices
         };
+        registroEmp = appState.employees[idxById];
       } else {
-        appState.employees.push({
+        registroEmp = {
           id: "emp-" + Date.now(),
           name,
           pin,
@@ -2710,11 +3196,20 @@
           payType,
           payValue,
           assignedServices
-        });
+        };
+        appState.employees.push(registroEmp);
       }
 
       limpiarFormEmpleado();
       saveState();
+      enviarAGoogleSheets("empleado_guardado", {
+        id: registroEmp.id,
+        name: registroEmp.name,
+        role: registroEmp.role,
+        payType: registroEmp.payType,
+        payValue: registroEmp.payValue,
+        assignedServices: registroEmp.assignedServices
+      });
       renderizarAdmin();
       showToast("✓ Usuario y tareas guardados.");
     }
@@ -2724,9 +3219,11 @@
       appState.config.businessName = document.getElementById("cfg-nombre-negocio").value.trim();
       appState.config.exchangeRate = Number(document.getElementById("cfg-tipo-cambio").value || 19.5);
       appState.config.codiClabe = document.getElementById("cfg-codi-clabe").value.trim();
+      appState.config.customLogoUrl = document.getElementById("cfg-custom-logo").value.trim();
       appState.config.sheetsWebhookUrl = document.getElementById("cfg-sheets-webhook").value.trim();
       document.getElementById("header-business-name").textContent = appState.config.businessName;
       saveState();
+      aplicarLogoYMarca();
       showToast("✓ Configuración guardada.");
     }
 
@@ -2788,7 +3285,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `respaldo-meraki-${hoyISO()}.json`;
+      a.download = `respaldo-meraki-${activeMode}-${hoyISO()}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast("✓ Archivo de respaldo (.JSON) descargado.");
@@ -2806,6 +3303,8 @@
           }
           appState = imported;
           saveState();
+          aplicarLogoYMarca();
+          aplicarBloquePixelEnPagina();
           renderizarAdmin();
           showToast("✓ Respaldo cargado correctamente.");
         } catch (err) {
@@ -2815,9 +3314,8 @@
       reader.readAsText(file);
     }
 
-    // Actualización en vivo entre pestañas o ventanas abiertas sin refrescar página
     window.addEventListener("storage", function(e) {
-      if (e.key === STORAGE_KEY) {
+      if (e.key === storageKeyForMode(activeMode) || e.key === MODE_STORAGE_KEY) {
         loadState();
         if (!currentUser) {
           renderDemoPins();
@@ -2830,25 +3328,12 @@
       }
     });
 
-    // Sincronizar favicon con logo.png del mismo folder (con respaldo automático si no existe)
-    function inicializarLogoYFavicon() {
-      const testImg = new Image();
-      testImg.onload = function() {
-        const fav = document.getElementById("meraki-favicon");
-        if (fav) fav.href = "logo.png";
-      };
-      testImg.onerror = function() {
-        const fav = document.getElementById("meraki-favicon");
-        if (fav) fav.href = MERAKI_FALLBACK_LOGO;
-      };
-      testImg.src = "logo.png";
-    }
-
-    // Soporte de teclado físico para el login por PIN
     document.addEventListener("keydown", function(e) {
       if (currentUser) return;
       const checadorModal = document.getElementById("modal-checador");
       if (checadorModal && !checadorModal.classList.contains("hidden")) return;
+      const revModal = document.getElementById("modal-reverso-manager");
+      if (revModal && !revModal.classList.contains("hidden")) return;
 
       if (e.key >= "0" && e.key <= "9") {
         agregarDigitoPin(e.key);
@@ -2863,9 +3348,8 @@
       }
     });
 
-    // Inicialización al cargar
     loadState();
-    inicializarLogoYFavicon();
+    aplicarLogoYMarca();
     document.getElementById("header-business-name").textContent = appState.config.businessName;
     renderDemoPins();
   </script>
