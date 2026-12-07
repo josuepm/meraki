@@ -171,9 +171,8 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
       <a href="#inicio" class="flex items-center gap-3 shrink-0 group">
         <img
-          src="meraki logo.jpg"
+          src="meraki logo.webp"
           alt="Meraki Studio"
-          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22%3E%3Crect width=%2280%22 height=%2280%22 rx=%2218%22 fill=%22%23fffdfb%22 stroke=%22%23c9a679%22 stroke-width=%222%22/%3E%3Ctext x=%2240%22 y=%2247%22 text-anchor=%22middle%22 font-family=%22Georgia,serif%22 font-size=%2226%22 font-weight=%22bold%22 fill=%22%237c3f55%22%3EM%3C/text%3E%3C/svg%3E';"
           class="w-12 h-12 rounded-2xl object-contain bg-[#fffdfb] border border-arena shadow-sm p-0.5"
         />
         <div>
@@ -433,7 +432,6 @@
           <img
             src="salon/Seytu.webp"
             alt="Cosmética SEYTÚ y Nutrición Omnilife en Meraki Studio"
-            onerror="this.onerror=null;this.src='https://placehold.co/800x700/efe8df/7c3f55?text=SEYT%C3%9A+%26+Omnilife';"
             class="w-full h-full object-cover object-center"
             loading="lazy"
           />
@@ -508,7 +506,6 @@
         <img
           src="salon/Cursos.webp"
           alt="Talleres y Clases Presenciales en Meraki Studio"
-          onerror="this.onerror=null;this.src='https://placehold.co/400x300/efe8df/7c3f55?text=Clases+Meraki';"
           class="w-full sm:w-44 h-36 sm:h-28 rounded-2xl object-cover object-center shrink-0 border border-arena"
           loading="lazy"
         />
@@ -669,7 +666,7 @@
   </section>
 
   <!-- =====================================================================
-       10. FOOTER INTACTO (#261a1e, 3 COLUMNAS + BARRA INFERIOR DE 3 ELEMENTOS)
+       10. FOOTER (#261a1e, 3 COLUMNAS + BARRA INFERIOR LIMPIA)
   ====================================================================== -->
   <footer class="bg-[#261a1e] text-cremaSuave border-t border-vino/30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -706,13 +703,13 @@
         </div>
       </div>
 
-      <!-- Barra Inferior de 3 Elementos -->
-      <div class="pt-6 grid grid-cols-1 sm:grid-cols-3 items-center gap-4 text-xs text-cremaSuave/65">
+      <!-- Barra Inferior -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cremaSuave/65">
         <p class="text-center sm:text-left">
           © 2026 Meraki Studio · Ciudad Juárez, Chihuahua. Todos los derechos reservados.
         </p>
 
-        <div class="text-center">
+        <div class="text-center sm:text-right">
           <a
             href="https://wa.me/526568204699?text=Hola%20M%C3%A1rquez%20Studio%2C%20me%20interesa%20una%20p%C3%A1gina%20web%20para%20mi%20negocio"
             target="_blank"
@@ -720,16 +717,6 @@
             class="text-cremaSuave/85 hover:text-dorado transition font-medium"
           >
             Hecho por Márquez Studio
-          </a>
-        </div>
-
-        <div class="text-center sm:text-right">
-          <a
-            href="minipos.html"
-            class="text-cremaSuave/50 hover:text-dorado transition text-[11px] tracking-wider"
-            title="Acceso Equipo Meraki"
-          >
-            Acceso Equipo
           </a>
         </div>
       </div>
@@ -1486,9 +1473,7 @@
             escapeHTML(item.image) +
             '" alt="' +
             escapeHTML(item.title) +
-            ' en Meraki Studio" onerror="this.onerror=null;this.src=\'https://placehold.co/800x500/efe8df/7c3f55?text=' +
-            encodeURIComponent(item.title) +
-            '\';" class="w-full h-full object-cover object-center" loading="lazy" />' +
+            ' en Meraki Studio" class="w-full h-full object-cover object-center" loading="lazy" />' +
             '</div>' +
             '<div class="p-6 space-y-3">' +
             '<span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ' +
@@ -1754,7 +1739,7 @@
       }
 
       /* -------------------------------------------------------------------
-         7. LOS 13 PROGRAMAS DIGITALES DE HOTMART (MATCH EXACTO CON hotmart/)
+         7. LOS 13 PROGRAMAS DIGITALES DE HOTMART (FORMATO .WEBP)
       ------------------------------------------------------------------- */
       const HOTMART_13_PROGRAMS = [
         {
@@ -1762,7 +1747,6 @@
           category: 'Pestañas y Mirada',
           title: 'Extensiones de Pestañas - De Cero a Experta',
           image: 'hotmart/Extensiones de pestañas - De Cero a Experta.webp',
-          altExtensions: ['hotmart/Extensiones de pestañas - De Cero a Experta.PNG', 'hotmart/Extensiones de pestañas - De Cero a Experta.jpg'],
           url: 'https://go.hotmart.com/Q108160193L',
           desc: 'Domina técnica clásica, aislamiento limpio, curvaturas y retención profesional paso a paso.'
         },
@@ -1771,7 +1755,6 @@
           category: 'Uñas y Pedicura',
           title: 'Técnicas Avanzadas para Pedicuristas',
           image: 'hotmart/Técnicas Avanzadas para Pedicuristas.webp',
-          altExtensions: ['hotmart/Técnicas Avanzadas para Pedicuristas.PNG', 'hotmart/Técnicas Avanzadas para Pedicuristas.jpg'],
           url: 'https://go.hotmart.com/M108160238N',
           desc: 'Protocolos avanzados de cuidado podal, higiene, esmaltado y acabados impecables en cabina.'
         },
@@ -1779,8 +1762,7 @@
           id: 'hm-03',
           category: 'Pestañas y Mirada',
           title: 'Extensionista Experta',
-          image: 'hotmart/Extensionista Experta.PNG',
-          altExtensions: ['hotmart/Extensionista Experta.webp', 'hotmart/Extensionista Experta.png', 'hotmart/Extensionista Experta.jpg'],
+          image: 'hotmart/Extensionista Experta.webp',
           url: 'https://go.hotmart.com/T108160551B',
           desc: 'Perfecciona diseño de mirada, mapeo personalizado y retención duradera para clientas exigentes.'
         },
@@ -1789,7 +1771,6 @@
           category: 'Cosmética Natural',
           title: 'Exfoliantes Corporales: Aprende y Emprende desde Casa',
           image: 'hotmart/Exfoliantes Corporales Aprende y Emprende desde Casa.webp',
-          altExtensions: ['hotmart/Exfoliantes Corporales Aprende y Emprend.webp', 'hotmart/Exfoliantes Corporales Aprende y Emprende desde Casa.PNG'],
           url: 'https://go.hotmart.com/S108160622K',
           desc: 'Elabora exfoliantes artesanales con texturas sensoriales para uso en spa o venta propia.'
         },
@@ -1798,7 +1779,6 @@
           category: 'Cabello y Color',
           title: 'Colorista Experto 2.0',
           image: 'hotmart/Colorista Experto 2.0.webp',
-          altExtensions: ['hotmart/Colorista Experto 2.0.PNG', 'hotmart/Colorista Experto 2.0.jpg'],
           url: 'https://go.hotmart.com/G108160770D',
           desc: 'Domina colorimetría capilar, neutralización, mechas y tonos luminosos con seguridad.'
         },
@@ -1807,7 +1787,6 @@
           category: 'Cosmética Natural',
           title: 'El Arte de las Mantequillas Corporales',
           image: 'hotmart/El Arte de las Mantequillas Corporales.webp',
-          altExtensions: ['hotmart/El Arte de las Mantequillas Corporales.PNG', 'hotmart/El Arte de las Mantequillas Corporales.jpg'],
           url: 'https://go.hotmart.com/O108160881A',
           desc: 'Fórmulas batidas de hidratación profunda con ingredientes botánicos para cabina y venta.'
         },
@@ -1816,7 +1795,6 @@
           category: 'Maquillaje',
           title: 'Maquillaje Perfecto 2.0',
           image: 'hotmart/Maquillaje Perfecto 2.0.webp',
-          altExtensions: ['hotmart/Maquillaje Perfecto 2.0.PNG', 'hotmart/Maquillaje Perfecto 2.0.jpg'],
           url: 'https://go.hotmart.com/A108173776T',
           desc: 'Preparación de piel, visagismo y acabados sociales o editoriales de larga duración.'
         },
@@ -1825,7 +1803,6 @@
           category: 'Pestañas y Mirada',
           title: 'Método Lash Art',
           image: 'hotmart/Método Lash Art.webp',
-          altExtensions: ['hotmart/Método Lash Art.PNG', 'hotmart/Método Lash Art.jpg'],
           url: 'https://go.hotmart.com/O108173798R',
           desc: 'Técnicas artísticas y efectos modernos en extensiones de pestañas para destacar tu trabajo.'
         },
@@ -1834,7 +1811,6 @@
           category: 'Uñas y Pedicura',
           title: 'Manicura Rusa High Level',
           image: 'hotmart/Manicura Rusa High Level.webp',
-          altExtensions: ['hotmart/Manicura Rusa High Level.PNG', 'hotmart/Manicura Rusa High Level.jpeg'],
           url: 'https://go.hotmart.com/P108173814A',
           desc: 'Limpieza avanzada de cutícula, nivelación perfecta y esmaltado cercano a cutícula.'
         },
@@ -1842,8 +1818,7 @@
           id: 'hm-10',
           category: 'Faciales y Cejas',
           title: 'BB Glow + BB Lips',
-          image: 'hotmart/BB Glow + BB Lips.PNG',
-          altExtensions: ['hotmart/BB Glow + BB Lips.webp', 'hotmart/BB Glow + BB Lips.png', 'hotmart/BB Glow + BB Lips.jpg'],
+          image: 'hotmart/BB Glow + BB Lips.webp',
           url: 'https://go.hotmart.com/F108173819C',
           desc: 'Protocolos estéticos de luminosidad facial y revitalización de color e hidratación en labios.'
         },
@@ -1851,8 +1826,7 @@
           id: 'hm-11',
           category: 'Cosmética Natural',
           title: 'Crea tu Mantequilla Corporal Perfecta en 72 Horas',
-          image: 'hotmart/Crea tu Mantequilla Corporal Perfecta en 72 Horas.jpg',
-          altExtensions: ['hotmart/Crea tu Mantequilla Corporal Perfecta en 72 Horas.webp', 'hotmart/Crea tu Mantequilla Corporal Perfecta en 7.webp', 'hotmart/Crea tu Mantequilla Corporal Perfecta en 72 Horas.PNG'],
+          image: 'hotmart/Crea tu Mantequilla Corporal Perfecta en 72 Horas.webp',
           url: 'https://go.hotmart.com/S108173840V',
           desc: 'Guía práctica acelerada para formular y lanzar tu línea corporal en tiempo récord.'
         },
@@ -1861,7 +1835,6 @@
           category: 'Faciales y Cejas',
           title: 'Workshop Restauración de Cejas',
           image: 'hotmart/Workshop Restauración de Cejas.webp',
-          altExtensions: ['hotmart/Workshop Restauración de Cejas.PNG', 'hotmart/Workshop Restauración de Cejas.jpg'],
           url: 'https://go.hotmart.com/Y108173865S',
           desc: 'Diseño anatómico, recuperación y técnicas profesionales para cejas armoniosas.'
         },
@@ -1870,34 +1843,12 @@
           category: 'Depilación',
           title: 'Curso Profesional de Depilación con Cera 3 en 1 + Bonos',
           image: 'hotmart/Curso Profesional de Depilación con Cera 3 en 1 + Bonos.webp',
-          altExtensions: ['hotmart/Curso Profesional de Depilación con Cera 3 en 1 + Bonos.PNG', 'hotmart/Curso Profesional de Depilación con Cera 3 en 1.webp'],
           url: 'https://go.hotmart.com/U108173878Q',
           desc: 'Domina cera española, tibia y roll-on con técnicas cómodas y protocolos de higiene.'
         }
       ];
 
       let activeAcademyCat = 'Todas';
-
-      function bindHotmartFallbackImages() {
-        document.querySelectorAll('.hotmart-course-img').forEach(function (img) {
-          if (img.dataset.bound === '1') return;
-          img.dataset.bound = '1';
-          const alts = (img.getAttribute('data-alts') || '')
-            .split('|')
-            .map(function (s) { return s.trim(); })
-            .filter(Boolean);
-          const title = img.getAttribute('alt') || 'Programa Meraki';
-          let idx = 0;
-
-          img.addEventListener('error', function () {
-            if (idx < alts.length) {
-              img.src = alts[idx++];
-            } else {
-              img.src = 'https://placehold.co/800x520/efe8df/7c3f55?text=' + encodeURIComponent(title);
-            }
-          });
-        });
-      }
 
       function renderAcademySection() {
         const pillsEl = document.getElementById('academyFilterPills');
@@ -1951,18 +1902,15 @@
 
         gridEl.innerHTML = filtered
           .map(function (prog) {
-            const altsAttr = (prog.altExtensions || []).join('|');
             return (
               '<article class="bg-[#fffdfb] rounded-3xl overflow-hidden border border-arena shadow-tarjeta flex flex-col justify-between transition hover:-translate-y-0.5">' +
               '<div>' +
               '<div class="aspect-[16/10] w-full bg-arena overflow-hidden">' +
               '<img src="' +
               escapeHTML(prog.image) +
-              '" data-alts="' +
-              escapeHTML(altsAttr) +
               '" alt="' +
               escapeHTML(prog.title) +
-              '" class="hotmart-course-img w-full h-full object-cover object-center" loading="lazy" />' +
+              '" class="w-full h-full object-cover object-center" loading="lazy" />' +
               '</div>' +
               '<div class="p-6 space-y-2.5">' +
               '<span class="inline-block px-3 py-1 rounded-full bg-doradoSuave text-tinta text-[11px] font-bold">' +
@@ -1987,8 +1935,6 @@
             );
           })
           .join('');
-
-        bindHotmartFallbackImages();
       }
 
       /* -------------------------------------------------------------------
