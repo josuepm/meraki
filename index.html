@@ -1,0 +1,2799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meraki Studio | Salón de Belleza, Spa, Terapias &amp; Academia en Ciudad Juárez</title>
+  <link rel="icon" type="image/webp" href="meraki logo.webp" />
+  <meta
+    name="description"
+    content="Meraki Studio en Av. Benito Juárez 378, Col. Centro, Ciudad Juárez. Belleza, spa, masajes, acupuntura, auriculoterapia, ventosas, faciales, aparatología, pestañas, uñas, cabello, depilación y academia."
+  />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- =====================================================================
+       CONFIGURACIÓN DE PÍXELES DE RASTREO (NO VISIBLE EN EL FRONTEND)
+       Coloca aquí los IDs y activa `enabled: true` cuando desees dispararlos.
+       Compatible con: Meta Pixel, Google Tag (gtag.js), TikTok Pixel,
+       LinkedIn Insight Tag, X Pixel, Pinterest Tag, Snap Pixel y Microsoft UET.
+  ====================================================================== -->
+  <script id="meraki-tracking-pixels-config">
+    window.MERAKI_PIXELS_CONFIG = {
+      meta: { enabled: false, id: "" },          // Ejemplo: "123456789012345"
+      google: { enabled: false, id: "" },        // Ejemplo: "G-XXXXXXXXXX" o "AW-XXXXXXXXX"
+      tiktok: { enabled: false, id: "" },        // Ejemplo: "CXXXXXXXXXXXXXXXXXXX"
+      linkedin: { enabled: false, id: "" },      // Ejemplo: "1234567"
+      x: { enabled: false, id: "" },             // Ejemplo: "o1234"
+      pinterest: { enabled: false, id: "" },     // Ejemplo: "2612345678901"
+      snapchat: { enabled: false, id: "" },      // Ejemplo: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+      bing: { enabled: false, id: "" }           // Ejemplo: "12345678"
+    };
+  </script>
+
+  <!-- Cargador de píxeles activos -->
+  <script>
+    (function () {
+      var cfg = window.MERAKI_PIXELS_CONFIG || {};
+      function inject(src) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        document.head.appendChild(s);
+      }
+      if (cfg.meta && cfg.meta.enabled && cfg.meta.id) {
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', cfg.meta.id);
+        fbq('track', 'PageView');
+      }
+      if (cfg.google && cfg.google.enabled && cfg.google.id) {
+        inject('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.google.id));
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){window.dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', cfg.google.id);
+      }
+      if (cfg.tiktok && cfg.tiktok.enabled && cfg.tiktok.id) {
+        inject('https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=' + encodeURIComponent(cfg.tiktok.id));
+      }
+      if (cfg.linkedin && cfg.linkedin.enabled && cfg.linkedin.id) {
+        window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+        window._linkedin_data_partner_ids.push(cfg.linkedin.id);
+        inject('https://snap.licdn.com/li.lms-analytics/insight.min.js');
+      }
+      if (cfg.snapchat && cfg.snapchat.enabled && cfg.snapchat.id) {
+        inject('https://sc-static.net/scevent.min.js');
+      }
+    })();
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: '#f7f3ee',
+            cremaSuave: '#f2ebe2',
+            arena: '#e8dfd4',
+            vino: '#7c3f55',
+            vinoOscuro: '#612f41',
+            vinoClaro: '#f4e6ec',
+            dorado: '#c9a679',
+            doradoSuave: '#f5ede2',
+            tinta: '#261a1e',
+            tintaSuave: '#635359'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            editorial: '0 20px 45px -15px rgba(38, 26, 30, 0.14)',
+            tarjeta: '0 10px 28px -10px rgba(38, 26, 30, 0.08)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #f7f3ee;
+      color: #261a1e;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f7f3ee;
+      color: #261a1e;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Carrusel con encuadre abierto y natural sin zoom exagerado ni pixelado */
+    .hero-bg-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      transform: none;
+      transition: opacity 0.9s ease-in-out;
+    }
+
+    .hero-bg-layer.active {
+      opacity: 1;
+    }
+
+    .hero-bg-layer.inactive {
+      opacity: 0;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f2ebe2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c9a679;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7c3f55;
+    }
+  </style>
+</head>
+<body class="bg-crema text-tinta antialiased selection:bg-vino selection:text-white">
+
+  <!-- =====================================================================
+       2. HEADER LIMPIO CON LOGO ORIGINAL (SIN FRANJA SUPERIOR EXTRA)
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-crema/95 backdrop-blur-md border-b border-arena">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-3 shrink-0 group">
+        <img
+          src="meraki logo.jpg"
+          alt="Meraki Studio"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22%3E%3Crect width=%2280%22 height=%2280%22 rx=%2218%22 fill=%22%23fffdfb%22 stroke=%22%23c9a679%22 stroke-width=%222%22/%3E%3Ctext x=%2240%22 y=%2247%22 text-anchor=%22middle%22 font-family=%22Georgia,serif%22 font-size=%2226%22 font-weight=%22bold%22 fill=%22%237c3f55%22%3EM%3C/text%3E%3C/svg%3E';"
+          class="w-12 h-12 rounded-2xl object-contain bg-[#fffdfb] border border-arena shadow-sm p-0.5"
+        />
+        <div>
+          <span class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-tinta block leading-none">
+            Meraki Studio
+          </span>
+          <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-vino font-semibold block mt-1">
+            BELLEZA &amp; BIENESTAR
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegación Desktop -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-tintaSuave">
+        <a href="#promociones-minipos" id="navPromosLink" class="hidden hover:text-vino transition py-2">Promociones</a>
+        <a href="#servicios" class="hover:text-vino transition py-2">Servicios</a>
+        <a href="#seytu-omnilife" class="hover:text-vino transition py-2">SEYTÚ &amp; Omnilife</a>
+        <a href="#academia" class="hover:text-vino transition py-2">Academia &amp; Programas</a>
+        <a href="#ubicacion" class="hover:text-vino transition py-2">Ubicación</a>
+      </nav>
+
+      <!-- Botones de Acción -->
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <button
+          type="button"
+          data-open-catalog="Todas"
+          class="hidden sm:inline-flex px-4 py-2.5 rounded-full bg-cremaSuave hover:bg-arena border border-dorado/60 text-tinta text-sm font-semibold transition cursor-pointer"
+        >
+          Ver catálogo
+        </button>
+
+        <button
+          type="button"
+          data-open-citador
+          class="px-5 py-2.5 rounded-full bg-vino hover:bg-vinoOscuro text-white text-sm font-semibold shadow-sm transition transform active:scale-95 cursor-pointer"
+        >
+          Agendar Cita
+        </button>
+
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          class="md:hidden p-2.5 rounded-xl border border-arena text-tinta hover:bg-cremaSuave transition"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Móvil -->
+    <div id="mobileMenuDrawer" class="hidden md:hidden bg-crema border-b border-arena px-4 pt-3 pb-5 space-y-2">
+      <a href="#promociones-minipos" id="mobilePromosLink" class="hidden block px-3 py-2.5 rounded-xl text-sm font-semibold text-vino hover:bg-cremaSuave">Promociones &amp; Avisos</a>
+      <a href="#servicios" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-tinta hover:bg-cremaSuave">Servicios</a>
+      <a href="#seytu-omnilife" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-tinta hover:bg-cremaSuave">SEYTÚ &amp; Omnilife</a>
+      <a href="#academia" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-tinta hover:bg-cremaSuave">Academia &amp; Programas</a>
+      <a href="#ubicacion" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-tinta hover:bg-cremaSuave">Ubicación</a>
+      <button type="button" data-open-catalog="Todas" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-vino hover:bg-cremaSuave">
+        Ver catálogo completo (99 servicios)
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       3. HERO CON CARRUSEL AJUSTADO (9 FOTOS) Y 5 ESTRELLAS DE GOOGLE
+  ====================================================================== -->
+  <section id="inicio" class="relative min-h-[560px] lg:min-h-[630px] flex items-center overflow-hidden bg-tinta">
+    <div id="heroBgLayerA" class="hero-bg-layer active" style="background-image: url('salon/Masaje.webp');"></div>
+    <div id="heroBgLayerB" class="hero-bg-layer inactive" style="background-image: url('salon/Faciales.webp');"></div>
+
+    <!-- Overlay oscuro legible -->
+    <div
+      class="absolute inset-0 z-10"
+      style="background: linear-gradient(100deg, rgba(38, 26, 30, 0.85) 0%, rgba(38, 26, 30, 0.64) 55%, rgba(124, 63, 85, 0.28) 100%);"
+    ></div>
+
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Columna Izquierda -->
+        <div class="lg:col-span-7 text-white space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-semibold text-doradoSuave">
+            <span class="text-amber-300 tracking-wider text-sm" aria-hidden="true">★★★★★</span>
+            <span>5.0 en Google · Ciudad Juárez</span>
+          </div>
+
+          <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-white">
+            Tu momento de cuidado, armonía y belleza hecha con el alma.
+          </h1>
+
+          <p class="text-base sm:text-lg text-cremaSuave/95 max-w-2xl leading-relaxed font-normal">
+            Un espacio cálido y profesional en Av. Benito Juárez 378, Col. Centro, Ciudad Juárez: masajes, acupuntura, auriculoterapia, ventosas, faciales, aparatología, pestañas, uñas, cabello y depilación.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <button
+              type="button"
+              data-open-citador
+              class="px-7 py-3.5 rounded-full bg-vino hover:bg-vinoOscuro text-white font-semibold text-sm sm:text-base shadow-editorial transition transform active:scale-95 cursor-pointer"
+            >
+              Agendar Cita en Línea
+            </button>
+            <button
+              type="button"
+              data-open-catalog="Todas"
+              class="px-7 py-3.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-semibold text-sm sm:text-base transition cursor-pointer"
+            >
+              Ver catálogo
+            </button>
+          </div>
+
+          <!-- Indicadores interactivos de las 9 diapositivas -->
+          <div class="pt-4 flex flex-wrap items-center gap-4">
+            <div id="heroDotsContainer" class="flex items-center gap-2"></div>
+            <span id="heroCaptionLabel" class="text-xs uppercase tracking-[0.18em] text-doradoSuave font-bold">
+              MASAJES Y SPA
+            </span>
+          </div>
+        </div>
+
+        <!-- Tarjeta Lateral: AGENDA INTELIGENTE -->
+        <div class="lg:col-span-5">
+          <div class="bg-[#fffdfb]/95 backdrop-blur-md text-tinta rounded-3xl p-6 sm:p-8 shadow-editorial border border-dorado/40 space-y-5">
+            <div class="border-b border-arena pb-4">
+              <span class="text-xs uppercase tracking-widest text-vino font-bold">AGENDA INTELIGENTE</span>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-tinta mt-0.5">
+                Multi-Servicio en una Visita
+              </h2>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-tintaSuave">
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-vinoClaro text-vino flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                <span>Combina varios tratamientos en una sola visita con cálculo automático de duración y precio en pesos.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-vinoClaro text-vino flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                <span>Si el horario que buscas está lleno, activa el aviso por correo, WhatsApp o Telegram para notificarte en cuanto se libere.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-vinoClaro text-vino flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                <span>Ubicados en <strong>Av. Benito Juárez 378, Col. Centro</strong>, Ciudad Juárez, Chih.</span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              data-open-citador
+              class="w-full py-3.5 px-5 rounded-2xl bg-tinta hover:bg-vino text-white font-semibold text-sm transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Armar mi Cita Ahora</span>
+              <span aria-hidden="true">-&gt;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. BLOQUE DINÁMICO DE PROMOCIONES / ANUNCIOS DESDE MINIPOS
+  ====================================================================== -->
+  <section id="promociones-minipos" class="hidden py-12 px-4 sm:px-6 lg:px-8 bg-cremaSuave border-b border-arena">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span id="miniposPromoEyebrow" class="text-xs uppercase tracking-[0.22em] text-vino font-bold">
+            Promociones &amp; Avisos Vigentes
+          </span>
+          <h2 id="miniposPromoHeading" class="font-editorial text-3xl sm:text-4xl font-bold text-tinta mt-1">
+            Especiales del Mes en Meraki Studio
+          </h2>
+        </div>
+        <button
+          type="button"
+          data-open-citador
+          class="px-5 py-2.5 rounded-full bg-vino hover:bg-vinoOscuro text-white text-xs sm:text-sm font-bold transition self-start sm:self-auto cursor-pointer"
+        >
+          Reservar Promoción
+        </button>
+      </div>
+      <div id="miniposPromosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. SECCIÓN DE 9 ESPECIALIDADES + CATÁLOGO DE 99 SERVICIOS EN POP-UP
+  ====================================================================== -->
+  <section id="servicios" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto space-y-4">
+      <span class="inline-block text-xs uppercase tracking-[0.25em] text-vino font-bold">
+        ESPECIALIDADES MERAKI STUDIO
+      </span>
+      <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-tinta">
+        Cuidado Integral y Belleza
+      </h2>
+      <p class="text-tintaSuave text-sm sm:text-base leading-relaxed">
+        Atención personalizada en cada sesión. Conoce nuestras 9 áreas de especialidad y abre el catálogo completo para ver los 99 servicios y precios.
+      </p>
+
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+        <button
+          type="button"
+          data-open-catalog="Todas"
+          class="px-7 py-3.5 rounded-full bg-vino hover:bg-vinoOscuro text-white text-sm sm:text-base font-bold shadow-editorial transition transform active:scale-95 cursor-pointer"
+        >
+          Ver catálogo
+        </button>
+        <span id="topCartPill" class="hidden inline-flex items-center gap-2 px-4 py-2 rounded-full bg-doradoSuave border border-dorado/60 text-tinta text-xs sm:text-sm font-bold">
+          <span id="topCartCount">0</span> servicio(s) en tu cita
+        </span>
+      </div>
+    </div>
+
+    <!-- Grid de 9 Tarjetas de Especialidades -->
+    <div id="specialtiesNineGrid" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+    <!-- Barra Flotante Inferior al agregar servicios -->
+    <div
+      id="bookingFloatingBar"
+      class="hidden fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-6 sm:left-auto z-30 bg-tinta text-white rounded-2xl p-4 shadow-editorial border border-dorado/40 flex items-center justify-between gap-4 max-w-lg"
+    >
+      <div>
+        <p class="text-[11px] text-doradoSuave uppercase tracking-wider font-semibold">Servicios seleccionados</p>
+        <p class="text-sm font-bold mt-0.5">
+          <span id="floatingBarCount">0</span> servicio(s) · <span id="floatingBarMins">0</span> min · <span id="floatingBarPrice">$0</span>
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          data-open-catalog="Todas"
+          class="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition cursor-pointer"
+        >
+          Ver catálogo
+        </button>
+        <button
+          type="button"
+          data-open-citador
+          class="px-4 py-2.5 rounded-xl bg-vino hover:bg-vinoOscuro text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+        >
+          Agendar -&gt;
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. BLOQUE COSMÉTICA SEYTÚ & NUTRICIÓN OMNILIFE
+  ====================================================================== -->
+  <section id="seytu-omnilife" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="rounded-3xl bg-gradient-to-br from-cremaSuave via-arena/60 to-doradoSuave border border-dorado/45 overflow-hidden shadow-editorial">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <div class="lg:col-span-5 relative min-h-[270px] sm:min-h-[360px] bg-arena">
+          <img
+            src="salon/Seytu.webp"
+            alt="Cosmética SEYTÚ y Nutrición Omnilife en Meraki Studio"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x700/efe8df/7c3f55?text=SEYT%C3%9A+%26+Omnilife';"
+            class="w-full h-full object-cover object-center"
+            loading="lazy"
+          />
+          <div class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-[#fffdfb]/95 backdrop-blur-sm text-vino text-xs font-bold shadow-sm">
+            Distribuidora Autorizada
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-5">
+          <span class="text-xs uppercase tracking-[0.24em] text-vino font-bold">
+            Cuidado en Casa &amp; Bienestar Integral
+          </span>
+          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-tinta leading-tight">
+            Cosmética SEYTÚ &amp; Nutrición Omnilife
+          </h2>
+          <p class="text-tintaSuave text-sm sm:text-base leading-relaxed">
+            Prolonga los resultados de tus tratamientos faciales, capilares y corporales con fórmulas hipoalergénicas, libres de parabenos y no probadas en animales, acompañadas de suplementación nutricional para radiar belleza y vitalidad desde adentro.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1 text-sm">
+            <div class="p-4 rounded-2xl bg-[#fffdfb]/90 border border-dorado/30">
+              <strong class="text-tinta block">Línea SEYTÚ Cosmética</strong>
+              <span class="text-xs text-tintaSuave">Sueros faciales, cuidado capilar, maquillaje de larga duración y skincare diario.</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#fffdfb]/90 border border-dorado/30">
+              <strong class="text-tinta block">Línea Omnilife Bienestar</strong>
+              <span class="text-xs text-tintaSuave">Colágeno, antioxidantes y nutrición celular para piel, cabello, uñas y energía.</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <button
+              type="button"
+              id="openSeytuModalBtn"
+              class="px-6 py-3 rounded-full bg-vino hover:bg-vinoOscuro text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+            >
+              Explorar Catálogo SEYTÚ -&gt;
+            </button>
+            <a
+              href="https://wa.me/526567989207?text=Hola%20Meraki%20Studio%2C%20me%20interesa%20asesor%C3%ADa%20personalizada%20sobre%20cosm%C3%A9tica%20SEYT%C3%9A%20y%20nutrici%C3%B3n%20Omnilife."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-6 py-3 rounded-full bg-[#fffdfb] hover:bg-cremaSuave border border-vino/30 text-vino text-sm font-semibold transition"
+            >
+              Pedir Asesoría Personalizada
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. ACADEMIA & PROGRAMAS DIGITALES (CLASES PRESENCIALES + 13 HOTMART)
+  ====================================================================== -->
+  <section id="academia" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-cremaSuave border-t border-arena">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <span class="text-xs uppercase tracking-[0.24em] text-vino font-bold">
+          Formación &amp; Emprendimiento en Belleza
+        </span>
+        <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-tinta">
+          Academia &amp; Programas Digitales
+        </h2>
+        <p class="text-tintaSuave text-sm sm:text-base leading-relaxed">
+          Capacítate de forma presencial en nuestro estudio o inicia hoy mismo tu formación en línea con programas certificados.
+        </p>
+      </div>
+
+      <!-- Tarjeta destacada: CLASES PRESENCIALES EN MERAKI -->
+      <div class="mt-9 max-w-4xl mx-auto rounded-3xl bg-[#fffdfb] border border-dorado/45 p-5 sm:p-6 shadow-tarjeta flex flex-col sm:flex-row items-center gap-5">
+        <img
+          src="salon/Cursos.webp"
+          alt="Talleres y Clases Presenciales en Meraki Studio"
+          onerror="this.onerror=null;this.src='https://placehold.co/400x300/efe8df/7c3f55?text=Clases+Meraki';"
+          class="w-full sm:w-44 h-36 sm:h-28 rounded-2xl object-cover object-center shrink-0 border border-arena"
+          loading="lazy"
+        />
+        <div class="space-y-1.5 text-center sm:text-left flex-1">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <span class="inline-block px-3 py-0.5 rounded-full bg-vinoClaro text-vino text-[11px] font-bold uppercase tracking-wider">
+              CLASES PRESENCIALES EN MERAKI
+            </span>
+            <span class="inline-block px-3 py-0.5 rounded-full bg-doradoSuave text-tinta text-[11px] font-semibold">
+              Av. Benito Juárez 378 · Grupos Reducidos
+            </span>
+          </div>
+          <h3 class="font-editorial text-2xl font-bold text-tinta">
+            Talleres y Clases Presenciales en Meraki Studio
+          </h3>
+          <p class="text-xs sm:text-sm text-tintaSuave leading-relaxed">
+            Práctica guiada paso a paso en Ciudad Juárez con atención directa, materiales y constancia de participación.
+          </p>
+        </div>
+        <div class="shrink-0">
+          <a
+            href="https://wa.me/526567989207?text=Hola%20Meraki%20Studio%2C%20me%20interesan%20los%20talleres%20y%20clases%20presenciales%20en%20el%20estudio."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block px-5 py-2.5 rounded-full bg-vino hover:bg-vinoOscuro text-white text-xs font-bold transition"
+          >
+            Informes Presenciales
+          </a>
+        </div>
+      </div>
+
+      <!-- Filtros por Categoría -->
+      <div id="academyFilterPills" class="mt-9 flex flex-wrap items-center justify-center gap-2"></div>
+
+      <!-- Grid con los 13 Programas Digitales de Hotmart -->
+      <div id="academyHotmartGrid" class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. SECCIÓN VISÍTANOS Y MAPA (AV. BENITO JUÁREZ 378 + REDES)
+  ====================================================================== -->
+  <section id="ubicacion" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <!-- Tarjeta Izquierda -->
+      <div class="lg:col-span-5 bg-[#fffdfb] rounded-3xl p-7 sm:p-9 border border-arena shadow-tarjeta flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <span class="text-xs uppercase tracking-[0.24em] text-vino font-bold">VISÍTANOS</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-tinta">
+            Meraki Studio · Ciudad Juárez
+          </h2>
+          <p class="text-sm text-tintaSuave leading-relaxed">
+            Te esperamos en un ambiente tranquilo, limpio y acogedor en el corazón de Ciudad Juárez.
+          </p>
+
+          <div class="space-y-4 pt-2 text-sm">
+            <div class="flex items-start gap-3">
+              <span class="w-9 h-9 rounded-xl bg-vinoClaro text-vino flex items-center justify-center shrink-0 font-bold">📍</span>
+              <div>
+                <strong class="text-tinta block">Dirección</strong>
+                <span class="text-tintaSuave">Av. Benito Juárez 378, Col. Centro, C.P. 32000, Ciudad Juárez, Chihuahua.</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="w-9 h-9 rounded-xl bg-vinoClaro text-vino flex items-center justify-center shrink-0 font-bold">🕒</span>
+              <div>
+                <strong class="text-tinta block">Horario de Atención</strong>
+                <span class="text-tintaSuave">Lunes a Sábado: 9:00 a.m. – 6:00 p.m. (Con cita previa)</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="w-9 h-9 rounded-xl bg-vinoClaro text-vino flex items-center justify-center shrink-0 font-bold">📞</span>
+              <div>
+                <strong class="text-tinta block">Teléfono &amp; WhatsApp</strong>
+                <a href="https://wa.me/526567989207" target="_blank" rel="noopener noreferrer" class="text-vino font-semibold hover:underline">
+                  656 798 9207
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4 pt-2">
+          <div class="flex flex-wrap gap-3">
+            <button
+              type="button"
+              data-open-citador
+              class="flex-1 py-3 px-5 rounded-full bg-vino hover:bg-vinoOscuro text-white text-sm font-semibold text-center transition cursor-pointer"
+            >
+              Agendar Cita
+            </button>
+            <a
+              href="https://maps.app.goo.gl/rN7YjqsxGWEPz2ff6"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-3 px-5 rounded-full bg-cremaSuave hover:bg-arena border border-dorado/50 text-tinta text-sm font-semibold text-center transition"
+            >
+              Cómo Llegar
+            </a>
+          </div>
+
+          <!-- Fila SÍGUENOS: Facebook e Instagram -->
+          <div class="pt-4 border-t border-arena flex items-center justify-between gap-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-tintaSuave">SÍGUENOS:</span>
+            <div class="flex items-center gap-2.5">
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook de Meraki Studio"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cremaSuave hover:bg-vino hover:text-white border border-arena text-tinta text-xs font-bold transition"
+              >
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M22 12a10 10 0 10-11.563 9.875v-6.988H7.898V12h2.539V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.887h-2.33v6.988A10.003 10.003 0 0022 12z" />
+                </svg>
+                <span>Facebook</span>
+              </a>
+
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram de Meraki Studio"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cremaSuave hover:bg-vino hover:text-white border border-arena text-tinta text-xs font-bold transition"
+              >
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 1.5A4.25 4.25 0 003.5 7.75v8.5A4.25 4.25 0 007.75 20.5h8.5a4.25 4.25 0 004.25-4.25v-8.5A4.25 4.25 0 0016.25 3.5h-8.5zm9.25 2.25a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 1.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z" />
+                </svg>
+                <span>Instagram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mapa Embebido en Av. Benito Juárez 378, Col. Centro, 32000 Ciudad Juárez, Chih. -->
+      <div class="lg:col-span-7 relative rounded-3xl overflow-hidden border border-arena shadow-tarjeta min-h-[340px] sm:min-h-[420px] bg-cremaSuave">
+        <a
+          href="https://maps.app.goo.gl/rN7YjqsxGWEPz2ff6"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="absolute top-3.5 right-3.5 z-10 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#fffdfb]/95 hover:bg-vino hover:text-white text-tinta text-xs font-bold shadow-md border border-arena transition"
+        >
+          <span>Abrir en Maps</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <iframe
+          title="Mapa de Meraki Studio - Av. Benito Juárez 378, Col. Centro, 32000 Ciudad Juárez, Chih."
+          src="https://maps.google.com/maps?q=Av.%20Benito%20Ju%C3%A1rez%20378%2C%20Centro%2C%2032000%20Ciudad%20Ju%C3%A1rez%2C%20Chih.&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          class="w-full h-full min-h-[340px] sm:min-h-[420px] border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       10. FOOTER INTACTO (#261a1e, 3 COLUMNAS + BARRA INFERIOR DE 3 ELEMENTOS)
+  ====================================================================== -->
+  <footer class="bg-[#261a1e] text-cremaSuave border-t border-vino/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+        <!-- Columna 1 -->
+        <div class="space-y-3">
+          <span class="font-editorial text-3xl font-bold text-white block">Meraki Studio</span>
+          <p class="text-xs sm:text-sm text-cremaSuave/80 leading-relaxed">
+            Salón de belleza, spa, terapias integrales y academia en Ciudad Juárez. Cada servicio es realizado con dedicación, higiene y calidez.
+          </p>
+        </div>
+
+        <!-- Columna 2 -->
+        <div class="space-y-2 text-xs sm:text-sm">
+          <strong class="text-white uppercase tracking-wider text-xs block mb-2">CONTACTO &amp; UBICACIÓN</strong>
+          <p>Av. Benito Juárez 378, Col. Centro, 32000 Ciudad Juárez, Chih.</p>
+          <p>Tel / WhatsApp: <a href="https://wa.me/526567989207" target="_blank" rel="noopener noreferrer" class="text-dorado hover:underline font-semibold">656 798 9207</a></p>
+          <p>Lunes a Sábado · 9:00 a.m. a 6:00 p.m.</p>
+        </div>
+
+        <!-- Columna 3 -->
+        <div class="space-y-2 text-xs sm:text-sm">
+          <strong class="text-white uppercase tracking-wider text-xs block mb-2">ENLACES RÁPIDOS</strong>
+          <div class="flex flex-col space-y-1.5">
+            <button type="button" data-open-catalog="Todas" class="text-left hover:text-dorado transition cursor-pointer">
+              Ver Catálogo Completo (99 Servicios)
+            </button>
+            <a href="#seytu-omnilife" class="hover:text-dorado transition">Cosmética SEYTÚ &amp; Omnilife</a>
+            <a href="#academia" class="hover:text-dorado transition">Academia &amp; Programas Digitales</a>
+            <button type="button" data-open-citador class="text-left text-dorado hover:underline font-semibold cursor-pointer">
+              Agendar Cita Multi-Servicio
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra Inferior de 3 Elementos -->
+      <div class="pt-6 grid grid-cols-1 sm:grid-cols-3 items-center gap-4 text-xs text-cremaSuave/65">
+        <p class="text-center sm:text-left">
+          © 2026 Meraki Studio · Ciudad Juárez, Chihuahua. Todos los derechos reservados.
+        </p>
+
+        <div class="text-center">
+          <a
+            href="https://wa.me/526568204699?text=Hola%20M%C3%A1rquez%20Studio%2C%20me%20interesa%20una%20p%C3%A1gina%20web%20para%20mi%20negocio"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-cremaSuave/85 hover:text-dorado transition font-medium"
+          >
+            Hecho por Márquez Studio
+          </a>
+        </div>
+
+        <div class="text-center sm:text-right">
+          <a
+            href="minipos.html"
+            class="text-cremaSuave/50 hover:text-dorado transition text-[11px] tracking-wider"
+            title="Acceso Equipo Meraki"
+          >
+            Acceso Equipo
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL POP-UP DEL CATÁLOGO COMPLETO DE 99 SERVICIOS
+  ====================================================================== -->
+  <div
+    id="catalogModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="catalogModalTitle"
+    class="hidden fixed inset-0 z-50 bg-tinta/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 flex items-start justify-center"
+  >
+    <div class="bg-crema w-full max-w-7xl rounded-3xl shadow-2xl border border-dorado/50 my-4 sm:my-6 overflow-hidden">
+      <div class="bg-vino text-white px-5 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.22em] text-doradoSuave font-bold block">
+            MERAKI STUDIO · PRECIOS EN PESOS
+          </span>
+          <h3 id="catalogModalTitle" class="font-editorial text-2xl sm:text-4xl font-bold mt-0.5">
+            Catálogo Completo de Servicios
+          </h3>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="catalogCountPill" class="px-3.5 py-1.5 rounded-full bg-white/15 text-doradoSuave text-xs font-bold">
+            99 servicios
+          </span>
+          <button
+            type="button"
+            id="closeCatalogModalBtn"
+            aria-label="Cerrar catálogo"
+            class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xl font-bold transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 bg-[#fffdfb] border-b border-arena space-y-4">
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+          <div class="relative flex-1">
+            <label for="catalogSearchInput" class="sr-only">Buscar servicio</label>
+            <input
+              type="text"
+              id="catalogSearchInput"
+              placeholder="Buscar entre los 99 servicios (ej. pestañas, uñas, masaje, acupuntura, facial, láser, depilación...)"
+              class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-crema border border-arena focus:border-vino focus:ring-2 focus:ring-vino/15 outline-none text-sm text-tinta"
+            />
+            <svg class="w-5 h-5 text-tintaSuave absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+
+          <button
+            type="button"
+            id="catalogProceedBookingBtn"
+            class="px-6 py-2.5 rounded-2xl bg-vino hover:bg-vinoOscuro text-white text-xs sm:text-sm font-bold transition shrink-0 cursor-pointer"
+          >
+            Agendar Seleccionados (<span id="catalogModalCartCount">0</span>) -&gt;
+          </button>
+        </div>
+
+        <div id="catalogCategoryTabs" role="tablist" class="flex flex-wrap items-center gap-2"></div>
+      </div>
+
+      <div class="p-4 sm:p-6 max-h-[68vh] overflow-y-auto">
+        <div id="catalogServicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-stretch"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL DE CATÁLOGO SEYTÚ & NUTRICIÓN OMNILIFE
+  ====================================================================== -->
+  <div
+    id="seytuCatalogModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="seytuModalTitle"
+    class="hidden fixed inset-0 z-50 bg-tinta/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 flex items-start justify-center"
+  >
+    <div class="bg-crema w-full max-w-5xl rounded-3xl shadow-2xl border border-dorado/50 my-4 sm:my-8 overflow-hidden">
+      <div class="bg-vino text-white px-6 py-5 flex items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.22em] text-doradoSuave font-bold block">
+            DISTRIBUIDORA AUTORIZADA · CIUDAD JUÁREZ
+          </span>
+          <h3 id="seytuModalTitle" class="font-editorial text-2xl sm:text-3xl font-bold mt-0.5">
+            Catálogo SEYTÚ Cosmética &amp; Nutrición Omnilife
+          </h3>
+        </div>
+        <button
+          type="button"
+          id="closeSeytuModalBtn"
+          aria-label="Cerrar catálogo SEYTÚ"
+          class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xl font-bold transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-6 max-h-[75vh] overflow-y-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="seytuProductsGrid"></div>
+
+        <div class="p-5 rounded-2xl bg-doradoSuave/80 border border-dorado/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="text-xs sm:text-sm text-tinta">
+            <strong>¿Buscas un tono, suero o paquete nutricional específico?</strong> Te asesoramos personalmente y verificamos existencia en estudio.
+          </p>
+          <a
+            href="https://wa.me/526567989207?text=Hola%20Meraki%20Studio%2C%20quiero%20cotizar%20productos%20de%20SEYT%C3%9A%20y%20Omnilife."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-full bg-vino hover:bg-vinoOscuro text-white text-xs font-bold shrink-0 transition"
+          >
+            Cotizar por WhatsApp -&gt;
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       9. MODAL DE CITA MULTI-SERVICIO Y LISTA DE ESPERA / NOTIFICACIONES
+  ====================================================================== -->
+  <div
+    id="citadorModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="citadorModalTitle"
+    class="hidden fixed inset-0 z-50 bg-tinta/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 flex items-start justify-center"
+  >
+    <div class="bg-crema w-full max-w-4xl rounded-3xl shadow-2xl border border-dorado/50 my-4 sm:my-8 overflow-hidden">
+      <div class="bg-vino text-white px-6 py-5 flex items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.22em] text-doradoSuave font-bold block">
+            AGENDA INTELIGENTE · MERAKI STUDIO
+          </span>
+          <h3 id="citadorModalTitle" class="font-editorial text-2xl sm:text-3xl font-bold mt-0.5">
+            Agenda tu Cita Multi-Servicio
+          </h3>
+        </div>
+        <button
+          type="button"
+          id="closeCitadorModalBtn"
+          aria-label="Cerrar ventana de citas"
+          class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xl font-bold transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Formulario -->
+      <div id="citadorFormView" class="p-5 sm:p-8 space-y-6">
+        <!-- Paso 1: Servicios -->
+        <div class="bg-[#fffdfb] rounded-2xl p-5 border border-arena space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-editorial text-xl sm:text-2xl font-bold text-tinta">
+                1. Selecciona uno o varios servicios
+              </h4>
+              <p class="text-xs text-tintaSuave">Duración total y precio en pesos calculados al instante</p>
+            </div>
+            <button type="button" id="clearSelectionBtn" class="text-xs font-bold text-vino hover:underline cursor-pointer">
+              Limpiar selección
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <select
+              id="citadorCategorySelect"
+              aria-label="Filtrar categoría"
+              class="px-3.5 py-2.5 rounded-xl bg-cremaSuave border border-arena text-xs sm:text-sm font-medium text-tinta outline-none focus:border-vino"
+            ></select>
+            <input
+              type="text"
+              id="citadorSearchInput"
+              placeholder="Buscar servicio..."
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-cremaSuave border border-arena text-xs sm:text-sm text-tinta outline-none focus:border-vino"
+            />
+          </div>
+
+          <div id="citadorServicesChecklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-60 overflow-y-auto pr-1"></div>
+
+          <div id="citadorSummaryBox" class="p-3.5 rounded-xl bg-doradoSuave/70 border border-dorado/40 text-xs sm:text-sm text-tinta">
+            Marca uno o más servicios para calcular duración, total en pesos y horarios disponibles.
+          </div>
+        </div>
+
+        <!-- Paso 2: Fecha, Horarios y Lista de Espera -->
+        <div class="bg-[#fffdfb] rounded-2xl p-5 border border-arena space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h4 class="font-editorial text-xl sm:text-2xl font-bold text-tinta">
+                2. Fecha y Horarios Disponibles
+              </h4>
+              <p class="text-xs text-tintaSuave">Elige un bloque corrido o asigna horario individual por servicio.</p>
+            </div>
+            <div class="w-full sm:w-56">
+              <label for="citadorDateInput" class="block text-xs font-bold text-tinta mb-1">Fecha deseada *</label>
+              <input
+                type="date"
+                id="citadorDateInput"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cremaSuave border border-arena text-sm font-semibold text-tinta outline-none focus:border-vino"
+              />
+            </div>
+          </div>
+
+          <div id="citadorSlotsContainer" class="space-y-4"></div>
+
+          <!-- Lista de Espera / Notificación si se libera horario -->
+          <div class="p-4 rounded-2xl bg-cremaSuave border border-dorado/40 space-y-2.5">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" id="waitlistToggleCheck" class="mt-1 w-4 h-4 rounded accent-vino" />
+              <span class="text-xs sm:text-sm text-tinta">
+                <strong>Lista de espera / Aviso de espacio libre:</strong> Si el horario exacto que busco está ocupado, regístrame para avisarme en cuanto se libere un lugar.
+              </span>
+            </label>
+            <div id="waitlistHourContainer" class="hidden pl-7">
+              <label for="waitlistHourInput" class="block text-xs font-semibold text-tintaSuave mb-1">
+                ¿Qué horario o turno prefieres que vigilemos?
+              </label>
+              <input
+                type="text"
+                id="waitlistHourInput"
+                placeholder="Ej. Sábado alrededor de las 11:00 a.m. o por la tarde"
+                class="w-full px-3.5 py-2 rounded-xl bg-[#fffdfb] border border-arena text-xs sm:text-sm text-tinta outline-none focus:border-vino"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Paso 3: Datos de Clienta y Permisos de Aviso -->
+        <div class="bg-[#fffdfb] rounded-2xl p-5 border border-arena space-y-4">
+          <h4 class="font-editorial text-xl sm:text-2xl font-bold text-tinta">
+            3. Registro de Clienta y Permisos de Notificación
+          </h4>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="clientNameInput" class="block text-xs font-bold text-tinta mb-1">Nombre completo *</label>
+              <input
+                type="text"
+                id="clientNameInput"
+                placeholder="Tu nombre y apellido"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cremaSuave border border-arena text-sm text-tinta outline-none focus:border-vino"
+              />
+            </div>
+            <div>
+              <label for="clientPhoneInput" class="block text-xs font-bold text-tinta mb-1">Teléfono / WhatsApp *</label>
+              <input
+                type="tel"
+                id="clientPhoneInput"
+                placeholder="Ej. 656 123 4567"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cremaSuave border border-arena text-sm text-tinta outline-none focus:border-vino"
+              />
+            </div>
+            <div>
+              <label for="clientEmailInput" class="block text-xs font-bold text-tinta mb-1">Correo electrónico</label>
+              <input
+                type="email"
+                id="clientEmailInput"
+                placeholder="correo@ejemplo.com"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cremaSuave border border-arena text-sm text-tinta outline-none focus:border-vino"
+              />
+            </div>
+            <div>
+              <label for="clientTelegramInput" class="block text-xs font-bold text-tinta mb-1">Telegram opcional (@usuario)</label>
+              <input
+                type="text"
+                id="clientTelegramInput"
+                placeholder="@usuario_telegram"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cremaSuave border border-arena text-sm text-tinta outline-none focus:border-vino"
+              />
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-vinoClaro/45 border border-vino/25 space-y-3">
+            <label for="permitNotifyCheck" class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" id="permitNotifyCheck" class="mt-1 w-4 h-4 rounded accent-vino" />
+              <span class="text-xs sm:text-sm font-semibold text-tinta">
+                Autorizo recibir confirmación de cita y avisos de disponibilidad si se libera un horario parecido al que busco.
+              </span>
+            </label>
+
+            <div class="pl-7 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-tinta">
+              <span class="text-xs font-bold text-tintaSuave">Canales autorizados:</span>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" id="channelWhatsApp" value="WHATSAPP" class="w-4 h-4 rounded accent-vino" />
+                <span>WhatsApp</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" id="channelEmail" value="CORREO" class="w-4 h-4 rounded accent-vino" />
+                <span>Correo</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" id="channelTelegram" value="TELEGRAM" class="w-4 h-4 rounded accent-vino" />
+                <span>Telegram</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="clientNotesInput" class="block text-xs font-bold text-tinta mb-1">Notas adicionales (opcional)</label>
+            <textarea
+              id="clientNotesInput"
+              rows="2"
+              placeholder="Alergias, preferencia de especialista o comentarios..."
+              class="w-full px-3.5 py-2 rounded-xl bg-cremaSuave border border-arena text-sm text-tinta outline-none focus:border-vino"
+            ></textarea>
+          </div>
+        </div>
+
+        <div id="citadorAlertBox" role="alert" class="hidden p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm font-semibold"></div>
+
+        <div class="flex flex-wrap items-center justify-end gap-3">
+          <button
+            type="button"
+            id="cancelCitadorModalBtn"
+            class="px-6 py-3 rounded-full border border-arena bg-[#fffdfb] hover:bg-cremaSuave text-tinta text-sm font-semibold transition cursor-pointer"
+          >
+            Cancelar
+          </button>
+          <button
+            type="button"
+            id="confirmBookingBtn"
+            class="px-7 py-3 rounded-full bg-vino hover:bg-vinoOscuro text-white text-sm font-bold shadow-editorial transition cursor-pointer"
+          >
+            Confirmar Reserva
+          </button>
+        </div>
+      </div>
+
+      <!-- Confirmación -->
+      <div id="citadorSuccessView" class="hidden p-6 sm:p-8 space-y-6">
+        <div class="p-6 rounded-3xl bg-[#fffdfb] border border-dorado/50 space-y-4 shadow-tarjeta">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold">
+              ✓ Reserva Registrada en Meraki Studio
+            </span>
+            <span id="receiptFolioText" class="text-xs font-mono font-bold text-tintaSuave"></span>
+          </div>
+          <h4 id="receiptHeadingText" class="font-editorial text-3xl font-bold text-tinta"></h4>
+          <div id="receiptSummaryHtml" class="space-y-2 text-sm text-tinta"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            id="receiptWhatsAppBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-6 py-3 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition"
+          >
+            Enviar Confirmación por WhatsApp
+          </a>
+          <button
+            type="button"
+            id="downloadReceiptTxtBtn"
+            class="px-6 py-3 rounded-full bg-tinta hover:bg-vino text-white text-sm font-semibold transition cursor-pointer"
+          >
+            Descargar Comprobante (.txt)
+          </button>
+          <button
+            type="button"
+            id="bookAnotherBtn"
+            class="px-6 py-3 rounded-full bg-[#fffdfb] border border-arena hover:bg-cremaSuave text-tinta text-sm font-semibold transition cursor-pointer"
+          >
+            Agendar Otra Cita
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SCRIPT COMPLETO DE MERAKI STUDIO
+  ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEYS = {
+        BOOKINGS: 'meraki_web_bookings_v1',
+        CRM_CLIENTS: 'meraki_crm_clientes_v1',
+        COLA_AVISOS: 'meraki_cola_avisos_v1',
+        ADMIN_CONFIG: 'meraki_admin_content_config_v1',
+        PUBLICACIONES: 'meraki_publicaciones_v1',
+        APPS_SCRIPT_URL: 'meraki_apps_script_url'
+      };
+
+      function escapeHTML(str) {
+        return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function formatPesos(amount) {
+        const val = Number(amount);
+        if (!Number.isFinite(val) || val <= 0) return '$0';
+        return '$' + val.toLocaleString('es-MX', { maximumFractionDigits: 0 });
+      }
+
+      function getTodayISO() {
+        const d = new Date();
+        return (
+          d.getFullYear() +
+          '-' +
+          String(d.getMonth() + 1).padStart(2, '0') +
+          '-' +
+          String(d.getDate()).padStart(2, '0')
+        );
+      }
+
+      /* -------------------------------------------------------------------
+         1. CARRUSEL DE 9 DIAPOSITIVAS EN EL HERO
+      ------------------------------------------------------------------- */
+      const HERO_SLIDES = [
+        { img: 'salon/Masaje.webp', label: 'MASAJES Y SPA' },
+        { img: 'salon/Faciales.webp', label: 'FACIALES PERSONALIZADOS' },
+        { img: 'salon/Manicura.webp', label: 'UÑAS, MANICURA Y PEDICURA' },
+        { img: 'salon/Extensión de Pestañas.webp', label: 'EXTENSIÓN DE PESTAÑAS Y MIRADA' },
+        { img: 'salon/Acopuntura.webp', label: 'ACUPUNTURA TERAPÉUTICA' },
+        { img: 'salon/Auriculoterapia.webp', label: 'AURICULOTERAPIA' },
+        { img: 'salon/Ventosas.webp', label: 'TERAPIA CON VENTOSAS' },
+        { img: 'salon/Pedicura.webp', label: 'PEDICURA SPA' },
+        { img: 'salon/Cabello.webp', label: 'SPA CAPILAR Y CUIDADO DEL CABELLO' }
+      ];
+
+      function initHeroCarousel() {
+        const layerA = document.getElementById('heroBgLayerA');
+        const layerB = document.getElementById('heroBgLayerB');
+        const dotsContainer = document.getElementById('heroDotsContainer');
+        const captionLabel = document.getElementById('heroCaptionLabel');
+        if (!layerA || !layerB || !dotsContainer) return;
+
+        let activeIdx = 0;
+        let showA = true;
+
+        function renderDots() {
+          dotsContainer.innerHTML = HERO_SLIDES.map(function (slide, idx) {
+            const isCurrent = idx === activeIdx;
+            return (
+              '<button type="button" data-hero-dot="' +
+              idx +
+              '" aria-label="' +
+              escapeHTML(slide.label) +
+              '" class="h-2.5 rounded-full transition-all cursor-pointer ' +
+              (isCurrent ? 'w-8 bg-dorado' : 'w-2.5 bg-white/45 hover:bg-white/80') +
+              '"></button>'
+            );
+          }).join('');
+
+          dotsContainer.querySelectorAll('[data-hero-dot]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const target = Number(btn.getAttribute('data-hero-dot'));
+              if (!Number.isNaN(target) && target !== activeIdx) {
+                goToSlide(target);
+              }
+            });
+          });
+        }
+
+        function goToSlide(nextIdx) {
+          activeIdx = (nextIdx + HERO_SLIDES.length) % HERO_SLIDES.length;
+          const slide = HERO_SLIDES[activeIdx];
+          const incoming = showA ? layerB : layerA;
+          const outgoing = showA ? layerA : layerB;
+
+          incoming.style.backgroundImage = "url('" + slide.img + "')";
+          incoming.classList.remove('inactive');
+          incoming.classList.add('active');
+
+          outgoing.classList.remove('active');
+          outgoing.classList.add('inactive');
+
+          showA = !showA;
+          if (captionLabel) captionLabel.textContent = slide.label;
+          renderDots();
+        }
+
+        renderDots();
+        setInterval(function () {
+          goToSlide(activeIdx + 1);
+        }, 5000);
+      }
+
+      /* -------------------------------------------------------------------
+         2. CATÁLOGO EXACTO DE 99 SERVICIOS (9 CATEGORÍAS REALES · PRECIOS $)
+      ------------------------------------------------------------------- */
+      const CATALOG_CATEGORIES = [
+        'Todas',
+        'Pestañas y Cejas',
+        'Uñas, Manicura y Pedicura',
+        'Masajes y Terapias Corporales',
+        'Aparatología Corporal y Reductiva',
+        'Faciales y Cuidado de la Piel',
+        'Depilación con Cera',
+        'Depilación Láser / IPL',
+        'Spa Capilar',
+        'Maquillaje Profesional'
+      ];
+
+      const MERAKI_99_SERVICES = [
+        // 1. Pestañas y Cejas [9]
+        { id: 'SRV-001', category: 'Pestañas y Cejas', name: 'Extensiones de Pestañas Clásicas', duration: 90, price: 450, area: 'mirada', capacity: 2, desc: 'Aplicación 1 a 1 de acabado natural y elegante.' },
+        { id: 'SRV-002', category: 'Pestañas y Cejas', name: 'Extensiones de Pestañas Hawaianas', duration: 90, price: 550, area: 'mirada', capacity: 2, desc: 'Textura ligera que abre y define la mirada.' },
+        { id: 'SRV-003', category: 'Pestañas y Cejas', name: 'Pestañas Efecto Rímel / Wet Look', duration: 90, price: 530, area: 'mirada', capacity: 2, desc: 'Haces definidos con brillo limpio tipo rímel.' },
+        { id: 'SRV-004', category: 'Pestañas y Cejas', name: 'Volumen Tecnológico 3D / 6D', duration: 100, price: 650, area: 'mirada', capacity: 2, desc: 'Mayor densidad y suavidad con abanicos ligeros.' },
+        { id: 'SRV-005', category: 'Pestañas y Cejas', name: 'Efecto Foxy / Cat Eye', duration: 100, price: 600, area: 'mirada', capacity: 2, desc: 'Alargamiento progresivo hacia comisura externa.' },
+        { id: 'SRV-006', category: 'Pestañas y Cejas', name: 'Relleno de Extensiones de Pestañas', duration: 60, price: 360, area: 'mirada', capacity: 2, desc: 'Mantenimiento de 2 a 3 semanas con limpieza incluida.' },
+        { id: 'SRV-007', category: 'Pestañas y Cejas', name: 'Lash Lifting con Keratina y Tinte', duration: 60, price: 390, area: 'mirada', capacity: 2, desc: 'Rizado natural de tu pestaña con nutrición.' },
+        { id: 'SRV-008', category: 'Pestañas y Cejas', name: 'Planillado de Ceja (Brow Lamination)', duration: 60, price: 410, area: 'mirada', capacity: 2, desc: 'Peinado, fijación y definición anatómica de ceja.' },
+        { id: 'SRV-009', category: 'Pestañas y Cejas', name: 'Diseño, Depilación y Sombreado de Ceja', duration: 40, price: 240, area: 'mirada', capacity: 2, desc: 'Visagismo para armonizar la forma de tus cejas.' },
+
+        // 2. Uñas, Manicura y Pedicura [8]
+        { id: 'SRV-010', category: 'Uñas, Manicura y Pedicura', name: 'Gel Semipermanente en Manos', duration: 60, price: 260, area: 'unas', capacity: 3, desc: 'Preparación de cutícula y esmaltado en gel duradero.' },
+        { id: 'SRV-011', category: 'Uñas, Manicura y Pedicura', name: 'Manicura Rusa con Nivelación Rubber', duration: 75, price: 390, area: 'unas', capacity: 3, desc: 'Limpieza profunda y estructura protectora sobre uña natural.' },
+        { id: 'SRV-012', category: 'Uñas, Manicura y Pedicura', name: 'Set Uñas Acrílicas Esculturales o Tip', duration: 90, price: 450, area: 'unas', capacity: 3, desc: 'Extensión estética resistente en largo corto o medio.' },
+        { id: 'SRV-013', category: 'Uñas, Manicura y Pedicura', name: 'Set Soft Gel / Gel X', duration: 75, price: 460, area: 'unas', capacity: 3, desc: 'Extensión ligera con acabado uniforme y natural.' },
+        { id: 'SRV-014', category: 'Uñas, Manicura y Pedicura', name: 'Retoque de Acrílico o Soft Gel', duration: 75, price: 360, area: 'unas', capacity: 3, desc: 'Relleno de crecimiento, nivelación y cambio de color.' },
+        { id: 'SRV-015', category: 'Uñas, Manicura y Pedicura', name: 'Pedicura Spa + Gel Semipermanente', duration: 60, price: 430, area: 'unas', capacity: 2, desc: 'Exfoliación, suavizado podal, masaje y gel en pies.' },
+        { id: 'SRV-016', category: 'Uñas, Manicura y Pedicura', name: 'Pedicura Clínico / Spa Integral', duration: 60, price: 390, area: 'unas', capacity: 2, desc: 'Cuidado profundo de uñas y piel en pies con hidratación.' },
+        { id: 'SRV-017', category: 'Uñas, Manicura y Pedicura', name: 'Retiro Seguro de Acrílico o Gel + Hidratación', duration: 40, price: 170, area: 'unas', capacity: 3, desc: 'Remoción cuidadosa sin dañar la lámina ungueal.' },
+
+        // 3. Masajes y Terapias Corporales [24]
+        { id: 'SRV-018', category: 'Masajes y Terapias Corporales', name: 'Masaje Relajante Antiestrés (40 min)', duration: 40, price: 450, area: 'spa', capacity: 1, desc: 'Maniobras suaves con aromaterapia para liberar tensión.' },
+        { id: 'SRV-019', category: 'Masajes y Terapias Corporales', name: 'Masaje Relajante Cuerpo Completo (60 min)', duration: 60, price: 560, area: 'spa', capacity: 1, desc: 'Sesión integral de pies a cabeza para descanso profundo.' },
+        { id: 'SRV-020', category: 'Masajes y Terapias Corporales', name: 'Masaje Descontracturante Profundo (40 min)', duration: 40, price: 500, area: 'spa', capacity: 1, desc: 'Alivio focalizado en espalda, cuello y hombros cargados.' },
+        { id: 'SRV-021', category: 'Masajes y Terapias Corporales', name: 'Masaje Descontracturante Integral (60 min)', duration: 60, price: 630, area: 'spa', capacity: 1, desc: 'Trabajo muscular profundo en espalda, cintura y piernas.' },
+        { id: 'SRV-022', category: 'Masajes y Terapias Corporales', name: 'Drenaje Linfático Manual Corporal', duration: 60, price: 620, area: 'spa', capacity: 1, desc: 'Estimulación suave para desinflamar y activar circulación.' },
+        { id: 'SRV-023', category: 'Masajes y Terapias Corporales', name: 'Linfático Manual Premium', duration: 60, price: 680, area: 'spa', capacity: 1, desc: 'Protocolo linfático extendido con drenaje ganglionar.' },
+        { id: 'SRV-024', category: 'Masajes y Terapias Corporales', name: 'Linfático Cuerpo Completo', duration: 60, price: 740, area: 'spa', capacity: 1, desc: 'Drenaje integral de miembros superiores, abdomen y piernas.' },
+        { id: 'SRV-025', category: 'Masajes y Terapias Corporales', name: 'Drenaje Linfático por Zona', duration: 40, price: 420, area: 'spa', capacity: 1, desc: 'Enfocado en abdomen, piernas o brazos.' },
+        { id: 'SRV-026', category: 'Masajes y Terapias Corporales', name: 'Masaje con Piedras Calientes Volcánicas', duration: 60, price: 580, area: 'spa', capacity: 1, desc: 'Calor terapéutico que relaja la musculatura profunda.' },
+        { id: 'SRV-027', category: 'Masajes y Terapias Corporales', name: 'Masaje Deportivo de Descarga Muscular', duration: 60, price: 590, area: 'spa', capacity: 1, desc: 'Recuperación física y alivio de rigidez post-entrenamiento.' },
+        { id: 'SRV-028', category: 'Masajes y Terapias Corporales', name: 'Masaje Cervical, Craneal y Facial', duration: 40, price: 430, area: 'spa', capacity: 1, desc: 'Descarga tensión acumulada en nuca, sienes y cuero cabelludo.' },
+        { id: 'SRV-029', category: 'Masajes y Terapias Corporales', name: 'Masaje Prenatal de Descanso', duration: 40, price: 470, area: 'spa', capacity: 1, desc: 'Maniobras suaves en postura cómoda para espalda y piernas.' },
+        { id: 'SRV-030', category: 'Masajes y Terapias Corporales', name: 'Exfoliación Corporal + Hidratación Spa', duration: 60, price: 540, area: 'spa', capacity: 1, desc: 'Renovación cutánea con sales botánicas y crema nutritiva.' },
+        { id: 'SRV-031', category: 'Masajes y Terapias Corporales', name: 'Sesión de Terapia con Acupuntura (45 min)', duration: 45, price: 480, area: 'terapia', capacity: 1, desc: 'Estimulación en puntos terapéuticos para equilibrio y alivio.' },
+        { id: 'SRV-032', category: 'Masajes y Terapias Corporales', name: 'Acupuntura para Estrés, Ansiedad y Sueño', duration: 45, price: 500, area: 'terapia', capacity: 1, desc: 'Protocolo orientado a calmar el sistema nervioso y descansar.' },
+        { id: 'SRV-033', category: 'Masajes y Terapias Corporales', name: 'Acupuntura para Dolor Muscular y Articular', duration: 45, price: 500, area: 'terapia', capacity: 1, desc: 'Apoyo para molestias en cuello, espalda, rodillas u hombros.' },
+        { id: 'SRV-034', category: 'Masajes y Terapias Corporales', name: 'Acupuntura para Migraña y Cefalea Tensional', duration: 45, price: 490, area: 'terapia', capacity: 1, desc: 'Libera presión craneocervical y frecuencia de molestias.' },
+        { id: 'SRV-035', category: 'Masajes y Terapias Corporales', name: 'Acupuntura + Electroestimulación Suave', duration: 60, price: 550, area: 'terapia', capacity: 1, desc: 'Pulsos terapéuticos suaves para alivio neuromuscular.' },
+        { id: 'SRV-036', category: 'Masajes y Terapias Corporales', name: 'Sesión de Auriculoterapia (40 min)', duration: 40, price: 320, area: 'terapia', capacity: 2, desc: 'Estimulación auricular para equilibrio y manejo del estrés.' },
+        { id: 'SRV-037', category: 'Masajes y Terapias Corporales', name: 'Auriculoterapia para Control de Ansiedad y Apetito', duration: 40, price: 340, area: 'terapia', capacity: 2, desc: 'Colocación de balines en puntos reflejos clave.' },
+        { id: 'SRV-038', category: 'Masajes y Terapias Corporales', name: 'Auriculoterapia para Descanso y Sueño', duration: 40, price: 340, area: 'terapia', capacity: 2, desc: 'Apoyo para reducir inquietud y mejorar la calidad del sueño.' },
+        { id: 'SRV-039', category: 'Masajes y Terapias Corporales', name: 'Terapia de Ventosas Espalda (40 min)', duration: 40, price: 420, area: 'spa', capacity: 1, desc: 'Succión controlada para activar circulación y soltar fascia.' },
+        { id: 'SRV-040', category: 'Masajes y Terapias Corporales', name: 'Ventosas Deslizantes con Aceite Terapéutico', duration: 40, price: 450, area: 'spa', capacity: 1, desc: 'Desplazamiento suave que libera rigidez profunda.' },
+        { id: 'SRV-041', category: 'Masajes y Terapias Corporales', name: 'Ventosas + Masaje Descontracturante', duration: 60, price: 640, area: 'spa', capacity: 1, desc: 'Combinación intensiva para contracturas persistentes.' },
+
+        // 4. Aparatología Corporal y Reductiva [16]
+        { id: 'SRV-042', category: 'Aparatología Corporal y Reductiva', name: 'Sesión Reductiva y Moldeo Abdomen', duration: 40, price: 520, area: 'aparatologia', capacity: 2, desc: 'Aparatología no invasiva enfocada en cintura y abdomen.' },
+        { id: 'SRV-043', category: 'Aparatología Corporal y Reductiva', name: 'Cavitación Ultrasónica Corporal', duration: 40, price: 490, area: 'aparatologia', capacity: 2, desc: 'Tratamiento focalizado para reducir medidas localizadas.' },
+        { id: 'SRV-044', category: 'Aparatología Corporal y Reductiva', name: 'Radiofrecuencia Corporal Reafirmante', duration: 40, price: 480, area: 'aparatologia', capacity: 2, desc: 'Estimula colágeno para mejorar firmeza y textura cutánea.' },
+        { id: 'SRV-045', category: 'Aparatología Corporal y Reductiva', name: 'Lipoláser No Invasivo por Zona', duration: 40, price: 470, area: 'aparatologia', capacity: 2, desc: 'Tecnología estética cómoda para contorno corporal.' },
+        { id: 'SRV-046', category: 'Aparatología Corporal y Reductiva', name: 'Vacumterapia Moldeadora', duration: 40, price: 460, area: 'aparatologia', capacity: 2, desc: 'Succión estética para drenar y mejorar aspecto de celulitis.' },
+        { id: 'SRV-047', category: 'Aparatología Corporal y Reductiva', name: 'Levantamiento y Tonificación de Glúteos', duration: 45, price: 490, area: 'aparatologia', capacity: 2, desc: 'Protocolo con copas vacum y gimnasia pasiva.' },
+        { id: 'SRV-048', category: 'Aparatología Corporal y Reductiva', name: 'Gimnasia Pasiva / Electroestimulación Muscular', duration: 40, price: 410, area: 'aparatologia', capacity: 2, desc: 'Tonificación localizada en abdomen, piernas o glúteos.' },
+        { id: 'SRV-049', category: 'Aparatología Corporal y Reductiva', name: 'Maderoterapia Corporal Moldeadora', duration: 60, price: 530, area: 'aparatologia', capacity: 2, desc: 'Instrumentos anatómicos de madera para estilizar silueta.' },
+        { id: 'SRV-050', category: 'Aparatología Corporal y Reductiva', name: 'Masaje Reductivo Manual Moldeador', duration: 40, price: 460, area: 'aparatologia', capacity: 2, desc: 'Maniobras rítmicas en cintura, abdomen y espalda baja.' },
+        { id: 'SRV-051', category: 'Aparatología Corporal y Reductiva', name: 'Protocolo Anticelulitis Piernas y Glúteos', duration: 60, price: 570, area: 'aparatologia', capacity: 2, desc: 'Combinación de vacumterapia, radiofrecuencia y drenaje.' },
+        { id: 'SRV-052', category: 'Aparatología Corporal y Reductiva', name: 'Reafirmación de Brazos con Radiofrecuencia', duration: 40, price: 430, area: 'aparatologia', capacity: 2, desc: 'Mejora tono y firmeza en cara interna de brazos.' },
+        { id: 'SRV-053', category: 'Aparatología Corporal y Reductiva', name: 'Tratamiento de Espalda Alta y Rollitos de Brasier', duration: 40, price: 460, area: 'aparatologia', capacity: 2, desc: 'Moldeo focalizado en espalda con aparatología.' },
+        { id: 'SRV-054', category: 'Aparatología Corporal y Reductiva', name: 'Drenaje Post-Aparatología + Presoterapia', duration: 40, price: 420, area: 'aparatologia', capacity: 2, desc: 'Favorece eliminación de líquidos y sensación de ligereza.' },
+        { id: 'SRV-055', category: 'Aparatología Corporal y Reductiva', name: 'Vendas Frías / Termoterapia Corporal', duration: 45, price: 440, area: 'aparatologia', capacity: 2, desc: 'Envoltura tonificante o sudoración controlada.' },
+        { id: 'SRV-056', category: 'Aparatología Corporal y Reductiva', name: 'Paquete 3 en 1: Cavitación + Radiofrecuencia + Vacum', duration: 60, price: 690, area: 'aparatologia', capacity: 2, desc: 'Sesión completa de reducción y reafirmación.' },
+        { id: 'SRV-057', category: 'Aparatología Corporal y Reductiva', name: 'Valoración Corporal y Plan de Medidas', duration: 30, price: 200, area: 'aparatologia', capacity: 2, desc: 'Diagnóstico personalizado según tus objetivos.' },
+
+        // 5. Faciales y Cuidado de la Piel [20]
+        { id: 'SRV-058', category: 'Faciales y Cuidado de la Piel', name: 'Facial de Limpieza Profunda', duration: 60, price: 460, area: 'facial', capacity: 2, desc: 'Higiene de poros, vapor ozono, extracción suave y mascarilla.' },
+        { id: 'SRV-059', category: 'Faciales y Cuidado de la Piel', name: 'Facial Hidratante Intensivo', duration: 60, price: 490, area: 'facial', capacity: 2, desc: 'Restaura elasticidad y luminosidad en piel deshidratada.' },
+        { id: 'SRV-060', category: 'Faciales y Cuidado de la Piel', name: 'Facial Glow Revitalizante con SEYTÚ', duration: 60, price: 520, area: 'facial', capacity: 2, desc: 'Sueros antioxidantes e hidratantes de línea SEYTÚ.' },
+        { id: 'SRV-061', category: 'Faciales y Cuidado de la Piel', name: 'Facial Purificante Control Grasa y Acné', duration: 60, price: 480, area: 'facial', capacity: 2, desc: 'Equilibra el sebo con activos calmantes y alta frecuencia.' },
+        { id: 'SRV-062', category: 'Faciales y Cuidado de la Piel', name: 'Facial Calmante para Piel Sensible / Rosácea', duration: 60, price: 500, area: 'facial', capacity: 2, desc: 'Fórmulas hipoalergénicas que reducen rojez y tirantez.' },
+        { id: 'SRV-063', category: 'Faciales y Cuidado de la Piel', name: 'Hidrofacial / Hidradermoabrasión Profunda', duration: 60, price: 590, area: 'facial', capacity: 2, desc: 'Limpieza por succión con infusión de sueros nutritivos.' },
+        { id: 'SRV-064', category: 'Faciales y Cuidado de la Piel', name: 'Microdermoabrasión con Punta de Diamante', duration: 60, price: 530, area: 'facial', capacity: 2, desc: 'Exfoliación mecánica controlada para afinar textura y poros.' },
+        { id: 'SRV-065', category: 'Faciales y Cuidado de la Piel', name: 'Dermapen Facial Revitalizante', duration: 60, price: 690, area: 'facial', capacity: 2, desc: 'Inducción de colágeno con activos específicos para tu piel.' },
+        { id: 'SRV-066', category: 'Faciales y Cuidado de la Piel', name: 'Radiofrecuencia Facial Efecto Lifting', duration: 45, price: 460, area: 'facial', capacity: 2, desc: 'Reafirma óvalo facial, pómulos y cuello sin cirugía.' },
+        { id: 'SRV-067', category: 'Faciales y Cuidado de la Piel', name: 'Peeling Enzimático / Químico Suave Renovador', duration: 45, price: 480, area: 'facial', capacity: 2, desc: 'Unifica tono y renueva capas superficiales con seguridad.' },
+        { id: 'SRV-068', category: 'Faciales y Cuidado de la Piel', name: 'Facial Antiedad y Líneas de Expresión', duration: 60, price: 560, area: 'facial', capacity: 2, desc: 'Ácido hialurónico, péptidos y masaje facial tensor.' },
+        { id: 'SRV-069', category: 'Faciales y Cuidado de la Piel', name: 'Facial Despigmentante y Luminosidad', duration: 60, price: 550, area: 'facial', capacity: 2, desc: 'Ayuda a atenuar manchas solares y devolver uniformidad.' },
+        { id: 'SRV-070', category: 'Faciales y Cuidado de la Piel', name: 'Terapia Fotodinámica con Máscara LED Facial', duration: 40, price: 380, area: 'facial', capacity: 2, desc: 'Luz roja, azul o verde según necesidad cutánea.' },
+        { id: 'SRV-071', category: 'Faciales y Cuidado de la Piel', name: 'Facial Express Frescura (40 min)', duration: 40, price: 350, area: 'facial', capacity: 2, desc: 'Limpieza, exfoliación e hidratación rápida antes de un evento.' },
+        { id: 'SRV-072', category: 'Faciales y Cuidado de la Piel', name: 'Limpieza Profunda de Espalda (Back Facial)', duration: 60, price: 540, area: 'facial', capacity: 2, desc: 'Exfoliación, extracción y mascarilla purificante en espalda.' },
+        { id: 'SRV-073', category: 'Faciales y Cuidado de la Piel', name: 'Contorno de Ojos Descongestionante y Ojeras', duration: 40, price: 360, area: 'facial', capacity: 2, desc: 'Drenaje periocular y activos para mirada descansada.' },
+        { id: 'SRV-074', category: 'Faciales y Cuidado de la Piel', name: 'Hydra Lips / Hidratación Profunda de Labios', duration: 40, price: 390, area: 'facial', capacity: 2, desc: 'Exfoliación suave e infusión de ácido hialurónico en labios.' },
+        { id: 'SRV-075', category: 'Faciales y Cuidado de la Piel', name: 'Acupuntura Estética Facial Reafirmante', duration: 60, price: 590, area: 'facial', capacity: 1, desc: 'Microestimulación facial para tono muscular y vitalidad.' },
+        { id: 'SRV-076', category: 'Faciales y Cuidado de la Piel', name: 'Masaje Facial Kobido / Escultural Lifting', duration: 45, price: 470, area: 'facial', capacity: 2, desc: 'Técnica manual japonesa de drenaje y tonificación facial.' },
+        { id: 'SRV-077', category: 'Faciales y Cuidado de la Piel', name: 'Diagnóstico Facial y Armado de Rutina en Casa', duration: 30, price: 220, area: 'facial', capacity: 2, desc: 'Evaluación de tu piel con recomendación personalizada.' },
+
+        // 6. Depilación con Cera [4]
+        { id: 'SRV-078', category: 'Depilación con Cera', name: 'Depilación con Cera Facial (Ceja, Bozo y Mentón)', duration: 40, price: 210, area: 'depilacion', capacity: 2, desc: 'Cera suave de baja temperatura con gel calmante.' },
+        { id: 'SRV-079', category: 'Depilación con Cera', name: 'Depilación con Cera Axilas', duration: 30, price: 220, area: 'depilacion', capacity: 2, desc: 'Depilación limpia y rápida con cuidado post-cera.' },
+        { id: 'SRV-080', category: 'Depilación con Cera', name: 'Depilación con Cera Media Pierna o Brazos', duration: 40, price: 290, area: 'depilacion', capacity: 2, desc: 'Piel suave por semanas con protocolo higiénico.' },
+        { id: 'SRV-081', category: 'Depilación con Cera', name: 'Depilación con Cera Pierna Completa', duration: 60, price: 460, area: 'depilacion', capacity: 2, desc: 'Sesión completa con loción hidratante y refrescante.' },
+
+        // 7. Depilación Láser / IPL [12]
+        { id: 'SRV-082', category: 'Depilación Láser / IPL', name: 'Depilación Láser / IPL Bozo o Mentón', duration: 30, price: 320, area: 'laser', capacity: 1, desc: 'Reducción progresiva del vello facial con precisión.' },
+        { id: 'SRV-083', category: 'Depilación Láser / IPL', name: 'Depilación Láser / IPL Axilas', duration: 30, price: 380, area: 'laser', capacity: 1, desc: 'Sesión rápida, cómoda y efectiva.' },
+        { id: 'SRV-084', category: 'Depilación Láser / IPL', name: 'Depilación Láser / IPL Rostro Completo', duration: 40, price: 540, area: 'laser', capacity: 1, desc: 'Incluye patillas, mejillas, bozo y mentón.' },
+        { id: 'SRV-085', category: 'Depilación Láser / IPL', name: 'Depilación Láser / IPL Cuello o Nuca', duration: 30, price: 360, area: 'laser', capacity: 1, desc: 'Definición limpia del contorno de cuello.' },
+        { id: 'SRV-086', category: 'Depilación Láser / IPL', name: 'Depilación Láser / IPL Media Pierna', duration: 40, price: 580, area: 'laser', capacity: 1, desc: 'De rodilla a tobillo con gel conductor y enfriamiento.' },
+        { id: 'SRV-087', category: 'Depilación Láser / IPL', name: 'Depilación Láser / IPL Pierna Completa', duration: 60, price: 780, area: 'laser', capacity: 1, desc: 'Cobertura completa de muslos y piernas.' },
+        { id: 'SRV-088', category: 'Depilación Láser / IPL', name: 'Depilación Láser / IPL Brazos Completos', duration: 40, price: 550, area: 'laser', capacity: 1, desc: 'Reducción uniforme en antebrazos y brazos.' },
+        { id: 'SRV-089', category: 'Depilación Láser / IPL', name: 'Depilación Láser / IPL Línea de Bikini', duration: 30, price: 450, area: 'laser', capacity: 1, desc: 'Atención discreta, higiénica y profesional.' },
+        { id: 'SRV-090', category: 'Depilación Láser / IPL', name: 'Depilación Láser / IPL Bikini Brasileño', duration: 40, price: 590, area: 'laser', capacity: 1, desc: 'Protocolo cuidadoso con protección cutánea.' },
+        { id: 'SRV-091', category: 'Depilación Láser / IPL', name: 'Depilación Láser / IPL Abdomen o Línea Alba', duration: 30, price: 420, area: 'laser', capacity: 1, desc: 'Eliminación progresiva en zona abdominal.' },
+        { id: 'SRV-092', category: 'Depilación Láser / IPL', name: 'Depilación Láser / IPL Espalda o Pecho', duration: 60, price: 750, area: 'laser', capacity: 1, desc: 'Sesión en zona amplia del torso.' },
+        { id: 'SRV-093', category: 'Depilación Láser / IPL', name: 'Paquete Láser 3 Zonas (Axila + Bikini + Media Pierna)', duration: 60, price: 1150, area: 'laser', capacity: 1, desc: 'Combo preferencial en una misma visita.' },
+
+        // 8. Spa Capilar [4]
+        { id: 'SRV-094', category: 'Spa Capilar', name: 'Ritual Spa Capilar Hidratación Profunda', duration: 60, price: 480, area: 'capilar', capacity: 2, desc: 'Masaje craneal relajante, vapor y nutrición capilar.' },
+        { id: 'SRV-095', category: 'Spa Capilar', name: 'Detox Capilar y Oxigenación de Cuero Cabelludo', duration: 60, price: 490, area: 'capilar', capacity: 2, desc: 'Exfoliación suave que purifica folículos y aporta frescura.' },
+        { id: 'SRV-096', category: 'Spa Capilar', name: 'Peinado Social, Ondas o Secado Estilizado', duration: 60, price: 390, area: 'capilar', capacity: 2, desc: 'Acabado pulido y duradero para tus eventos.' },
+        { id: 'SRV-097', category: 'Spa Capilar', name: 'Corte de Cabello y Tratamiento Sellador de Puntas', duration: 45, price: 340, area: 'capilar', capacity: 2, desc: 'Corte limpio con hidratación de brillo sedoso.' },
+
+        // 9. Maquillaje Profesional [2]
+        { id: 'SRV-098', category: 'Maquillaje Profesional', name: 'Maquillaje Social de Día o Noche (Incluye Pestaña)', duration: 60, price: 650, area: 'maquillaje', capacity: 2, desc: 'Preparación de piel y acabado de larga duración.' },
+        { id: 'SRV-099', category: 'Maquillaje Profesional', name: 'Paquete Evento: Maquillaje Profesional + Peinado', duration: 90, price: 980, area: 'maquillaje', capacity: 1, desc: 'Arreglo integral coordinado para boda, graduación o gala.' }
+      ];
+
+      /* -------------------------------------------------------------------
+         3. LAS 9 ESPECIALIDADES EN PÁGINA PRINCIPAL
+      ------------------------------------------------------------------- */
+      const NINE_SPECIALTIES = [
+        {
+          title: 'Masajes y Spa',
+          tag: 'MASAJES Y SPA',
+          filterCat: 'Masajes y Terapias Corporales',
+          image: 'salon/Masaje.webp',
+          tagClass: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+          desc: 'Sesiones de relajación, liberación de contracturas y drenaje linfático para renovar cuerpo y mente.',
+          bullets: ['Masaje Relajante Antiestrés (40 min)', 'Masaje Descontracturante Profundo (40 min)', 'Drenaje Linfático Manual y Cuerpo Completo']
+        },
+        {
+          title: 'Acupuntura',
+          tag: 'ACUPUNTURA',
+          filterCat: 'Masajes y Terapias Corporales',
+          image: 'salon/Acopuntura.webp',
+          tagClass: 'bg-amber-50 text-amber-900 border-amber-200',
+          desc: 'Estimulación precisa en puntos terapéuticos para favorecer el equilibrio, el descanso y el alivio de tensiones.',
+          bullets: ['Sesión de Terapia con Acupuntura (45 min)', 'Estrés, Ansiedad y Sueño', 'Dolor Muscular y Articular']
+        },
+        {
+          title: 'Auriculoterapia',
+          tag: 'AURICULOTERAPIA',
+          filterCat: 'Masajes y Terapias Corporales',
+          image: 'salon/Auriculoterapia.webp',
+          tagClass: 'bg-rose-50 text-vino border-rose-200',
+          desc: 'Estimulación auricular enfocada en el equilibrio del sistema nervioso, manejo del estrés y bienestar diario.',
+          bullets: ['Sesión de Auriculoterapia (40 min)', 'Control de Ansiedad y Apetito', 'Apoyo a Descanso y Sueño']
+        },
+        {
+          title: 'Ventosas',
+          tag: 'VENTOSAS',
+          filterCat: 'Masajes y Terapias Corporales',
+          image: 'salon/Ventosas.webp',
+          tagClass: 'bg-stone-100 text-tinta border-arena',
+          desc: 'Aplicación de ventosas para activar circulación local, soltar rigidez muscular y complementar tu recuperación.',
+          bullets: ['Terapia de Ventosas Espalda (40 min)', 'Ventosas Deslizantes con Aceite', 'Ventosas + Masaje Descontracturante']
+        },
+        {
+          title: 'Faciales y Aparatología',
+          tag: 'FACIALES Y APARATOLOGÍA',
+          filterCat: 'Faciales y Cuidado de la Piel',
+          image: 'salon/Faciales.webp',
+          tagClass: 'bg-vinoClaro text-vino border-vino/25',
+          desc: 'Limpieza facial, hidratación, renovación cutánea y aparatología corporal o facial para todo tipo de piel.',
+          bullets: ['Facial de Limpieza Profunda (60 min)', 'Hidrofacial, Dermapen y Glow SEYTÚ', 'Cavitación, Radiofrecuencia y Moldeo']
+        },
+        {
+          title: 'Extensión de Pestañas',
+          tag: 'EXTENSIÓN DE PESTAÑAS',
+          filterCat: 'Pestañas y Cejas',
+          image: 'salon/Extensión de Pestañas.webp',
+          tagClass: 'bg-doradoSuave text-tinta border-dorado/40',
+          desc: 'Diseño de mirada a medida con colocación precisa, ligereza y armonía para realzar tus ojos.',
+          bullets: ['Extensiones Clásicas, Hawaianas y Wet Look', 'Volumen Tecnológico 3D / 6D y Foxy', 'Lash Lifting y Planillado de Ceja']
+        },
+        {
+          title: 'Manicura y Acrílicas',
+          tag: 'MANICURA Y ACRÍLICAS',
+          filterCat: 'Uñas, Manicura y Pedicura',
+          image: 'salon/Manicura.webp',
+          tagClass: 'bg-rose-50 text-vino border-rose-200',
+          desc: 'Preparación cuidadosa de cutícula, esmaltado semipermanente, manicura rusa, soft gel y uñas acrílicas.',
+          bullets: ['Manicura Rusa con Nivelación Rubber', 'Set Uñas Acrílicas Esculturales / Soft Gel', 'Gel Semipermanente en Manos']
+        },
+        {
+          title: 'Pedicura y Extras de Uñas',
+          tag: 'PEDICURA Y EXTRAS DE UÑAS',
+          filterCat: 'Uñas, Manicura y Pedicura',
+          image: 'salon/Pedicura.webp',
+          tagClass: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+          desc: 'Cuidado podal, pedicura spa, pedicura clínico integral y retoques profesionales.',
+          bullets: ['Pedicura Spa + Gel Semipermanente', 'Pedicura Clínico / Spa Integral', 'Retiro Seguro + Hidratación']
+        },
+        {
+          title: 'Cabello y Depilación',
+          tag: 'CABELLO Y DEPILACIÓN',
+          filterCat: 'Spa Capilar',
+          image: 'salon/Cabello.webp',
+          tagClass: 'bg-amber-50 text-amber-900 border-amber-200',
+          desc: 'Ritual spa capilar, peinados, maquillaje profesional y depilación con cera o láser / IPL.',
+          bullets: ['Ritual Spa Capilar y Peinado Social', 'Maquillaje Profesional de Día o Noche', 'Depilación con Cera y Depilación Láser / IPL']
+        }
+      ];
+
+      let selectedServiceIds = [];
+
+      function updateCartCounters() {
+        const chosen = MERAKI_99_SERVICES.filter(function (s) {
+          return selectedServiceIds.includes(s.id);
+        });
+        const count = chosen.length;
+        const mins = chosen.reduce(function (a, b) { return a + b.duration; }, 0);
+        const total = chosen.reduce(function (a, b) { return a + b.price; }, 0);
+
+        const topPill = document.getElementById('topCartPill');
+        const topCount = document.getElementById('topCartCount');
+        const modalCount = document.getElementById('catalogModalCartCount');
+        const floatingBar = document.getElementById('bookingFloatingBar');
+
+        if (modalCount) modalCount.textContent = String(count);
+
+        if (count > 0) {
+          if (topPill) topPill.classList.remove('hidden');
+          if (topCount) topCount.textContent = String(count);
+          if (floatingBar) floatingBar.classList.remove('hidden');
+          document.getElementById('floatingBarCount').textContent = String(count);
+          document.getElementById('floatingBarMins').textContent = String(mins);
+          document.getElementById('floatingBarPrice').textContent = formatPesos(total);
+        } else {
+          if (topPill) topPill.classList.add('hidden');
+          if (floatingBar) floatingBar.classList.add('hidden');
+        }
+      }
+
+      function renderNineSpecialties() {
+        const grid = document.getElementById('specialtiesNineGrid');
+        if (!grid) return;
+
+        grid.innerHTML = NINE_SPECIALTIES.map(function (item) {
+          return (
+            '<article class="bg-[#fffdfb] rounded-3xl overflow-hidden border border-arena shadow-tarjeta flex flex-col justify-between transition hover:-translate-y-0.5">' +
+            '<div>' +
+            '<div class="aspect-[16/10] w-full bg-arena overflow-hidden">' +
+            '<img src="' +
+            escapeHTML(item.image) +
+            '" alt="' +
+            escapeHTML(item.title) +
+            ' en Meraki Studio" onerror="this.onerror=null;this.src=\'https://placehold.co/800x500/efe8df/7c3f55?text=' +
+            encodeURIComponent(item.title) +
+            '\';" class="w-full h-full object-cover object-center" loading="lazy" />' +
+            '</div>' +
+            '<div class="p-6 space-y-3">' +
+            '<span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ' +
+            item.tagClass +
+            '">' +
+            escapeHTML(item.tag) +
+            '</span>' +
+            '<h3 class="font-editorial text-2xl sm:text-3xl font-bold text-tinta leading-snug">' +
+            escapeHTML(item.title) +
+            '</h3>' +
+            '<p class="text-xs sm:text-sm text-tintaSuave leading-relaxed">' +
+            escapeHTML(item.desc) +
+            '</p>' +
+            '<ul class="space-y-1.5 pt-1 text-xs text-tinta">' +
+            item.bullets
+              .map(function (b) {
+                return '<li class="flex items-start gap-2"><span class="text-vino font-bold">•</span><span>' + escapeHTML(b) + '</span></li>';
+              })
+              .join('') +
+            '</ul>' +
+            '</div>' +
+            '</div>' +
+            '<div class="px-6 pb-6 pt-3 border-t border-arena">' +
+            '<button type="button" data-open-catalog="' +
+            escapeHTML(item.filterCat) +
+            '" class="w-full py-2.5 px-4 rounded-full bg-cremaSuave hover:bg-vino hover:text-white border border-dorado/60 text-tinta text-xs sm:text-sm font-bold transition cursor-pointer">' +
+            'Ver catálogo' +
+            '</button>' +
+            '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      /* -------------------------------------------------------------------
+         POP-UP CATÁLOGO DE 99 SERVICIOS
+      ------------------------------------------------------------------- */
+      let activeCatalogCat = 'Todas';
+      let catalogSearchText = '';
+
+      function renderCatalogModalTabs() {
+        const tabsEl = document.getElementById('catalogCategoryTabs');
+        if (!tabsEl) return;
+
+        tabsEl.innerHTML = CATALOG_CATEGORIES.map(function (cat) {
+          const isActive = cat === activeCatalogCat;
+          const count =
+            cat === 'Todas'
+              ? MERAKI_99_SERVICES.length
+              : MERAKI_99_SERVICES.filter(function (s) { return s.category === cat; }).length;
+          return (
+            '<button type="button" role="tab" aria-selected="' +
+            isActive +
+            '" data-cat-tab="' +
+            escapeHTML(cat) +
+            '" class="px-3.5 py-2 rounded-full text-xs font-semibold transition cursor-pointer ' +
+            (isActive
+              ? 'bg-vino text-white shadow-sm'
+              : 'bg-crema text-tintaSuave border border-arena hover:border-vino/40 hover:text-vino') +
+            '">' +
+            escapeHTML(cat) +
+            ' (' +
+            count +
+            ')</button>'
+          );
+        }).join('');
+
+        tabsEl.querySelectorAll('[data-cat-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeCatalogCat = btn.getAttribute('data-cat-tab') || 'Todas';
+            renderCatalogModalTabs();
+            renderCatalogModalGrid();
+          });
+        });
+      }
+
+      function renderCatalogModalGrid() {
+        const gridEl = document.getElementById('catalogServicesGrid');
+        const pillEl = document.getElementById('catalogCountPill');
+        if (!gridEl) return;
+
+        const q = catalogSearchText.trim().toLowerCase();
+        const filtered = MERAKI_99_SERVICES.filter(function (s) {
+          const matchCat = activeCatalogCat === 'Todas' || s.category === activeCatalogCat;
+          const matchQ =
+            !q ||
+            s.name.toLowerCase().includes(q) ||
+            s.category.toLowerCase().includes(q) ||
+            s.desc.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        if (pillEl) {
+          pillEl.textContent = filtered.length + ' de ' + MERAKI_99_SERVICES.length + ' servicios';
+        }
+
+        if (filtered.length === 0) {
+          gridEl.innerHTML =
+            '<div class="col-span-full text-center py-12 bg-[#fffdfb] rounded-3xl border border-arena">' +
+            '<p class="font-editorial text-2xl font-bold text-tinta">No encontramos servicios con esa búsqueda</p>' +
+            '<p class="text-xs text-tintaSuave mt-1">Intenta otra palabra o selecciona "Todas".</p>' +
+            '</div>';
+          return;
+        }
+
+        gridEl.innerHTML = filtered
+          .map(function (srv) {
+            const isAdded = selectedServiceIds.includes(srv.id);
+            return (
+              '<article class="bg-[#fffdfb] rounded-2xl p-4 sm:p-5 border ' +
+              (isAdded ? 'border-vino ring-2 ring-vino/20' : 'border-arena') +
+              ' shadow-tarjeta flex flex-col justify-between gap-3.5 min-w-0">' +
+              '<div class="space-y-2 min-w-0">' +
+              '<div class="flex items-center justify-between gap-2">' +
+              '<span class="text-[10px] uppercase tracking-wider font-bold text-vino bg-vinoClaro px-2.5 py-0.5 rounded-full truncate">' +
+              escapeHTML(srv.category) +
+              '</span>' +
+              '<span class="text-[11px] font-semibold text-tintaSuave shrink-0">' +
+              srv.duration +
+              ' min</span>' +
+              '</div>' +
+              '<h4 class="font-editorial text-lg sm:text-xl font-bold text-tinta leading-snug break-words">' +
+              escapeHTML(srv.name) +
+              '</h4>' +
+              '<p class="text-xs text-tintaSuave leading-relaxed break-words">' +
+              escapeHTML(srv.desc) +
+              '</p>' +
+              '</div>' +
+              '<div class="pt-3 border-t border-arena flex flex-wrap items-center justify-between gap-2">' +
+              '<span class="text-xl font-bold text-tinta">' +
+              formatPesos(srv.price) +
+              '</span>' +
+              '<div class="flex items-center gap-1.5">' +
+              '<button type="button" data-toggle-srv="' +
+              escapeHTML(srv.id) +
+              '" class="px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ' +
+              (isAdded
+                ? 'bg-doradoSuave text-tinta border border-dorado'
+                : 'bg-cremaSuave hover:bg-arena text-tinta border border-arena') +
+              '">' +
+              (isAdded ? '✓ Agregado' : '+ Agregar') +
+              '</button>' +
+              '<button type="button" data-book-now-srv="' +
+              escapeHTML(srv.id) +
+              '" class="px-3.5 py-1.5 rounded-full bg-vino hover:bg-vinoOscuro text-white text-xs font-bold transition cursor-pointer">' +
+              'Agendar' +
+              '</button>' +
+              '</div>' +
+              '</div>' +
+              '</article>'
+            );
+          })
+          .join('');
+
+        gridEl.querySelectorAll('[data-toggle-srv]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-toggle-srv');
+            if (selectedServiceIds.includes(id)) {
+              selectedServiceIds = selectedServiceIds.filter(function (x) { return x !== id; });
+            } else {
+              selectedServiceIds.push(id);
+            }
+            updateCartCounters();
+            renderCatalogModalGrid();
+          });
+        });
+
+        gridEl.querySelectorAll('[data-book-now-srv]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-book-now-srv');
+            if (!selectedServiceIds.includes(id)) {
+              selectedServiceIds.push(id);
+            }
+            updateCartCounters();
+            closeCatalogModal();
+            openCitadorModal();
+          });
+        });
+      }
+
+      function openCatalogModal(cat) {
+        if (cat && CATALOG_CATEGORIES.includes(cat)) {
+          activeCatalogCat = cat;
+        } else {
+          activeCatalogCat = 'Todas';
+        }
+        updateCartCounters();
+        renderCatalogModalTabs();
+        renderCatalogModalGrid();
+        document.getElementById('catalogModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCatalogModal() {
+        document.getElementById('catalogModal').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      /* -------------------------------------------------------------------
+         CATÁLOGO SEYTÚ & NUTRICIÓN OMNILIFE (MODAL)
+      ------------------------------------------------------------------- */
+      const SEYTU_OMNILIFE_ITEMS = [
+        {
+          line: 'SEYTÚ Cosmética',
+          name: 'Espuma Limpiadora Facial con Aloe Vera y Moringa',
+          desc: 'Limpieza profunda diaria que remueve impurezas sin resecar la piel.'
+        },
+        {
+          line: 'SEYTÚ Cosmética',
+          name: 'Suero Facial de Hidratación Profunda con Ácido Hialurónico',
+          desc: 'Aporta elasticidad, suavidad y luminosidad inmediata para todo tipo de piel.'
+        },
+        {
+          line: 'SEYTÚ Cosmética',
+          name: 'Maquillaje Líquido UP+ con Colágeno y Ácido Hialurónico',
+          desc: 'Cobertura construible resistente al agua y sudor con acabado natural.'
+        },
+        {
+          line: 'SEYTÚ Cosmética',
+          name: 'Shampoo y Mascarilla Reparadora Capilar con Keratina',
+          desc: 'Fortalece la fibra capilar, controla el frizz y devuelve brillo sedoso.'
+        },
+        {
+          line: 'Omnilife Bienestar',
+          name: 'One C Mix Plus (Glutatión y Vitamina C)',
+          desc: 'Antioxidante celular que apoya defensas y producción natural de colágeno.'
+        },
+        {
+          line: 'Omnilife Bienestar',
+          name: 'Dual C Mix / Colágeno Hidrolizado Bienestar',
+          desc: 'Nutrición enfocada en elasticidad de la piel, cabello fuerte y uñas sanas.'
+        }
+      ];
+
+      function renderSeytuModal() {
+        const grid = document.getElementById('seytuProductsGrid');
+        if (!grid) return;
+        grid.innerHTML = SEYTU_OMNILIFE_ITEMS.map(function (p) {
+          const wa = encodeURIComponent('Hola Meraki Studio, me interesa información sobre: ' + p.name);
+          return (
+            '<div class="bg-[#fffdfb] rounded-2xl p-5 border border-arena shadow-tarjeta flex flex-col justify-between gap-3">' +
+            '<div class="space-y-1.5">' +
+            '<span class="inline-block px-3 py-0.5 rounded-full bg-vinoClaro text-vino text-[11px] font-bold">' +
+            escapeHTML(p.line) +
+            '</span>' +
+            '<h4 class="font-editorial text-xl font-bold text-tinta">' +
+            escapeHTML(p.name) +
+            '</h4>' +
+            '<p class="text-xs text-tintaSuave leading-relaxed">' +
+            escapeHTML(p.desc) +
+            '</p>' +
+            '</div>' +
+            '<div class="pt-2">' +
+            '<a href="https://wa.me/526567989207?text=' +
+            wa +
+            '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-vino hover:underline">' +
+            '<span>Pedir disponibilidad en WhatsApp</span><span>-&gt;</span>' +
+            '</a>' +
+            '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      /* -------------------------------------------------------------------
+         7. LOS 13 PROGRAMAS DIGITALES DE HOTMART (MATCH EXACTO CON hotmart/)
+      ------------------------------------------------------------------- */
+      const HOTMART_13_PROGRAMS = [
+        {
+          id: 'hm-01',
+          category: 'Pestañas y Mirada',
+          title: 'Extensiones de Pestañas - De Cero a Experta',
+          image: 'hotmart/Extensiones de pestañas - De Cero a Experta.webp',
+          altExtensions: ['hotmart/Extensiones de pestañas - De Cero a Experta.PNG', 'hotmart/Extensiones de pestañas - De Cero a Experta.jpg'],
+          url: 'https://go.hotmart.com/Q108160193L',
+          desc: 'Domina técnica clásica, aislamiento limpio, curvaturas y retención profesional paso a paso.'
+        },
+        {
+          id: 'hm-02',
+          category: 'Uñas y Pedicura',
+          title: 'Técnicas Avanzadas para Pedicuristas',
+          image: 'hotmart/Técnicas Avanzadas para Pedicuristas.webp',
+          altExtensions: ['hotmart/Técnicas Avanzadas para Pedicuristas.PNG', 'hotmart/Técnicas Avanzadas para Pedicuristas.jpg'],
+          url: 'https://go.hotmart.com/M108160238N',
+          desc: 'Protocolos avanzados de cuidado podal, higiene, esmaltado y acabados impecables en cabina.'
+        },
+        {
+          id: 'hm-03',
+          category: 'Pestañas y Mirada',
+          title: 'Extensionista Experta',
+          image: 'hotmart/Extensionista Experta.PNG',
+          altExtensions: ['hotmart/Extensionista Experta.webp', 'hotmart/Extensionista Experta.png', 'hotmart/Extensionista Experta.jpg'],
+          url: 'https://go.hotmart.com/T108160551B',
+          desc: 'Perfecciona diseño de mirada, mapeo personalizado y retención duradera para clientas exigentes.'
+        },
+        {
+          id: 'hm-04',
+          category: 'Cosmética Natural',
+          title: 'Exfoliantes Corporales: Aprende y Emprende desde Casa',
+          image: 'hotmart/Exfoliantes Corporales Aprende y Emprende desde Casa.webp',
+          altExtensions: ['hotmart/Exfoliantes Corporales Aprende y Emprend.webp', 'hotmart/Exfoliantes Corporales Aprende y Emprende desde Casa.PNG'],
+          url: 'https://go.hotmart.com/S108160622K',
+          desc: 'Elabora exfoliantes artesanales con texturas sensoriales para uso en spa o venta propia.'
+        },
+        {
+          id: 'hm-05',
+          category: 'Cabello y Color',
+          title: 'Colorista Experto 2.0',
+          image: 'hotmart/Colorista Experto 2.0.webp',
+          altExtensions: ['hotmart/Colorista Experto 2.0.PNG', 'hotmart/Colorista Experto 2.0.jpg'],
+          url: 'https://go.hotmart.com/G108160770D',
+          desc: 'Domina colorimetría capilar, neutralización, mechas y tonos luminosos con seguridad.'
+        },
+        {
+          id: 'hm-06',
+          category: 'Cosmética Natural',
+          title: 'El Arte de las Mantequillas Corporales',
+          image: 'hotmart/El Arte de las Mantequillas Corporales.webp',
+          altExtensions: ['hotmart/El Arte de las Mantequillas Corporales.PNG', 'hotmart/El Arte de las Mantequillas Corporales.jpg'],
+          url: 'https://go.hotmart.com/O108160881A',
+          desc: 'Fórmulas batidas de hidratación profunda con ingredientes botánicos para cabina y venta.'
+        },
+        {
+          id: 'hm-07',
+          category: 'Maquillaje',
+          title: 'Maquillaje Perfecto 2.0',
+          image: 'hotmart/Maquillaje Perfecto 2.0.webp',
+          altExtensions: ['hotmart/Maquillaje Perfecto 2.0.PNG', 'hotmart/Maquillaje Perfecto 2.0.jpg'],
+          url: 'https://go.hotmart.com/A108173776T',
+          desc: 'Preparación de piel, visagismo y acabados sociales o editoriales de larga duración.'
+        },
+        {
+          id: 'hm-08',
+          category: 'Pestañas y Mirada',
+          title: 'Método Lash Art',
+          image: 'hotmart/Método Lash Art.webp',
+          altExtensions: ['hotmart/Método Lash Art.PNG', 'hotmart/Método Lash Art.jpg'],
+          url: 'https://go.hotmart.com/O108173798R',
+          desc: 'Técnicas artísticas y efectos modernos en extensiones de pestañas para destacar tu trabajo.'
+        },
+        {
+          id: 'hm-09',
+          category: 'Uñas y Pedicura',
+          title: 'Manicura Rusa High Level',
+          image: 'hotmart/Manicura Rusa High Level.webp',
+          altExtensions: ['hotmart/Manicura Rusa High Level.PNG', 'hotmart/Manicura Rusa High Level.jpeg'],
+          url: 'https://go.hotmart.com/P108173814A',
+          desc: 'Limpieza avanzada de cutícula, nivelación perfecta y esmaltado cercano a cutícula.'
+        },
+        {
+          id: 'hm-10',
+          category: 'Faciales y Cejas',
+          title: 'BB Glow + BB Lips',
+          image: 'hotmart/BB Glow + BB Lips.PNG',
+          altExtensions: ['hotmart/BB Glow + BB Lips.webp', 'hotmart/BB Glow + BB Lips.png', 'hotmart/BB Glow + BB Lips.jpg'],
+          url: 'https://go.hotmart.com/F108173819C',
+          desc: 'Protocolos estéticos de luminosidad facial y revitalización de color e hidratación en labios.'
+        },
+        {
+          id: 'hm-11',
+          category: 'Cosmética Natural',
+          title: 'Crea tu Mantequilla Corporal Perfecta en 72 Horas',
+          image: 'hotmart/Crea tu Mantequilla Corporal Perfecta en 72 Horas.jpg',
+          altExtensions: ['hotmart/Crea tu Mantequilla Corporal Perfecta en 72 Horas.webp', 'hotmart/Crea tu Mantequilla Corporal Perfecta en 7.webp', 'hotmart/Crea tu Mantequilla Corporal Perfecta en 72 Horas.PNG'],
+          url: 'https://go.hotmart.com/S108173840V',
+          desc: 'Guía práctica acelerada para formular y lanzar tu línea corporal en tiempo récord.'
+        },
+        {
+          id: 'hm-12',
+          category: 'Faciales y Cejas',
+          title: 'Workshop Restauración de Cejas',
+          image: 'hotmart/Workshop Restauración de Cejas.webp',
+          altExtensions: ['hotmart/Workshop Restauración de Cejas.PNG', 'hotmart/Workshop Restauración de Cejas.jpg'],
+          url: 'https://go.hotmart.com/Y108173865S',
+          desc: 'Diseño anatómico, recuperación y técnicas profesionales para cejas armoniosas.'
+        },
+        {
+          id: 'hm-13',
+          category: 'Depilación',
+          title: 'Curso Profesional de Depilación con Cera 3 en 1 + Bonos',
+          image: 'hotmart/Curso Profesional de Depilación con Cera 3 en 1 + Bonos.webp',
+          altExtensions: ['hotmart/Curso Profesional de Depilación con Cera 3 en 1 + Bonos.PNG', 'hotmart/Curso Profesional de Depilación con Cera 3 en 1.webp'],
+          url: 'https://go.hotmart.com/U108173878Q',
+          desc: 'Domina cera española, tibia y roll-on con técnicas cómodas y protocolos de higiene.'
+        }
+      ];
+
+      let activeAcademyCat = 'Todas';
+
+      function bindHotmartFallbackImages() {
+        document.querySelectorAll('.hotmart-course-img').forEach(function (img) {
+          if (img.dataset.bound === '1') return;
+          img.dataset.bound = '1';
+          const alts = (img.getAttribute('data-alts') || '')
+            .split('|')
+            .map(function (s) { return s.trim(); })
+            .filter(Boolean);
+          const title = img.getAttribute('alt') || 'Programa Meraki';
+          let idx = 0;
+
+          img.addEventListener('error', function () {
+            if (idx < alts.length) {
+              img.src = alts[idx++];
+            } else {
+              img.src = 'https://placehold.co/800x520/efe8df/7c3f55?text=' + encodeURIComponent(title);
+            }
+          });
+        });
+      }
+
+      function renderAcademySection() {
+        const pillsEl = document.getElementById('academyFilterPills');
+        const gridEl = document.getElementById('academyHotmartGrid');
+        if (!pillsEl || !gridEl) return;
+
+        let pausedIds = [];
+        let removedIds = [];
+        try {
+          const cfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.ADMIN_CONFIG) || '{}') || {};
+          if (Array.isArray(cfg.pausedCourseIds)) pausedIds = cfg.pausedCourseIds;
+          if (Array.isArray(cfg.removedCourseIds)) removedIds = cfg.removedCourseIds;
+        } catch (e) {}
+
+        const visibleList = HOTMART_13_PROGRAMS.filter(function (p) {
+          return !pausedIds.includes(p.id) && !removedIds.includes(p.id);
+        });
+
+        const categories = ['Todas'].concat(
+          Array.from(new Set(visibleList.map(function (p) { return p.category; })))
+        );
+        if (!categories.includes(activeAcademyCat)) activeAcademyCat = 'Todas';
+
+        pillsEl.innerHTML = categories
+          .map(function (cat) {
+            const active = cat === activeAcademyCat;
+            return (
+              '<button type="button" data-acad-pill="' +
+              escapeHTML(cat) +
+              '" class="px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ' +
+              (active
+                ? 'bg-tinta text-white shadow-sm'
+                : 'bg-[#fffdfb] text-tintaSuave border border-arena hover:border-vino/40 hover:text-vino') +
+              '">' +
+              escapeHTML(cat) +
+              '</button>'
+            );
+          })
+          .join('');
+
+        pillsEl.querySelectorAll('[data-acad-pill]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeAcademyCat = btn.getAttribute('data-acad-pill') || 'Todas';
+            renderAcademySection();
+          });
+        });
+
+        const filtered = visibleList.filter(function (p) {
+          return activeAcademyCat === 'Todas' || p.category === activeAcademyCat;
+        });
+
+        gridEl.innerHTML = filtered
+          .map(function (prog) {
+            const altsAttr = (prog.altExtensions || []).join('|');
+            return (
+              '<article class="bg-[#fffdfb] rounded-3xl overflow-hidden border border-arena shadow-tarjeta flex flex-col justify-between transition hover:-translate-y-0.5">' +
+              '<div>' +
+              '<div class="aspect-[16/10] w-full bg-arena overflow-hidden">' +
+              '<img src="' +
+              escapeHTML(prog.image) +
+              '" data-alts="' +
+              escapeHTML(altsAttr) +
+              '" alt="' +
+              escapeHTML(prog.title) +
+              '" class="hotmart-course-img w-full h-full object-cover object-center" loading="lazy" />' +
+              '</div>' +
+              '<div class="p-6 space-y-2.5">' +
+              '<span class="inline-block px-3 py-1 rounded-full bg-doradoSuave text-tinta text-[11px] font-bold">' +
+              escapeHTML(prog.category) +
+              '</span>' +
+              '<h3 class="font-editorial text-2xl font-bold text-tinta leading-snug">' +
+              escapeHTML(prog.title) +
+              '</h3>' +
+              '<p class="text-xs sm:text-sm text-tintaSuave leading-relaxed">' +
+              escapeHTML(prog.desc) +
+              '</p>' +
+              '</div>' +
+              '</div>' +
+              '<div class="px-6 pb-6 pt-2">' +
+              '<a href="' +
+              escapeHTML(prog.url) +
+              '" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-full bg-vino hover:bg-vinoOscuro text-white text-xs font-bold text-center transition block">' +
+              'Ver Programa e Inscribirme -&gt;' +
+              '</a>' +
+              '</div>' +
+              '</article>'
+            );
+          })
+          .join('');
+
+        bindHotmartFallbackImages();
+      }
+
+      /* -------------------------------------------------------------------
+         4. PROMOCIONES DINÁMICAS DESDE MINIPOS (localStorage / postMessage)
+      ------------------------------------------------------------------- */
+      function renderMiniposPromotions() {
+        const section = document.getElementById('promociones-minipos');
+        const grid = document.getElementById('miniposPromosGrid');
+        const navLink = document.getElementById('navPromosLink');
+        const mobileLink = document.getElementById('mobilePromosLink');
+        if (!section || !grid) return;
+
+        let offers = [];
+        try {
+          const cfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.ADMIN_CONFIG) || '{}') || {};
+          if (Array.isArray(cfg.offers)) {
+            cfg.offers.forEach(function (o) {
+              if (o && o.active !== false && !o.paused && !o.removed) {
+                offers.push(o);
+              }
+            });
+          }
+          const pubs = JSON.parse(localStorage.getItem(STORAGE_KEYS.PUBLICACIONES) || '[]') || [];
+          if (Array.isArray(pubs)) {
+            pubs.forEach(function (p) {
+              if (p && String(p.estado || 'ACTIVO').toUpperCase() === 'ACTIVO') {
+                offers.push({
+                  title: p.titulo || p.title || 'Promoción Meraki',
+                  tag: p.etiqueta || 'Promoción',
+                  description: p.descripcion || p.description || '',
+                  price: Number(p.precio || p.price || 0)
+                });
+              }
+            });
+          }
+        } catch (e) {}
+
+        if (offers.length === 0) {
+          section.classList.add('hidden');
+          if (navLink) navLink.classList.add('hidden');
+          if (mobileLink) mobileLink.classList.add('hidden');
+          return;
+        }
+
+        section.classList.remove('hidden');
+        if (navLink) navLink.classList.remove('hidden');
+        if (mobileLink) mobileLink.classList.remove('hidden');
+
+        grid.innerHTML = offers
+          .map(function (off) {
+            return (
+              '<article class="bg-[#fffdfb] rounded-3xl p-6 border border-dorado/50 shadow-tarjeta flex flex-col justify-between gap-4">' +
+              '<div class="space-y-2">' +
+              '<span class="inline-block px-3 py-1 rounded-full bg-vinoClaro text-vino text-[11px] font-bold uppercase">' +
+              escapeHTML(off.tag || 'Especial Meraki') +
+              '</span>' +
+              '<h3 class="font-editorial text-2xl font-bold text-tinta">' +
+              escapeHTML(off.title) +
+              '</h3>' +
+              '<p class="text-xs sm:text-sm text-tintaSuave leading-relaxed">' +
+              escapeHTML(off.description) +
+              '</p>' +
+              '</div>' +
+              '<div class="pt-3 border-t border-arena flex items-center justify-between">' +
+              (Number(off.price) > 0
+                ? '<span class="text-xl font-bold text-vino">' + formatPesos(off.price) + '</span>'
+                : '<span class="text-xs font-bold text-vino">Meraki Studio</span>') +
+              '<button type="button" data-open-citador class="px-4 py-2 rounded-full bg-vino hover:bg-vinoOscuro text-white text-xs font-bold transition cursor-pointer">' +
+              'Agendar' +
+              '</button>' +
+              '</div>' +
+              '</article>'
+            );
+          })
+          .join('');
+      }
+
+      /* -------------------------------------------------------------------
+         9. MOTOR DE CITAS MULTI-SERVICIO Y LISTA DE ESPERA
+      ------------------------------------------------------------------- */
+      const STUDIO_SLOTS = [
+        '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
+        '12:00', '12:30', '13:00', '13:30', '14:00', '14:30',
+        '15:00', '15:30', '16:00', '16:30', '17:00'
+      ];
+
+      function toMinutes(hhmm) {
+        const p = String(hhmm || '09:00').split(':').map(Number);
+        return (p[0] || 0) * 60 + (p[1] || 0);
+      }
+
+      function fromMinutes(mins) {
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+      }
+
+      function getArrayFromStorage(key) {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function setArrayToStorage(key, arr) {
+        try {
+          localStorage.setItem(key, JSON.stringify(arr));
+        } catch (e) {}
+      }
+
+      function isSlotAvailable(area, capacity, dateStr, startMin, endMin, bookings) {
+        if (endMin > 18 * 60) return false;
+        let used = 0;
+        bookings.forEach(function (b) {
+          if (b.fecha !== dateStr || b.es_lista_espera === 'SI') return;
+          const items = Array.isArray(b.servicios_detalle) ? b.servicios_detalle : [];
+          items.forEach(function (it) {
+            if (it.area !== area) return;
+            const s = toMinutes(it.hora_inicio);
+            const e = s + Number(it.duracion || 60);
+            if (startMin < e && endMin > s) used++;
+          });
+        });
+        return used < capacity;
+      }
+
+      let citadorCatFilter = 'Todas';
+      let citadorSearchFilter = '';
+      let chosenSlotMap = {};
+      let lastReceiptPlain = '';
+
+      function renderCitadorChecklist() {
+        const listEl = document.getElementById('citadorServicesChecklist');
+        const summaryEl = document.getElementById('citadorSummaryBox');
+        if (!listEl || !summaryEl) return;
+
+        const q = citadorSearchFilter.trim().toLowerCase();
+        const items = MERAKI_99_SERVICES.filter(function (s) {
+          const okCat = citadorCatFilter === 'Todas' || s.category === citadorCatFilter;
+          const okQ = !q || s.name.toLowerCase().includes(q) || s.category.toLowerCase().includes(q);
+          return okCat && okQ;
+        });
+
+        listEl.innerHTML = items
+          .map(function (srv) {
+            const active = selectedServiceIds.includes(srv.id);
+            return (
+              '<button type="button" data-pick-srv="' +
+              escapeHTML(srv.id) +
+              '" class="p-3 rounded-xl border text-left transition flex items-center justify-between gap-2 cursor-pointer ' +
+              (active
+                ? 'bg-vino text-white border-vino shadow-sm'
+                : 'bg-cremaSuave/70 hover:bg-cremaSuave text-tinta border-arena') +
+              '">' +
+              '<div class="min-w-0">' +
+              '<span class="text-xs font-bold block truncate">' +
+              escapeHTML(srv.name) +
+              '</span>' +
+              '<span class="text-[11px] ' +
+              (active ? 'text-doradoSuave' : 'text-tintaSuave') +
+              ' block">' +
+              escapeHTML(srv.category) +
+              ' · ' +
+              srv.duration +
+              ' min</span>' +
+              '</div>' +
+              '<span class="text-xs sm:text-sm font-bold shrink-0 ' +
+              (active ? 'text-white' : 'text-vino') +
+              '">' +
+              formatPesos(srv.price) +
+              '</span>' +
+              '</button>'
+            );
+          })
+          .join('');
+
+        listEl.querySelectorAll('[data-pick-srv]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-pick-srv');
+            if (selectedServiceIds.includes(id)) {
+              selectedServiceIds = selectedServiceIds.filter(function (x) { return x !== id; });
+              delete chosenSlotMap[id];
+            } else {
+              selectedServiceIds.push(id);
+            }
+            updateCartCounters();
+            renderCitadorChecklist();
+            renderCitadorSlots();
+          });
+        });
+
+        const chosen = MERAKI_99_SERVICES.filter(function (s) {
+          return selectedServiceIds.includes(s.id);
+        });
+
+        if (chosen.length === 0) {
+          summaryEl.innerHTML =
+            'Marca uno o más servicios para calcular duración, total en pesos y horarios disponibles.';
+        } else {
+          const mins = chosen.reduce(function (a, b) { return a + b.duration; }, 0);
+          const total = chosen.reduce(function (a, b) { return a + b.price; }, 0);
+          summaryEl.innerHTML =
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<span><strong>' +
+            chosen.length +
+            ' servicio(s):</strong> ' +
+            escapeHTML(chosen.map(function (s) { return s.name; }).join(' + ')) +
+            '</span>' +
+            '<span class="font-bold text-vino">Duración: ' +
+            mins +
+            ' min · Total: ' +
+            formatPesos(total) +
+            '</span>' +
+            '</div>';
+        }
+      }
+
+      function renderCitadorSlots() {
+        const box = document.getElementById('citadorSlotsContainer');
+        const dateEl = document.getElementById('citadorDateInput');
+        if (!box || !dateEl) return;
+
+        const chosen = MERAKI_99_SERVICES.filter(function (s) {
+          return selectedServiceIds.includes(s.id);
+        });
+
+        if (chosen.length === 0) {
+          box.innerHTML =
+            '<p class="text-xs text-tintaSuave bg-cremaSuave p-3.5 rounded-xl border border-arena">' +
+            'Selecciona al menos un servicio arriba para consultar horarios disponibles.' +
+            '</p>';
+          return;
+        }
+
+        const dateStr = dateEl.value || getTodayISO();
+        const bookings = getArrayFromStorage(STORAGE_KEYS.BOOKINGS);
+
+        // Calcular bloques continuos si son varios servicios
+        let continuousHtml = '';
+        if (chosen.length > 1) {
+          const totalDur = chosen.reduce(function (a, b) { return a + b.duration; }, 0);
+          const blocks = [];
+
+          STUDIO_SLOTS.forEach(function (slot) {
+            const startM = toMinutes(slot);
+            const endM = startM + totalDur;
+            if (endM > 18 * 60) return;
+
+            let cursor = startM;
+            let ok = true;
+            const segs = [];
+
+            for (let i = 0; i < chosen.length; i++) {
+              const s = chosen[i];
+              const sEnd = cursor + s.duration;
+              if (!isSlotAvailable(s.area, s.capacity, dateStr, cursor, sEnd, bookings)) {
+                ok = false;
+                break;
+              }
+              segs.push({ id: s.id, start: fromMinutes(cursor) });
+              cursor = sEnd;
+            }
+
+            if (ok) {
+              blocks.push({ start: slot, end: fromMinutes(endM), segs: segs });
+            }
+          });
+
+          if (blocks.length > 0) {
+            continuousHtml =
+              '<div class="p-4 rounded-2xl bg-vinoClaro/40 border border-vino/30 space-y-2">' +
+              '<span class="text-xs font-bold text-vino uppercase tracking-wider block">✓ Horarios corridos disponibles (' +
+              totalDur +
+              ' min totales)</span>' +
+              '<div class="flex flex-wrap gap-2">' +
+              blocks
+                .slice(0, 8)
+                .map(function (blk) {
+                  const isSelected = blk.segs.every(function (sg) {
+                    return chosenSlotMap[sg.id] === sg.start;
+                  });
+                  return (
+                    '<button type="button" data-block-start="' +
+                    escapeHTML(blk.start) +
+                    '" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ' +
+                    (isSelected
+                      ? 'bg-vino text-white border-vino'
+                      : 'bg-[#fffdfb] text-tinta border-arena hover:border-vino') +
+                    '">' +
+                    escapeHTML(blk.start + ' – ' + blk.end) +
+                    '</button>'
+                  );
+                })
+                .join('') +
+              '</div>' +
+              '</div>';
+          }
+        }
+
+        const perServiceHtml = chosen
+          .map(function (srv, idx) {
+            const currentSlot = chosenSlotMap[srv.id] || '';
+            const freeSlots = STUDIO_SLOTS.filter(function (sl) {
+              const sM = toMinutes(sl);
+              const eM = sM + srv.duration;
+              const selfConflict = chosen.some(function (other) {
+                if (other.id === srv.id || !chosenSlotMap[other.id]) return false;
+                const oS = toMinutes(chosenSlotMap[other.id]);
+                const oE = oS + other.duration;
+                return sM < oE && eM > oS;
+              });
+              if (selfConflict) return false;
+              return isSlotAvailable(srv.area, srv.capacity, dateStr, sM, eM, bookings);
+            });
+
+            return (
+              '<div class="p-4 rounded-2xl bg-cremaSuave/70 border border-arena space-y-2.5">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<span class="text-xs sm:text-sm font-bold text-tinta">' +
+              (chosen.length > 1 ? idx + 1 + '. ' : '') +
+              escapeHTML(srv.name) +
+              ' <span class="font-normal text-tintaSuave">(' +
+              srv.duration +
+              ' min · ' +
+              formatPesos(srv.price) +
+              ')</span></span>' +
+              '<span class="text-[11px] font-semibold text-vino">' +
+              (currentSlot
+                ? 'Seleccionado: ' + currentSlot + ' – ' + fromMinutes(toMinutes(currentSlot) + srv.duration)
+                : 'Elige horario') +
+              '</span>' +
+              '</div>' +
+              '<div class="flex flex-wrap gap-1.5">' +
+              (freeSlots.length > 0
+                ? freeSlots
+                    .map(function (sl) {
+                      const active = currentSlot === sl;
+                      return (
+                        '<button type="button" data-pick-slot-srv="' +
+                        escapeHTML(srv.id) +
+                        '" data-pick-slot-val="' +
+                        escapeHTML(sl) +
+                        '" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ' +
+                        (active
+                          ? 'bg-tinta text-white border-tinta'
+                          : 'bg-[#fffdfb] text-tinta border-arena hover:border-vino') +
+                        '">' +
+                        escapeHTML(sl) +
+                        '</button>'
+                      );
+                    })
+                    .join('')
+                : '<span class="text-xs text-vino font-semibold">Sin espacios libres en esta fecha; activa la lista de espera abajo.</span>') +
+              '</div>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        box.innerHTML = continuousHtml + perServiceHtml;
+
+        box.querySelectorAll('[data-block-start]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const start = btn.getAttribute('data-block-start');
+            let cursor = toMinutes(start);
+            chosen.forEach(function (s) {
+              chosenSlotMap[s.id] = fromMinutes(cursor);
+              cursor += s.duration;
+            });
+            renderCitadorSlots();
+          });
+        });
+
+        box.querySelectorAll('[data-pick-slot-srv]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const sId = btn.getAttribute('data-pick-slot-srv');
+            const sl = btn.getAttribute('data-pick-slot-val');
+            chosenSlotMap[sId] = sl;
+            renderCitadorSlots();
+          });
+        });
+      }
+
+      function openCitadorModal() {
+        const modal = document.getElementById('citadorModal');
+        const dateEl = document.getElementById('citadorDateInput');
+        document.getElementById('citadorAlertBox').classList.add('hidden');
+        document.getElementById('citadorFormView').classList.remove('hidden');
+        document.getElementById('citadorSuccessView').classList.add('hidden');
+
+        if (dateEl) {
+          dateEl.min = getTodayISO();
+          if (!dateEl.value) dateEl.value = getTodayISO();
+        }
+
+        renderCitadorChecklist();
+        renderCitadorSlots();
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCitadorModal() {
+        document.getElementById('citadorModal').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      function showCitadorAlert(msg) {
+        const box = document.getElementById('citadorAlertBox');
+        box.textContent = msg;
+        box.classList.remove('hidden');
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function submitCitadorBooking() {
+        const alertBox = document.getElementById('citadorAlertBox');
+        alertBox.classList.add('hidden');
+
+        const chosen = MERAKI_99_SERVICES.filter(function (s) {
+          return selectedServiceIds.includes(s.id);
+        });
+
+        if (chosen.length === 0) {
+          showCitadorAlert('Selecciona al menos un servicio para continuar.');
+          return;
+        }
+
+        const isWaitlist = document.getElementById('waitlistToggleCheck').checked;
+        const waitlistHour = document.getElementById('waitlistHourInput').value.trim();
+
+        if (!isWaitlist) {
+          const missing = chosen.some(function (s) { return !chosenSlotMap[s.id]; });
+          if (missing) {
+            showCitadorAlert('Elige un horario disponible para cada servicio seleccionado, o activa la casilla de lista de espera.');
+            return;
+          }
+        }
+
+        const nombre = document.getElementById('clientNameInput').value.trim();
+        const telefono = document.getElementById('clientPhoneInput').value.trim();
+        const correo = document.getElementById('clientEmailInput').value.trim();
+        const telegram = document.getElementById('clientTelegramInput').value.trim();
+        const notas = document.getElementById('clientNotesInput').value.trim();
+        const fecha = document.getElementById('citadorDateInput').value || getTodayISO();
+
+        if (!nombre || !telefono) {
+          showCitadorAlert('Ingresa tu nombre completo y teléfono / WhatsApp.');
+          return;
+        }
+
+        const permitNotify = document.getElementById('permitNotifyCheck').checked;
+        const channels = [];
+        if (document.getElementById('channelWhatsApp').checked) channels.push('WHATSAPP');
+        if (document.getElementById('channelEmail').checked) channels.push('CORREO');
+        if (document.getElementById('channelTelegram').checked) channels.push('TELEGRAM');
+
+        if ((permitNotify || isWaitlist) && channels.length === 0) {
+          showCitadorAlert('Selecciona al menos un canal de notificación (WhatsApp, Correo o Telegram).');
+          return;
+        }
+
+        if (channels.includes('CORREO') && !correo) {
+          showCitadorAlert('Marcaste Correo como canal de notificación; por favor ingresa tu correo electrónico.');
+          return;
+        }
+
+        const nowISO = new Date().toISOString();
+        const citaId = 'CIT-' + Date.now();
+        const totalMins = chosen.reduce(function (a, b) { return a + b.duration; }, 0);
+        const totalPesos = chosen.reduce(function (a, b) { return a + b.price; }, 0);
+
+        const detalle = chosen.map(function (s) {
+          const ini = isWaitlist ? (waitlistHour || 'LISTA_ESPERA') : chosenSlotMap[s.id];
+          const fin = isWaitlist ? '' : fromMinutes(toMinutes(ini) + s.duration);
+          return {
+            serviceId: s.id,
+            nombre: s.name,
+            categoria: s.category,
+            area: s.area,
+            duracion: s.duration,
+            precio: s.price,
+            hora_inicio: ini,
+            hora_fin: fin
+          };
+        });
+
+        // Guardar en CRM Clientas
+        const clients = getArrayFromStorage(STORAGE_KEYS.CRM_CLIENTS);
+        const cleanPhone = telefono.replace(/\D+/g, '');
+        let clientObj = clients.find(function (c) {
+          return String(c.telefono || '').replace(/\D+/g, '') === cleanPhone;
+        });
+
+        if (!clientObj) {
+          clientObj = {
+            cliente_id: 'CLI-' + Date.now(),
+            nombre: nombre,
+            telefono: telefono,
+            correo: correo,
+            telegram_user: telegram,
+            acepta_avisos: permitNotify ? 'SI' : 'NO',
+            canales_autorizados: channels.join(','),
+            fecha_consentimiento: permitNotify ? nowISO : '',
+            visitas_totales: isWaitlist ? 0 : 1,
+            ultima_visita: fecha,
+            notas: notas
+          };
+          clients.push(clientObj);
+        } else {
+          clientObj.nombre = nombre;
+          if (correo) clientObj.correo = correo;
+          if (telegram) clientObj.telegram_user = telegram;
+          if (permitNotify) {
+            clientObj.acepta_avisos = 'SI';
+            clientObj.canales_autorizados = channels.join(',');
+            clientObj.fecha_consentimiento = nowISO;
+          }
+          if (!isWaitlist) {
+            clientObj.visitas_totales = Number(clientObj.visitas_totales || 0) + 1;
+            clientObj.ultima_visita = fecha;
+          }
+        }
+        setArrayToStorage(STORAGE_KEYS.CRM_CLIENTS, clients);
+
+        // Guardar Cita
+        const bookingObj = {
+          cita_id: citaId,
+          cliente_id: clientObj.cliente_id,
+          cliente_nombre: nombre,
+          cliente_telefono: telefono,
+          cliente_correo: correo,
+          cliente_telegram: telegram,
+          fecha: fecha,
+          hora_inicio: detalle[0].hora_inicio,
+          duracion_total_min: totalMins,
+          total_pesos: totalPesos,
+          estado: isWaitlist ? 'ESPERA_ESPACIO' : 'CONFIRMADA_WEB',
+          es_lista_espera: isWaitlist ? 'SI' : 'NO',
+          canales_aviso: channels.join(','),
+          servicios_detalle: detalle,
+          notas: notas,
+          creado_en: nowISO
+        };
+
+        const bookings = getArrayFromStorage(STORAGE_KEYS.BOOKINGS);
+        bookings.push(bookingObj);
+        setArrayToStorage(STORAGE_KEYS.BOOKINGS, bookings);
+
+        // Guardar en Cola de Avisos si autorizó
+        if (permitNotify || isWaitlist) {
+          const cola = getArrayFromStorage(STORAGE_KEYS.COLA_AVISOS);
+          channels.forEach(function (ch, idx) {
+            cola.push({
+              aviso_id: 'AVS-' + Date.now() + '-' + (idx + 1),
+              cliente_id: clientObj.cliente_id,
+              cita_id: citaId,
+              cliente_nombre: nombre,
+              destino: ch === 'CORREO' ? correo : ch === 'TELEGRAM' ? (telegram || telefono) : telefono,
+              tipo_evento: isWaitlist ? 'ESPACIO_LIBRE' : 'CONFIRMACION_CITA',
+              canal: ch,
+              estado_envio: 'PENDIENTE',
+              fecha_programada: fecha,
+              creado_en: nowISO
+            });
+          });
+          setArrayToStorage(STORAGE_KEYS.COLA_AVISOS, cola);
+        }
+
+        // Enviar a Apps Script si está configurado
+        const scriptUrl = (localStorage.getItem(STORAGE_KEYS.APPS_SCRIPT_URL) || '').trim();
+        if (scriptUrl) {
+          try {
+            fetch(scriptUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ tipo: 'reserva_web_meraki', clienta: clientObj, cita: bookingObj })
+            });
+          } catch (e) {}
+        }
+
+        const lines = detalle.map(function (it) {
+          return isWaitlist
+            ? it.nombre + ' (' + it.duracion + ' min · ' + formatPesos(it.precio) + ')'
+            : it.nombre + ' · ' + it.hora_inicio + ' a ' + it.hora_fin + ' hrs (' + formatPesos(it.precio) + ')';
+        });
+
+        document.getElementById('receiptFolioText').textContent = 'Folio: ' + citaId;
+        document.getElementById('receiptHeadingText').textContent = isWaitlist
+          ? '¡Listo, ' + nombre + '! Quedaste registrada en lista de aviso.'
+          : '¡Gracias, ' + nombre + '! Tu cita quedó reservada.';
+
+        document.getElementById('receiptSummaryHtml').innerHTML =
+          '<p><strong>Fecha:</strong> ' +
+          escapeHTML(fecha) +
+          '</p>' +
+          '<p><strong>Servicios (' +
+          totalMins +
+          ' min totales):</strong></p>' +
+          '<ul class="list-disc pl-5 space-y-1 text-tintaSuave">' +
+          lines.map(function (l) { return '<li>' + escapeHTML(l) + '</li>'; }).join('') +
+          '</ul>' +
+          '<p class="pt-1"><strong>Total estimado:</strong> <span class="text-vino font-bold">' +
+          formatPesos(totalPesos) +
+          '</span></p>' +
+          '<p><strong>Contacto:</strong> ' +
+          escapeHTML(telefono) +
+          (correo ? ' · ' + escapeHTML(correo) : '') +
+          '</p>' +
+          '<p><strong>Avisos activos:</strong> ' +
+          (channels.length > 0 ? escapeHTML(channels.join(', ')) : 'No solicitados') +
+          '</p>';
+
+        const waMsg = [
+          'Hola Meraki Studio, acabo de agendar mi cita en línea:',
+          'Folio: ' + citaId,
+          'Nombre: ' + nombre,
+          'Fecha: ' + fecha,
+          'Servicios: ' + lines.join(' | '),
+          'Total estimado: ' + formatPesos(totalPesos)
+        ].join('\n');
+
+        document.getElementById('receiptWhatsAppBtn').href =
+          'https://wa.me/526567989207?text=' + encodeURIComponent(waMsg);
+
+        lastReceiptPlain = [
+          'MERAKI STUDIO · COMPROBANTE DE RESERVA',
+          'Av. Benito Juárez 378, Col. Centro, Ciudad Juárez, Chih.',
+          'Tel / WhatsApp: 656 798 9207',
+          '--------------------------------------------------',
+          'Folio: ' + citaId,
+          'Nombre: ' + nombre,
+          'Teléfono: ' + telefono,
+          correo ? 'Correo: ' + correo : '',
+          'Fecha: ' + fecha,
+          'Servicios:',
+          lines.map(function (l) { return '  - ' + l; }).join('\n'),
+          'Duración total: ' + totalMins + ' min',
+          'Total estimado: ' + formatPesos(totalPesos),
+          '--------------------------------------------------'
+        ]
+          .filter(Boolean)
+          .join('\n');
+
+        selectedServiceIds = [];
+        chosenSlotMap = {};
+        updateCartCounters();
+
+        document.getElementById('citadorFormView').classList.add('hidden');
+        document.getElementById('citadorSuccessView').classList.remove('hidden');
+      }
+
+      /* -------------------------------------------------------------------
+         INICIALIZACIÓN Y EVENTOS
+      ------------------------------------------------------------------- */
+      // Menú móvil
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenuDrawer = document.getElementById('mobileMenuDrawer');
+      if (mobileMenuBtn && mobileMenuDrawer) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const open = mobileMenuDrawer.classList.contains('hidden');
+          mobileMenuDrawer.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        });
+        mobileMenuDrawer.querySelectorAll('a, button').forEach(function (el) {
+          el.addEventListener('click', function () {
+            mobileMenuDrawer.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Delegación para botones de abrir catálogo
+      document.addEventListener('click', function (e) {
+        const catBtn = e.target.closest('[data-open-catalog]');
+        if (catBtn) {
+          openCatalogModal(catBtn.getAttribute('data-open-catalog') || 'Todas');
+          return;
+        }
+        const citBtn = e.target.closest('[data-open-citador]');
+        if (citBtn) {
+          openCitadorModal();
+        }
+      });
+
+      // Modal Catálogo 99 servicios
+      document.getElementById('closeCatalogModalBtn').addEventListener('click', closeCatalogModal);
+      document.getElementById('catalogModal').addEventListener('click', function (e) {
+        if (e.target === this) closeCatalogModal();
+      });
+      document.getElementById('catalogSearchInput').addEventListener('input', function (e) {
+        catalogSearchText = e.target.value;
+        renderCatalogModalGrid();
+      });
+      document.getElementById('catalogProceedBookingBtn').addEventListener('click', function () {
+        closeCatalogModal();
+        openCitadorModal();
+      });
+
+      // Modal SEYTÚ & Omnilife
+      document.getElementById('openSeytuModalBtn').addEventListener('click', function () {
+        renderSeytuModal();
+        document.getElementById('seytuCatalogModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+      document.getElementById('closeSeytuModalBtn').addEventListener('click', function () {
+        document.getElementById('seytuCatalogModal').classList.add('hidden');
+        document.body.style.overflow = '';
+      });
+      document.getElementById('seytuCatalogModal').addEventListener('click', function (e) {
+        if (e.target === this) {
+          document.getElementById('seytuCatalogModal').classList.add('hidden');
+          document.body.style.overflow = '';
+        }
+      });
+
+      // Modal Citador
+      const citadorCatSelect = document.getElementById('citadorCategorySelect');
+      citadorCatSelect.innerHTML = CATALOG_CATEGORIES.map(function (c) {
+        return '<option value="' + escapeHTML(c) + '">' + escapeHTML(c) + '</option>';
+      }).join('');
+      citadorCatSelect.addEventListener('change', function (e) {
+        citadorCatFilter = e.target.value;
+        renderCitadorChecklist();
+      });
+
+      document.getElementById('citadorSearchInput').addEventListener('input', function (e) {
+        citadorSearchFilter = e.target.value;
+        renderCitadorChecklist();
+      });
+
+      document.getElementById('clearSelectionBtn').addEventListener('click', function () {
+        selectedServiceIds = [];
+        chosenSlotMap = {};
+        updateCartCounters();
+        renderCitadorChecklist();
+        renderCitadorSlots();
+      });
+
+      document.getElementById('citadorDateInput').addEventListener('change', function () {
+        chosenSlotMap = {};
+        renderCitadorSlots();
+      });
+
+      document.getElementById('waitlistToggleCheck').addEventListener('change', function (e) {
+        document.getElementById('waitlistHourContainer').classList.toggle('hidden', !e.target.checked);
+      });
+
+      ['channelWhatsApp', 'channelEmail', 'channelTelegram'].forEach(function (id) {
+        document.getElementById(id).addEventListener('change', function (e) {
+          if (e.target.checked) {
+            document.getElementById('permitNotifyCheck').checked = true;
+          }
+        });
+      });
+
+      document.getElementById('closeCitadorModalBtn').addEventListener('click', closeCitadorModal);
+      document.getElementById('cancelCitadorModalBtn').addEventListener('click', closeCitadorModal);
+      document.getElementById('citadorModal').addEventListener('click', function (e) {
+        if (e.target === this) closeCitadorModal();
+      });
+      document.getElementById('confirmBookingBtn').addEventListener('click', submitCitadorBooking);
+
+      document.getElementById('downloadReceiptTxtBtn').addEventListener('click', function () {
+        if (!lastReceiptPlain) return;
+        const blob = new Blob([lastReceiptPlain], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Comprobante-Meraki-Studio.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('bookAnotherBtn').addEventListener('click', function () {
+        document.getElementById('clientNotesInput').value = '';
+        document.getElementById('waitlistToggleCheck').checked = false;
+        document.getElementById('waitlistHourContainer').classList.add('hidden');
+        document.getElementById('citadorFormView').classList.remove('hidden');
+        document.getElementById('citadorSuccessView').classList.add('hidden');
+        renderCitadorChecklist();
+        renderCitadorSlots();
+      });
+
+      window.addEventListener('storage', function () {
+        renderMiniposPromotions();
+        renderAcademySection();
+      });
+
+      window.addEventListener('message', function (ev) {
+        if (ev && ev.data && typeof ev.data === 'object') {
+          renderMiniposPromotions();
+          renderAcademySection();
+        }
+      });
+
+      // Arranque inicial
+      initHeroCarousel();
+      renderMiniposPromotions();
+      renderNineSpecialties();
+      renderAcademySection();
+    })();
+  </script>
+</body>
+</html>
