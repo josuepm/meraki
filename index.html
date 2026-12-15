@@ -463,13 +463,22 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-3.5 pt-2">
-            <button
-              type="button"
-              id="openSeytuModalBtn"
-              class="px-6 py-3 rounded-full bg-vino hover:bg-vinoOscuro text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+            <a
+              href="https://josuepm.github.io/seytu/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-6 py-3 rounded-full bg-vino hover:bg-vinoOscuro text-white text-sm font-semibold shadow-sm transition"
             >
               Explorar Catálogo SEYTÚ -&gt;
-            </button>
+            </a>
+            <a
+              href="https://josuepm.github.io/depositoblu/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-6 py-3 rounded-full bg-tinta hover:bg-vino text-white text-sm font-semibold shadow-sm transition"
+            >
+              Explorar Catálogo Omnilife -&gt;
+            </a>
             <a
               href="https://wa.me/526567989207?text=Hola%20Meraki%20Studio%2C%20me%20interesa%20asesor%C3%ADa%20personalizada%20sobre%20cosm%C3%A9tica%20SEYT%C3%9A%20y%20nutrici%C3%B3n%20Omnilife."
               target="_blank"
@@ -2636,22 +2645,7 @@
         openCitadorModal();
       });
 
-      // Modal SEYTÚ & Omnilife
-      document.getElementById('openSeytuModalBtn').addEventListener('click', function () {
-        renderSeytuModal();
-        document.getElementById('seytuCatalogModal').classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-      });
-      document.getElementById('closeSeytuModalBtn').addEventListener('click', function () {
-        document.getElementById('seytuCatalogModal').classList.add('hidden');
-        document.body.style.overflow = '';
-      });
-      document.getElementById('seytuCatalogModal').addEventListener('click', function (e) {
-        if (e.target === this) {
-          document.getElementById('seytuCatalogModal').classList.add('hidden');
-          document.body.style.overflow = '';
-        }
-      });
+
 
       // Modal Citador
       const citadorCatSelect = document.getElementById('citadorCategorySelect');
