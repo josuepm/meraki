@@ -79,7 +79,7 @@
   </script>
 
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -549,6 +549,9 @@
       <!-- Filtros por Categoría -->
       <div id="academyFilterPills" class="mt-9 flex flex-wrap items-center justify-center gap-2"></div>
 
+      <!-- Cursos Presenciales Dinámicos (Sincronizados desde MiniPOS) -->
+      <div id="academyInPersonGrid" class="hidden mt-8 grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
       <!-- Grid con los 13 Programas Digitales de Hotmart -->
       <div id="academyHotmartGrid" class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </div>
@@ -800,54 +803,6 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL DE CATÁLOGO SEYTÚ & NUTRICIÓN OMNILIFE
-  ====================================================================== -->
-  <div
-    id="seytuCatalogModal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="seytuModalTitle"
-    class="hidden fixed inset-0 z-50 bg-tinta/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 flex items-start justify-center"
-  >
-    <div class="bg-crema w-full max-w-5xl rounded-3xl shadow-2xl border border-dorado/50 my-4 sm:my-8 overflow-hidden">
-      <div class="bg-vino text-white px-6 py-5 flex items-center justify-between gap-4">
-        <div>
-          <span class="text-[11px] uppercase tracking-[0.22em] text-doradoSuave font-bold block">
-            DISTRIBUIDORA AUTORIZADA · CIUDAD JUÁREZ
-          </span>
-          <h3 id="seytuModalTitle" class="font-editorial text-2xl sm:text-3xl font-bold mt-0.5">
-            Catálogo SEYTÚ Cosmética &amp; Nutrición Omnilife
-          </h3>
-        </div>
-        <button
-          type="button"
-          id="closeSeytuModalBtn"
-          aria-label="Cerrar catálogo SEYTÚ"
-          class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xl font-bold transition cursor-pointer"
-        >
-          ✕
-        </button>
-      </div>
-
-      <div class="p-5 sm:p-7 space-y-6 max-h-[75vh] overflow-y-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="seytuProductsGrid"></div>
-
-        <div class="p-5 rounded-2xl bg-doradoSuave/80 border border-dorado/40 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p class="text-xs sm:text-sm text-tinta">
-            <strong>¿Buscas un tono, suero o paquete nutricional específico?</strong> Te asesoramos personalmente y verificamos existencia en estudio.
-          </p>
-          <a
-            href="https://wa.me/526567989207?text=Hola%20Meraki%20Studio%2C%20quiero%20cotizar%20productos%20de%20SEYT%C3%9A%20y%20Omnilife."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-5 py-2.5 rounded-full bg-vino hover:bg-vinoOscuro text-white text-xs font-bold shrink-0 transition"
-          >
-            Cotizar por WhatsApp -&gt;
-          </a>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- =====================================================================
@@ -1086,6 +1041,22 @@
           >
             Enviar Confirmación por WhatsApp
           </a>
+          <a
+            id="receiptGCalBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-6 py-3 rounded-full bg-vino hover:bg-vinoOscuro text-white text-sm font-semibold transition"
+          >
+            Guardar en Google Calendar
+          </a>
+          <button
+            type="button"
+            id="receiptShareBtn"
+            class="px-6 py-3 rounded-full bg-dorado/30 border border-dorado hover:bg-dorado/50 text-tinta text-sm font-semibold transition cursor-pointer"
+          >
+            Compartir mi Cita
+          </button>
           <button
             type="button"
             id="downloadReceiptTxtBtn"
@@ -1268,14 +1239,14 @@
         { id: 'mrk-027', category: 'Masajes y Terapias Corporales', name: 'Masaje Reductivo y Moldeador Manual - Paquete 4 Sesiones', duration: 40, price: 2522, area: 'spa', capacity: 1, desc: 'Paquete de 4 sesiones reductivas manuales (3% desc. incluido)' },
         { id: 'mrk-028', category: 'Masajes y Terapias Corporales', name: 'Masaje Reductivo y Moldeador Manual - Paquete 9 Sesiones', duration: 40, price: 5558, area: 'spa', capacity: 1, desc: 'Paquete de 9 sesiones reductivas manuales (5% desc. incluido)' },
         { id: 'mrk-029', category: 'Masajes y Terapias Corporales', name: 'Masaje Reductivo y Moldeador Manual - Paquete 12 Sesiones', duration: 40, price: 7410, area: 'spa', capacity: 1, desc: 'Paquete de 12 sesiones reductivas manuales (5% desc. incluido)' },
-        { id: 'mrk-030', category: 'Masajes y Terapias Corporales', name: 'Drenaje Linfático Manual - 1 Sesión', duration: 60, price: 700, area: 'spa', capacity: 1, desc: 'Estimulación del sistema linfático para desinflamar y eliminar toxinas (1 sesión)' },
-        { id: 'mrk-031', category: 'Masajes y Terapias Corporales', name: 'Drenaje Linfático Manual - Paquete 4 Sesiones', duration: 60, price: 2716, area: 'spa', capacity: 1, desc: 'Paquete de 4 sesiones de drenaje linfático (3% desc. incluido)' },
-        { id: 'mrk-032', category: 'Masajes y Terapias Corporales', name: 'Drenaje Linfático Manual - Paquete 9 Sesiones', duration: 60, price: 5985, area: 'spa', capacity: 1, desc: 'Paquete de 9 sesiones de drenaje linfático (5% desc. incluido)' },
-        { id: 'mrk-033', category: 'Masajes y Terapias Corporales', name: 'Drenaje Linfático Manual - Paquete 12 Sesiones', duration: 60, price: 7980, area: 'spa', capacity: 1, desc: 'Paquete de 12 sesiones de drenaje linfático (5% desc. incluido)' },
-        { id: 'mrk-034', category: 'Masajes y Terapias Corporales', name: 'Maderoterapia Corporal Escultural - 1 Sesión', duration: 60, price: 650, area: 'spa', capacity: 1, desc: 'Técnica holística con instrumentos de madera para tonificar y drenar (1 sesión)' },
-        { id: 'mrk-035', category: 'Masajes y Terapias Corporales', name: 'Maderoterapia Corporal Escultural - Paquete 4 Sesiones', duration: 60, price: 2522, area: 'spa', capacity: 1, desc: 'Paquete de 4 sesiones de maderoterapia corporal (3% desc. incluido)' },
-        { id: 'mrk-036', category: 'Masajes y Terapias Corporales', name: 'Maderoterapia Corporal Escultural - Paquete 9 Sesiones', duration: 60, price: 5558, area: 'spa', capacity: 1, desc: 'Paquete de 9 sesiones de maderoterapia corporal (5% desc. incluido)' },
-        { id: 'mrk-037', category: 'Masajes y Terapias Corporales', name: 'Maderoterapia Corporal Escultural - Paquete 12 Sesiones', duration: 60, price: 7410, area: 'spa', capacity: 1, desc: 'Paquete de 12 sesiones de maderoterapia corporal (5% desc. incluido)' },
+        { id: 'mrk-030', category: 'Masajes y Terapias Corporales', name: 'Drenaje Linfático Manual - 1 Sesión', duration: 40, price: 700, area: 'spa', capacity: 1, desc: 'Estimulación del sistema linfático para desinflamar y eliminar toxinas (1 sesión)' },
+        { id: 'mrk-031', category: 'Masajes y Terapias Corporales', name: 'Drenaje Linfático Manual - Paquete 4 Sesiones', duration: 40, price: 2716, area: 'spa', capacity: 1, desc: 'Paquete de 4 sesiones de drenaje linfático (3% desc. incluido)' },
+        { id: 'mrk-032', category: 'Masajes y Terapias Corporales', name: 'Drenaje Linfático Manual - Paquete 9 Sesiones', duration: 40, price: 5985, area: 'spa', capacity: 1, desc: 'Paquete de 9 sesiones de drenaje linfático (5% desc. incluido)' },
+        { id: 'mrk-033', category: 'Masajes y Terapias Corporales', name: 'Drenaje Linfático Manual - Paquete 12 Sesiones', duration: 40, price: 7980, area: 'spa', capacity: 1, desc: 'Paquete de 12 sesiones de drenaje linfático (5% desc. incluido)' },
+        { id: 'mrk-034', category: 'Masajes y Terapias Corporales', name: 'Maderoterapia Corporal Escultural - 1 Sesión', duration: 40, price: 650, area: 'spa', capacity: 1, desc: 'Técnica holística con instrumentos de madera para tonificar y drenar (1 sesión)' },
+        { id: 'mrk-035', category: 'Masajes y Terapias Corporales', name: 'Maderoterapia Corporal Escultural - Paquete 4 Sesiones', duration: 40, price: 2522, area: 'spa', capacity: 1, desc: 'Paquete de 4 sesiones de maderoterapia corporal (3% desc. incluido)' },
+        { id: 'mrk-036', category: 'Masajes y Terapias Corporales', name: 'Maderoterapia Corporal Escultural - Paquete 9 Sesiones', duration: 40, price: 5558, area: 'spa', capacity: 1, desc: 'Paquete de 9 sesiones de maderoterapia corporal (5% desc. incluido)' },
+        { id: 'mrk-037', category: 'Masajes y Terapias Corporales', name: 'Maderoterapia Corporal Escultural - Paquete 12 Sesiones', duration: 40, price: 7410, area: 'spa', capacity: 1, desc: 'Paquete de 12 sesiones de maderoterapia corporal (5% desc. incluido)' },
         { id: 'mrk-038', category: 'Masajes y Terapias Corporales', name: 'Masaje con Piedras Calientes Volcánicas - 1 Sesión', duration: 40, price: 750, area: 'spa', capacity: 1, desc: 'Termoterapia relajante que alivia la rigidez muscular profunda (1 sesión)' },
         { id: 'mrk-039', category: 'Masajes y Terapias Corporales', name: 'Masaje con Piedras Calientes Volcánicas - Paquete 4 Sesiones', duration: 40, price: 2910, area: 'spa', capacity: 1, desc: 'Paquete de 4 sesiones con piedras calientes (3% desc. incluido)' },
         { id: 'mrk-040', category: 'Masajes y Terapias Corporales', name: 'Masaje con Piedras Calientes Volcánicas - Paquete 9 Sesiones', duration: 40, price: 6413, area: 'spa', capacity: 1, desc: 'Paquete de 9 sesiones con piedras calientes (5% desc. incluido)' },
@@ -1682,72 +1653,6 @@
       }
 
       /* -------------------------------------------------------------------
-         CATÁLOGO SEYTÚ & NUTRICIÓN OMNILIFE (MODAL)
-      ------------------------------------------------------------------- */
-      const SEYTU_OMNILIFE_ITEMS = [
-        {
-          line: 'SEYTÚ Cosmética',
-          name: 'Espuma Limpiadora Facial con Aloe Vera y Moringa',
-          desc: 'Limpieza profunda diaria que remueve impurezas sin resecar la piel.'
-        },
-        {
-          line: 'SEYTÚ Cosmética',
-          name: 'Suero Facial de Hidratación Profunda con Ácido Hialurónico',
-          desc: 'Aporta elasticidad, suavidad y luminosidad inmediata para todo tipo de piel.'
-        },
-        {
-          line: 'SEYTÚ Cosmética',
-          name: 'Maquillaje Líquido UP+ con Colágeno y Ácido Hialurónico',
-          desc: 'Cobertura construible resistente al agua y sudor con acabado natural.'
-        },
-        {
-          line: 'SEYTÚ Cosmética',
-          name: 'Shampoo y Mascarilla Reparadora Capilar con Keratina',
-          desc: 'Fortalece la fibra capilar, controla el frizz y devuelve brillo sedoso.'
-        },
-        {
-          line: 'Omnilife Bienestar',
-          name: 'One C Mix Plus (Glutatión y Vitamina C)',
-          desc: 'Antioxidante celular que apoya defensas y producción natural de colágeno.'
-        },
-        {
-          line: 'Omnilife Bienestar',
-          name: 'Dual C Mix / Colágeno Hidrolizado Bienestar',
-          desc: 'Nutrición enfocada en elasticidad de la piel, cabello fuerte y uñas sanas.'
-        }
-      ];
-
-      function renderSeytuModal() {
-        const grid = document.getElementById('seytuProductsGrid');
-        if (!grid) return;
-        grid.innerHTML = SEYTU_OMNILIFE_ITEMS.map(function (p) {
-          const wa = encodeURIComponent('Hola Meraki Studio, me interesa información sobre: ' + p.name);
-          return (
-            '<div class="bg-[#fffdfb] rounded-2xl p-5 border border-arena shadow-tarjeta flex flex-col justify-between gap-3">' +
-            '<div class="space-y-1.5">' +
-            '<span class="inline-block px-3 py-0.5 rounded-full bg-vinoClaro text-vino text-[11px] font-bold">' +
-            escapeHTML(p.line) +
-            '</span>' +
-            '<h4 class="font-editorial text-xl font-bold text-tinta">' +
-            escapeHTML(p.name) +
-            '</h4>' +
-            '<p class="text-xs text-tintaSuave leading-relaxed">' +
-            escapeHTML(p.desc) +
-            '</p>' +
-            '</div>' +
-            '<div class="pt-2">' +
-            '<a href="https://wa.me/526567989207?text=' +
-            wa +
-            '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-vino hover:underline">' +
-            '<span>Pedir disponibilidad en WhatsApp</span><span>-&gt;</span>' +
-            '</a>' +
-            '</div>' +
-            '</div>'
-          );
-        }).join('');
-      }
-
-      /* -------------------------------------------------------------------
          7. LOS 13 PROGRAMAS DIGITALES DE HOTMART (FORMATO .WEBP)
       ------------------------------------------------------------------- */
       const HOTMART_13_PROGRAMS = [
@@ -1866,13 +1771,82 @@
 
         let pausedIds = [];
         let removedIds = [];
+        let adminHotmart = [];
+        let inPersonList = [];
         try {
           const cfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.ADMIN_CONFIG) || '{}') || {};
           if (Array.isArray(cfg.pausedCourseIds)) pausedIds = cfg.pausedCourseIds;
           if (Array.isArray(cfg.removedCourseIds)) removedIds = cfg.removedCourseIds;
+          if (Array.isArray(cfg.hotmartCourses)) adminHotmart = cfg.hotmartCourses;
+          if (Array.isArray(cfg.inPersonCourses)) inPersonList = cfg.inPersonCourses;
         } catch (e) {}
 
-        const visibleList = HOTMART_13_PROGRAMS.filter(function (p) {
+        const ipGrid = document.getElementById('academyInPersonGrid');
+        if (ipGrid) {
+          const activeIP = inPersonList.filter(function (c) { return c && c.active !== false; });
+          if (activeIP.length > 0) {
+            ipGrid.classList.remove('hidden');
+            ipGrid.innerHTML = activeIP.map(function (c) {
+              const wa = encodeURIComponent('Hola Meraki Studio, me interesa información del curso presencial: ' + (c.title || ''));
+              const imgHtml = c.imageUrl
+                ? '<div class="aspect-[16/9] w-full bg-arena overflow-hidden"><img src="' + escapeHTML(c.imageUrl) + '" alt="' + escapeHTML(c.title || '') + '" class="w-full h-full object-cover" loading="lazy" /></div>'
+                : '';
+              return (
+                '<article class="bg-[#fffdfb] rounded-3xl overflow-hidden border border-dorado/60 shadow-tarjeta flex flex-col justify-between">' +
+                '<div>' + imgHtml +
+                '<div class="p-6 space-y-2">' +
+                '<span class="inline-block px-3 py-1 rounded-full bg-vinoClaro text-vino text-[11px] font-bold uppercase">Curso Presencial Meraki</span>' +
+                '<h3 class="font-editorial text-2xl font-bold text-tinta">' + escapeHTML(c.title || 'Curso Presencial') + '</h3>' +
+                (c.date ? '<p class="text-xs font-bold text-vino">' + escapeHTML(c.date) + '</p>' : '') +
+                '<p class="text-xs sm:text-sm text-tintaSuave leading-relaxed">' + escapeHTML(c.description || '') + '</p>' +
+                '</div></div>' +
+                '<div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">' +
+                (Number(c.priceMXN) > 0 ? '<span class="text-xl font-bold text-tinta">' + formatPesos(c.priceMXN) + '</span>' : '<span></span>') +
+                '<a href="https://wa.me/526567989207?text=' + wa + '" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-tinta hover:bg-vino text-white text-xs font-bold transition">Apartar lugar</a>' +
+                '</div></article>'
+              );
+            }).join('');
+          } else {
+            ipGrid.classList.add('hidden');
+            ipGrid.innerHTML = '';
+          }
+        }
+
+        const baseMap = {};
+        HOTMART_13_PROGRAMS.forEach(function (p) { baseMap[p.id] = p; });
+        let visibleList = HOTMART_13_PROGRAMS.slice();
+        if (adminHotmart.length > 0) {
+          const overrideMap = {};
+          adminHotmart.forEach(function (c) {
+            if (c && c.id) overrideMap[c.id] = c;
+          });
+          visibleList = HOTMART_13_PROGRAMS.map(function (p) {
+            const ov = overrideMap[p.id];
+            if (!ov) return p;
+            return {
+              id: p.id,
+              category: ov.category || p.category,
+              title: ov.title || p.title,
+              desc: ov.description || p.desc,
+              image: ov.imageUrl || p.image,
+              url: ov.url || p.url,
+              active: ov.active !== false
+            };
+          }).filter(function (p) { return p.active !== false; });
+          adminHotmart.forEach(function (c) {
+            if (c && c.id && !baseMap[c.id] && c.active !== false) {
+              visibleList.unshift({
+                id: c.id,
+                category: c.category || 'Especialidad Online',
+                title: c.title || 'Curso Hotmart',
+                desc: c.description || 'Programa digital disponible en Hotmart con acceso inmediato.',
+                image: c.imageUrl || 'https://i.ibb.co/Hv73Kcm/meraki-logo.webp',
+                url: c.url || 'https://hotmart.com'
+              });
+            }
+          });
+        }
+        visibleList = visibleList.filter(function (p) {
           return !pausedIds.includes(p.id) && !removedIds.includes(p.id);
         });
 
@@ -1974,7 +1948,8 @@
                   title: p.titulo || p.title || 'Promoción Meraki',
                   tag: p.etiqueta || 'Promoción',
                   description: p.descripcion || p.description || '',
-                  price: Number(p.precio || p.price || 0)
+                  price: Number(p.precio || p.price || 0),
+                  imageUrl: p.imagen || p.imageUrl || ''
                 });
               }
             });
@@ -1994,8 +1969,11 @@
 
         grid.innerHTML = offers
           .map(function (off) {
+            const promoImg = off.imageUrl || off.imagen || '';
             return (
-              '<article class="bg-[#fffdfb] rounded-3xl p-6 border border-dorado/50 shadow-tarjeta flex flex-col justify-between gap-4">' +
+              '<article class="bg-[#fffdfb] rounded-3xl overflow-hidden border border-dorado/50 shadow-tarjeta flex flex-col justify-between">' +
+              (promoImg ? '<div class="aspect-[16/9] w-full bg-arena overflow-hidden"><img src="' + escapeHTML(promoImg) + '" alt="' + escapeHTML(off.title || 'Promoción Meraki') + '" class="w-full h-full object-cover" loading="lazy" /></div>' : '') +
+              '<div class="p-6 flex flex-col justify-between gap-4 flex-1">' +
               '<div class="space-y-2">' +
               '<span class="inline-block px-3 py-1 rounded-full bg-vinoClaro text-vino text-[11px] font-bold uppercase">' +
               escapeHTML(off.tag || 'Especial Meraki') +
@@ -2014,6 +1992,7 @@
               '<button type="button" data-open-citador class="px-4 py-2 rounded-full bg-vino hover:bg-vinoOscuro text-white text-xs font-bold transition cursor-pointer">' +
               'Agendar' +
               '</button>' +
+              '</div>' +
               '</div>' +
               '</article>'
             );
@@ -2570,6 +2549,52 @@
 
         document.getElementById('receiptWhatsAppBtn').href =
           'https://wa.me/526567989207?text=' + encodeURIComponent(waMsg);
+
+        let webUrl = 'https://josuepm.github.io/meraki/';
+        try {
+          const cfgShare = JSON.parse(localStorage.getItem(STORAGE_KEYS.ADMIN_CONFIG) || '{}') || {};
+          if (cfgShare.publicWebUrl) webUrl = cfgShare.publicWebUrl;
+        } catch (e) {}
+
+        const firstStart = (serviciosDetalle[0] && serviciosDetalle[0].hora_inicio) || '10:00';
+        const sParts = firstStart.split(':').map(Number);
+        const startMins = (sParts[0] || 10) * 60 + (sParts[1] || 0);
+        const endMins = startMins + (totalMins || 60);
+        const pad2 = function (n) { return String(n).padStart(2, '0'); };
+        const dClean = fecha.replace(/-/g, '');
+        const gStart = dClean + 'T' + pad2(Math.floor(startMins / 60)) + pad2(startMins % 60) + '00';
+        const gEnd = dClean + 'T' + pad2(Math.floor(endMins / 60) % 24) + pad2(endMins % 60) + '00';
+        const gcalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+          '&text=' + encodeURIComponent('Cita Meraki Studio') +
+          '&dates=' + gStart + '/' + gEnd +
+          '&details=' + encodeURIComponent('Folio: ' + citaId + '\n' + lines.join('\n') + '\nWeb: ' + webUrl) +
+          '&location=' + encodeURIComponent('Av. Benito Juárez 378, Col. Centro, Ciudad Juárez, Chih.');
+        const gcalBtn = document.getElementById('receiptGCalBtn');
+        if (gcalBtn) gcalBtn.href = gcalUrl;
+
+        const shareBtn = document.getElementById('receiptShareBtn');
+        if (shareBtn) {
+          shareBtn.onclick = function () {
+            const firstSrv = (serviciosDetalle[0] && serviciosDetalle[0].nombre) ? serviciosDetalle[0].nombre.toLowerCase() : 'tratamiento';
+            const shareText = '¡Voy a hacerme mi ' + firstSrv + ' en Meraki Studio! Agenda tu cita aquí: ' + webUrl;
+            const markCopied = function (msg) {
+              const prev = shareBtn.textContent;
+              shareBtn.textContent = msg || '¡Enlace copiado!';
+              setTimeout(function () { shareBtn.textContent = prev; }, 2600);
+            };
+            if (navigator.share) {
+              navigator.share({ title: 'Meraki Studio', text: shareText, url: webUrl }).catch(function () {});
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(shareText).then(function () {
+                markCopied('¡Texto copiado para redes!');
+              }).catch(function () {
+                markCopied('Listo para compartir');
+              });
+            } else {
+              markCopied('Copia tu comprobante arriba');
+            }
+          };
+        }
 
         lastReceiptPlain = [
           'MERAKI STUDIO · COMPROBANTE DE RESERVA',
