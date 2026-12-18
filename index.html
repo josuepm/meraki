@@ -1931,20 +1931,39 @@
         if (!section || !grid) return;
 
         let offers = [];
+        const seenOfferKeys = new Set();
+        const addUniqueOffer = function (o) {
+          if (!o) return;
+          const normTitle = String(o.title || '').trim().toLowerCase();
+          const normPrice = Number(o.price || 0);
+          const idKey = o.id ? 'id:' + String(o.id).trim() : '';
+          const contentKey = 'c:' + normTitle + '|' + normPrice;
+          if ((idKey && seenOfferKeys.has(idKey)) || (normTitle && seenOfferKeys.has(contentKey))) return;
+          if (idKey) seenOfferKeys.add(idKey);
+          if (normTitle) seenOfferKeys.add(contentKey);
+          offers.push(o);
+        };
         try {
           const cfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.ADMIN_CONFIG) || '{}') || {};
+          const pausedIds = new Set();
           if (Array.isArray(cfg.offers)) {
             cfg.offers.forEach(function (o) {
-              if (o && o.active !== false && !o.paused && !o.removed) {
-                offers.push(o);
+              if (!o) return;
+              if (o.active === false || o.paused || o.removed) {
+                if (o.id) pausedIds.add(String(o.id).trim());
+                return;
               }
+              addUniqueOffer(o);
             });
           }
           const pubs = JSON.parse(localStorage.getItem(STORAGE_KEYS.PUBLICACIONES) || '[]') || [];
           if (Array.isArray(pubs)) {
             pubs.forEach(function (p) {
               if (p && String(p.estado || 'ACTIVO').toUpperCase() === 'ACTIVO') {
-                offers.push({
+                const pid = p.id ? String(p.id).trim() : '';
+                if (pid && pausedIds.has(pid)) return;
+                addUniqueOffer({
+                  id: p.id || '',
                   title: p.titulo || p.title || 'Promoción Meraki',
                   tag: p.etiqueta || 'Promoción',
                   description: p.descripcion || p.description || '',
