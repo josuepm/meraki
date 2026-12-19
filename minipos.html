@@ -3696,10 +3696,16 @@ Redes: @merakistudiojrz`;
     };
 
     window.addEventListener('DOMContentLoaded', () => {
+      if ((state.config.webappUrl || '').includes('AKfycbxJJj6jUZXIcmMoV4Rj-xYYuxFDMaTDJD6s7_w0lp3A-HGbMMnl7zTzNSaoK8AfTm5gYg')) {
+        state.config.webappUrl = DEFAULT_APPS_SCRIPT;
+        saveState(state, true);
+      }
       enforcePromoExpirations();
       if (currentUser) pullFromIndex();
       render();
       loadFromGoogle(true);
+      setInterval(() => { if (!document.hidden && !document.querySelector('input:focus, textarea:focus, select:focus')) loadFromGoogle(true); }, 45000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) loadFromGoogle(true); });
     });
   })();
   </script>

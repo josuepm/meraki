@@ -2793,7 +2793,11 @@
       // Carga automática en la nube desde Google Sheets (visible en cualquier PC o celular)
       async function loadCloudPublicData() {
         const DEFAULT_SCRIPT = 'https://script.google.com/macros/s/AKfycbwSsKTrN9hgXe5Gau9BchcMWUfY__-KBKeS53eaCg33j5PyoZyM56nm4ooFQfFQ6Ibc2w/exec';
-        const scriptUrl = (localStorage.getItem(STORAGE_KEYS.APPS_SCRIPT_URL) || DEFAULT_SCRIPT).trim();
+        let scriptUrl = (localStorage.getItem(STORAGE_KEYS.APPS_SCRIPT_URL) || DEFAULT_SCRIPT).trim();
+        if (scriptUrl.indexOf('AKfycbxJJj6jUZXIcmMoV4Rj-xYYuxFDMaTDJD6s7_w0lp3A-HGbMMnl7zTzNSaoK8AfTm5gYg') !== -1) {
+          scriptUrl = DEFAULT_SCRIPT;
+          localStorage.setItem(STORAGE_KEYS.APPS_SCRIPT_URL, DEFAULT_SCRIPT);
+        }
         if (!scriptUrl) return;
         try {
           const sep = scriptUrl.includes('?') ? '&' : '?';
@@ -2824,6 +2828,10 @@
       renderNineSpecialties();
       renderAcademySection();
       loadCloudPublicData();
+      setInterval(loadCloudPublicData, 30000);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) loadCloudPublicData();
+      });
     })();
   </script>
 </body>
