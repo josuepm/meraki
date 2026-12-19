@@ -1932,8 +1932,14 @@
 
         let offers = [];
         const seenOfferKeys = new Set();
+        const todayIso = (function () {
+          const d = new Date();
+          return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        })();
         const addUniqueOffer = function (o) {
           if (!o) return;
+          const exp = o.expiresAt || o.vence || '';
+          if (exp && todayIso > exp) return;
           const normTitle = String(o.title || '').trim().toLowerCase();
           const normPrice = Number(o.price || 0);
           const idKey = o.id ? 'id:' + String(o.id).trim() : '';
@@ -1968,6 +1974,9 @@
                   tag: p.etiqueta || 'Promoción',
                   description: p.descripcion || p.description || '',
                   price: Number(p.precio || p.price || 0),
+                  originalPrice: Number(p.precioOriginal || p.originalPrice || 0),
+                  expiresAt: p.vence || p.expiresAt || '',
+                  serviceNames: Array.isArray(p.servicios) ? p.servicios : (Array.isArray(p.serviceNames) ? p.serviceNames : []),
                   imageUrl: p.imagen || p.imageUrl || ''
                 });
               }
@@ -1994,9 +2003,12 @@
               (promoImg ? '<div class="aspect-[16/9] w-full bg-arena overflow-hidden"><img src="' + escapeHTML(promoImg) + '" alt="' + escapeHTML(off.title || 'Promoción Meraki') + '" class="w-full h-full object-cover" loading="lazy" /></div>' : '') +
               '<div class="p-6 flex flex-col justify-between gap-4 flex-1">' +
               '<div class="space-y-2">' +
+              '<div class="flex flex-wrap items-center gap-1.5">' +
               '<span class="inline-block px-3 py-1 rounded-full bg-vinoClaro text-vino text-[11px] font-bold uppercase">' +
               escapeHTML(off.tag || 'Especial Meraki') +
               '</span>' +
+              ((off.expiresAt || off.vence) ? '<span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">Válida hasta ' + escapeHTML(off.expiresAt || off.vence) + '</span>' : '') +
+              '</div>' +
               '<h3 class="font-editorial text-2xl font-bold text-tinta">' +
               escapeHTML(off.title) +
               '</h3>' +
@@ -2006,7 +2018,12 @@
               '</div>' +
               '<div class="pt-3 border-t border-arena flex items-center justify-between">' +
               (Number(off.price) > 0
-                ? '<span class="text-xl font-bold text-vino">' + formatPesos(off.price) + '</span>'
+                ? '<div class="flex items-baseline gap-2">' +
+                  ((Number(off.originalPrice || off.precioOriginal || 0) > Number(off.price))
+                    ? '<span class="text-sm line-through text-tintaSuave">' + formatPesos(off.originalPrice || off.precioOriginal) + '</span>'
+                    : '') +
+                  '<span class="text-xl font-bold text-vino">' + formatPesos(off.price) + '</span>' +
+                  '</div>'
                 : '<span class="text-xs font-bold text-vino">Meraki Studio</span>') +
               '<button type="button" data-open-citador class="px-4 py-2 rounded-full bg-vino hover:bg-vinoOscuro text-white text-xs font-bold transition cursor-pointer">' +
               'Agendar' +
@@ -2512,7 +2529,7 @@
         }
 
         // Enviar a Apps Script si está configurado
-        const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxJJj6jUZXIcmMoV4Rj-xYYuxFDMaTDJD6s7_w0lp3A-HGbMMnl7zTzNSaoK8AfTm5gYg/exec';
+        const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwSsKTrN9hgXe5Gau9BchcMWUfY__-KBKeS53eaCg33j5PyoZyM56nm4ooFQfFQ6Ibc2w/exec';
         const scriptUrl = (localStorage.getItem(STORAGE_KEYS.APPS_SCRIPT_URL) || DEFAULT_APPS_SCRIPT_URL).trim();
         if (scriptUrl) {
           try {
@@ -2773,11 +2790,40 @@
         }
       });
 
+      // Carga automática en la nube desde Google Sheets (visible en cualquier PC o celular)
+      async function loadCloudPublicData() {
+        const DEFAULT_SCRIPT = 'https://script.google.com/macros/s/AKfycbwSsKTrN9hgXe5Gau9BchcMWUfY__-KBKeS53eaCg33j5PyoZyM56nm4ooFQfFQ6Ibc2w/exec';
+        const scriptUrl = (localStorage.getItem(STORAGE_KEYS.APPS_SCRIPT_URL) || DEFAULT_SCRIPT).trim();
+        if (!scriptUrl) return;
+        try {
+          const sep = scriptUrl.includes('?') ? '&' : '?';
+          const res = await fetch(scriptUrl + sep + 'action=getPublic&t=' + Date.now());
+          if (!res.ok) return;
+          const payload = await res.json();
+          if (!payload || !payload.ok || !payload.data) return;
+          const d = payload.data;
+          localStorage.setItem(STORAGE_KEYS.ADMIN_CONFIG, JSON.stringify({
+            offers: Array.isArray(d.offers) ? d.offers : [],
+            pausedCourseIds: Array.isArray(d.pausedCourseIds) ? d.pausedCourseIds : [],
+            removedCourseIds: [],
+            hotmartCourses: Array.isArray(d.hotmartCourses) ? d.hotmartCourses : [],
+            inPersonCourses: Array.isArray(d.inPersonCourses) ? d.inPersonCourses : [],
+            publicWebUrl: d.publicWebUrl || 'https://marquezstudio.github.io/meraki/'
+          }));
+          if (Array.isArray(d.pubs)) {
+            localStorage.setItem(STORAGE_KEYS.PUBLICACIONES, JSON.stringify(d.pubs));
+          }
+          renderMiniposPromotions();
+          renderAcademySection();
+        } catch (e) {}
+      }
+
       // Arranque inicial
       initHeroCarousel();
       renderMiniposPromotions();
       renderNineSpecialties();
       renderAcademySection();
+      loadCloudPublicData();
     })();
   </script>
 </body>

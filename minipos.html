@@ -93,7 +93,7 @@
   (function () {
     'use strict';
 
-    const DEFAULT_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbxJJj6jUZXIcmMoV4Rj-xYYuxFDMaTDJD6s7_w0lp3A-HGbMMnl7zTzNSaoK8AfTm5gYg/exec';
+    const DEFAULT_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbwSsKTrN9hgXe5Gau9BchcMWUfY__-KBKeS53eaCg33j5PyoZyM56nm4ooFQfFQ6Ibc2w/exec';
     const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1SCF2mKE1kHjIxoAnGRytKce6TlKF3yC0CXUyaBXcX2w/edit?usp=sharing';
 
     const KEYS = {
@@ -721,14 +721,25 @@
           };
         }
       } catch (e) {}
-      const f = createInitialState(env); saveState(f); return f;
+      const f = createInitialState(env); saveState(f, true); return f;
     }
 
-    function saveState(st = state) {
+    var isPullingCloud = false;
+    var cloudSyncTimer = null;
+    function scheduleCloudSync() {
+      if (isPullingCloud) return;
+      if (typeof window.syncWithGoogle !== 'function') return;
+      clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(() => { window.syncWithGoogle(true); }, 1500);
+    }
+
+    function saveState(st = state, skipCloud = false) {
+      if (!skipCloud && !isPullingCloud) st.updatedAt = new Date().toISOString();
       const k = st.env === 'LIVE' ? KEYS.LIVE : KEYS.DEMO;
       const m = st.env === 'LIVE' ? KEYS.MIRROR_LIVE : KEYS.MIRROR_DEMO;
       const j = JSON.stringify(st);
       try { localStorage.setItem(k, j); localStorage.setItem(m, j); pushToIndex(st); } catch (e) {}
+      if (!skipCloud && !isPullingCloud) scheduleCloudSync();
     }
 
     function loadSession() {
@@ -749,12 +760,21 @@
     function pushToIndex(st = state) {
       try {
         localStorage.setItem(INDEX_KEYS.SCRIPT_URL, st.config.webappUrl || DEFAULT_APPS_SCRIPT);
-        const pubs = (st.webPromos || []).filter(p => p.active !== false).map(p => ({
-          id: p.id, titulo: p.title, etiqueta: p.tag || 'Especial', descripcion: p.description || '', precio: Number(p.price || 0), imagen: p.imageUrl || '', estado: 'ACTIVO'
+        const today = todayStr();
+        const isValidPromo = p => p && p.active !== false && (!p.expiresAt || today <= p.expiresAt);
+        const pubs = (st.webPromos || []).filter(isValidPromo).map(p => ({
+          id: p.id, titulo: p.title, etiqueta: p.tag || 'Especial', descripcion: p.description || '', precio: Number(p.price || 0),
+          precioOriginal: Number(p.originalPrice || 0), imagen: p.imageUrl || '', vence: p.expiresAt || '',
+          tipo: p.promoType || 'free', servicios: p.serviceNames || [], estado: 'ACTIVO'
         }));
         localStorage.setItem(INDEX_KEYS.PUBS, JSON.stringify(pubs));
         localStorage.setItem(INDEX_KEYS.ADMIN_CFG, JSON.stringify({
-          offers: (st.webPromos || []).map(p => ({ id:p.id, title:p.title, tag:p.tag, description:p.description, price:Number(p.price||0), imageUrl:p.imageUrl||'', active:p.active!==false })),
+          offers: (st.webPromos || []).map(p => ({
+            id:p.id, title:p.title, tag:p.tag, description:p.description, price:Number(p.price||0),
+            originalPrice:Number(p.originalPrice||0), imageUrl:p.imageUrl||'', expiresAt:p.expiresAt||'',
+            durationDays:Number(p.durationDays||0), promoType:p.promoType||'free',
+            serviceIds:p.serviceIds||[], serviceNames:p.serviceNames||[], active:isValidPromo(p)
+          })),
           pausedCourseIds: st.pausedCourseIds || [],
           removedCourseIds: [],
           hotmartCourses: st.hotmartCourses || [],
@@ -866,34 +886,107 @@
       } else { showToast('PIN incorrecto', 'error'); }
     };
 
-    // GOOGLE APPS SCRIPT SYNC
+    // GOOGLE APPS SCRIPT SYNC (LECTURA Y ESCRITURA EN LA NUBE)
     window.syncWithGoogle = async (silent = false) => {
       const url = (state.config.webappUrl || DEFAULT_APPS_SCRIPT).trim();
       if (!url) return;
       const btn = document.getElementById('header-sync-btn');
-      if (btn) btn.textContent = '☁️ Sincronizando...';
+      if (btn) btn.textContent = '☁️ Subiendo...';
+      const nowIso = new Date().toISOString();
+      state.updatedAt = nowIso;
+      const promos = state.webPromos || [];
+      const publicConfig = {
+        environment: activeEnv,
+        updatedAt: nowIso,
+        publicWebUrl: state.config.publicWebUrl || DEFAULT_PUBLIC_WEB,
+        offers: promos.map(p => ({
+          id:p.id, title:p.title, tag:p.tag, description:p.description, price:Number(p.price||0),
+          originalPrice:Number(p.originalPrice||0), imageUrl:p.imageUrl||'', expiresAt:p.expiresAt||'',
+          durationDays:Number(p.durationDays||0), promoType:p.promoType||'free',
+          serviceIds:p.serviceIds||[], serviceNames:p.serviceNames||[], active:p.active!==false && (!p.expiresAt || todayStr() <= p.expiresAt)
+        })),
+        pubs: promos.filter(p => p.active !== false && (!p.expiresAt || todayStr() <= p.expiresAt)).map(p => ({
+          id:p.id, titulo:p.title, etiqueta:p.tag||'Especial', descripcion:p.description||'', precio:Number(p.price||0),
+          precioOriginal:Number(p.originalPrice||0), imagen:p.imageUrl||'', vence:p.expiresAt||'',
+          tipo:p.promoType||'free', servicios:p.serviceNames||[], estado:'ACTIVO'
+        })),
+        pausedCourseIds: state.pausedCourseIds || [],
+        hotmartCourses: state.hotmartCourses || [],
+        inPersonCourses: state.inPersonCourses || []
+      };
       try {
         await fetch(url, {
           method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            action: 'syncAll', environment: activeEnv, mirrorSheetId: state.config.mirrorSheetUrl || '',
-            exportedAt: new Date().toISOString(),
+            action: 'syncAll',
+            environment: activeEnv,
+            mirrorSheetId: state.config.mirrorSheetUrl || '',
+            exportedAt: nowIso,
+            publicConfig,
+            cloudState: state,
             tables: {
-              Meraki: state.services.filter(s => s.brand === 'Meraki'),
-              Omnilife: state.services.filter(s => s.brand === 'Omnilife'),
-              Seytu: state.services.filter(s => s.brand === 'Seytú'),
               Ventas_SAT: state.sales, Asistencia: state.attendance, Citas: state.appointments,
-              Clientas_CRM: state.clients, Publicaciones_Web: state.webPromos, Referidos: state.referrals
+              Clientas_CRM: state.clients, Publicaciones_Web: promos, Referidos: state.referrals
             }
           })
         });
         state.lastSyncAt = `${todayStr()} ${nowTime()}`;
-        saveState();
+        saveState(state, true);
         if (btn) btn.textContent = `☁️ Sync ${nowTime()}`;
-        if (!silent) showToast('☁️ Sincronizado con Google Apps Script / Sheets');
+        if (!silent) showToast('☁️ Guardado en Google Sheets (visible en todos tus equipos)');
       } catch {
         if (btn) btn.textContent = '☁️ Modo Local';
         if (!silent) showToast('Guardado local; sin respuesta de red', 'warn');
+      }
+    };
+
+    window.loadFromGoogle = async (silent = false) => {
+      const url = (state.config.webappUrl || DEFAULT_APPS_SCRIPT).trim();
+      if (!url) return;
+      const btn = document.getElementById('header-sync-btn');
+      if (btn) btn.textContent = '☁️ Cargando...';
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}action=getAll&t=${Date.now()}`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!data || !data.ok || !data.state) {
+          if (btn) btn.textContent = '☁️ Sync Google';
+          if (!silent) showToast(data?.message || 'Aún no hay respaldo en la nube', 'warn');
+          return;
+        }
+        const cloudUpdated = data.updatedAt || data.state.updatedAt || '';
+        const localUpdated = state.updatedAt || '';
+        const shouldApply = !silent || !localUpdated || (cloudUpdated && cloudUpdated > localUpdated);
+        if (shouldApply) {
+          isPullingCloud = true;
+          const targetEnv = (data.environment === 'LIVE' || data.environment === 'DEMO') ? data.environment : (data.state.env || activeEnv);
+          activeEnv = targetEnv;
+          localStorage.setItem(KEYS.ENV, activeEnv);
+          const base = createInitialState(targetEnv);
+          state = {
+            ...base,
+            ...data.state,
+            env: targetEnv,
+            config: { ...base.config, ...(data.state.config || {}) },
+            agencyAccount: { ...base.agencyAccount, ...(data.state.agencyAccount || {}) }
+          };
+          state.updatedAt = cloudUpdated || new Date().toISOString();
+          state.lastSyncAt = `${todayStr()} ${nowTime()}`;
+          saveState(state, true);
+          if (currentUser) {
+            currentUser = state.employees.find(e => e.id === currentUser.id && e.active) || state.employees.find(e => e.pin === currentUser.pin && e.active) || null;
+            saveSession(currentUser);
+          }
+          isPullingCloud = false;
+          render();
+          if (!silent) showToast(`☁️ Datos descargados (${targetEnv === 'LIVE' ? 'EN VIVO' : 'DEMO'})`);
+        }
+        if (btn) btn.textContent = `☁️ Sync ${nowTime()}`;
+      } catch {
+        isPullingCloud = false;
+        if (btn) btn.textContent = '☁️ Sync Google';
+        if (!silent) showToast('No se pudo leer Google Sheets (revisa doGet / permisos)', 'warn');
       }
     };
 
@@ -927,7 +1020,7 @@
       state = loadState(activeEnv);
       posCart = []; posCoupon = null; posAptId = null;
       if (currentUser) { currentUser = state.employees.find(e => e.pin === currentUser.pin && e.active) || null; saveSession(currentUser); }
-      closeModal(); showToast(`Entorno: ${target}`); render();
+      closeModal(); showToast(`Entorno: ${target} (sincronizando...)`); render(); syncWithGoogle(true);
     };
 
     // LOGIN
@@ -1659,18 +1752,134 @@ Redes: @merakistudiojrz`;
     window.togSrv = id => { const s = state.services.find(x => x.id === id); if (s) { s.active = !s.active; saveState(); render(); } };
     window.adjStock = (id, d) => { if (state.inventory[id]) { state.inventory[id].stock = Math.max(0, (state.inventory[id].stock || 0) + d); saveState(); render(); } };
     window.resCoupon = (id, st) => { const r = state.couponRequests.find(x => x.id === id); if (r) { r.status = st; saveState(); render(); } };
+    let promoDraftMode = 'service';
+    function isPromoExpired(p) { return !!(p && p.expiresAt && todayStr() > p.expiresAt); }
+    function promoDaysLeft(p) {
+      if (!p || !p.expiresAt) return null;
+      const a = new Date(todayStr() + 'T00:00:00');
+      const b = new Date(p.expiresAt + 'T00:00:00');
+      return Math.round((b - a) / 86400000);
+    }
+    function enforcePromoExpirations() {
+      let changed = false;
+      (state.webPromos || []).forEach(p => {
+        if (isPromoExpired(p) && p.active !== false) { p.active = false; p.expired = true; changed = true; }
+      });
+      if (changed) saveState();
+    }
+    function getActivePromos() {
+      enforcePromoExpirations();
+      return (state.webPromos || []).filter(p => p.active !== false && !isPromoExpired(p));
+    }
+    window.setPromoDraftMode = mode => { promoDraftMode = mode; render(); };
+    window.syncPromoDraftPreview = () => {
+      const info = document.getElementById('wp-orig-info');
+      const tInp = document.getElementById('wp-t');
+      if (promoDraftMode === 'service') {
+        const sid = document.getElementById('wp-srv1')?.value || '';
+        const srv = state.services.find(s => s.id === sid);
+        if (info) info.textContent = srv ? `Precio regular: ${fmtMXN(srv.priceMXN)} (NO se modifica en catálogo)` : 'Selecciona un servicio de Meraki';
+        if (srv && tInp && !tInp.dataset.edited) tInp.value = `Oferta: ${srv.name}`;
+      } else if (promoDraftMode === 'bundle') {
+        const ids = ['wp-srv1','wp-srv2','wp-srv3'].map(id => document.getElementById(id)?.value).filter(Boolean);
+        const unique = [...new Set(ids)].map(id => state.services.find(s => s.id === id)).filter(Boolean);
+        const sum = unique.reduce((a, s) => a + Number(s.priceMXN || 0), 0);
+        if (info) info.textContent = unique.length ? `Suma regular (${unique.length} servicios): ${fmtMXN(sum)} (NO se modifican precios)` : 'Selecciona 2 o 3 servicios para armar el paquete';
+        if (unique.length >= 2 && tInp && !tInp.dataset.edited) tInp.value = `Paquete: ${unique.map(s => s.name.split(' - ')[0]).join(' + ')}`;
+      }
+    };
     window.addPromo = e => {
       e.preventDefault();
       if (state.webPromos.length >= 5) return showToast('Máximo 5 promociones en index.html', 'warn');
+      let serviceIds = [], serviceNames = [], originalPrice = 0;
+      if (promoDraftMode === 'service') {
+        const sid = document.getElementById('wp-srv1')?.value || '';
+        const srv = state.services.find(s => s.id === sid);
+        if (!srv) return showToast('Selecciona un servicio de Meraki', 'warn');
+        serviceIds = [srv.id]; serviceNames = [srv.name]; originalPrice = Number(srv.priceMXN || 0);
+      } else if (promoDraftMode === 'bundle') {
+        const ids = ['wp-srv1','wp-srv2','wp-srv3'].map(id => document.getElementById(id)?.value).filter(Boolean);
+        const unique = [...new Set(ids)].map(id => state.services.find(s => s.id === id)).filter(Boolean);
+        if (unique.length < 2) return showToast('Elige al menos 2 servicios para el paquete', 'warn');
+        serviceIds = unique.map(s => s.id);
+        serviceNames = unique.map(s => s.name);
+        originalPrice = unique.reduce((a, s) => a + Number(s.priceMXN || 0), 0);
+      }
+      const days = Math.max(0, parseInt(document.getElementById('wp-days')?.value || '0', 10) || 0);
+      const expiresAt = days > 0 ? addDays(todayStr(), days) : '';
+      const priceVal = parseFloat(document.getElementById('wp-p').value) || 0;
+      const titleVal = (document.getElementById('wp-t').value || '').trim() || (serviceNames.length ? serviceNames.join(' + ') : 'Promoción Meraki');
       state.webPromos.push({
-        id:'PUB-'+Date.now(), title:document.getElementById('wp-t').value.trim(), tag:document.getElementById('wp-g').value.trim()||'Promo',
-        description:document.getElementById('wp-d').value.trim(), price:parseFloat(document.getElementById('wp-p').value)||0,
-        imageUrl:document.getElementById('wp-img')?.value.trim()||'', active:true
+        id: 'PUB-' + Date.now(),
+        title: titleVal,
+        tag: document.getElementById('wp-g').value.trim() || (promoDraftMode === 'bundle' ? 'Paquete Especial' : days > 0 ? `Oferta ${days} días` : 'Especial'),
+        price: priceVal,
+        originalPrice,
+        promoType: promoDraftMode,
+        serviceIds,
+        serviceNames,
+        durationDays: days,
+        expiresAt,
+        imageUrl: (document.getElementById('wp-img')?.value || '').trim(),
+        description: document.getElementById('wp-d').value.trim() || (serviceNames.length ? `Incluye: ${serviceNames.join(' + ')}.` : ''),
+        active: true,
+        expired: false
       });
-      saveState(); showToast('Publicada en index.html'); render();
+      saveState(); showToast('Oferta publicada en index.html y visible en Caja'); render();
     };
-    window.togPromo = id => { const p = state.webPromos.find(x => x.id === id); if (p) { p.active = !p.active; saveState(); render(); } };
+    window.togPromo = id => {
+      const p = state.webPromos.find(x => x.id === id);
+      if (!p) return;
+      if (!p.active && isPromoExpired(p)) { return openReactivatePromoModal(id); }
+      p.active = !p.active;
+      saveState(); render();
+    };
+    window.openReactivatePromoModal = id => {
+      const p = state.webPromos.find(x => x.id === id);
+      if (!p) return;
+      openModal(`
+        <h3 class="font-editorial text-2xl font-bold text-tinta mb-2">Reactivar Oferta</h3>
+        <p class="text-xs text-tintaSuave mb-3"><b>${esc(p.title)}</b> venció el ${esc(p.expiresAt || '')}. Asigna los nuevos días de vigencia para volver a publicarla en <b>index.html</b> y <b>Caja</b>.</p>
+        <form onsubmit="confirmReactivatePromo(event,'${p.id}')" class="space-y-3 text-xs">
+          <div><label class="block font-bold mb-1">Nueva duración (días, 0 = sin vencimiento)</label><input type="number" id="rp-days" min="0" max="365" value="${p.durationDays || 15}" required class="w-full px-3 py-2.5 rounded-xl border border-arena bg-crema font-bold" /></div>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-cremaSuave font-bold cursor-pointer">Cancelar</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-bosque text-white font-extrabold cursor-pointer">Iniciar de nuevo</button>
+          </div>
+        </form>
+      `);
+    };
+    window.confirmReactivatePromo = (e, id) => {
+      e.preventDefault();
+      const p = state.webPromos.find(x => x.id === id);
+      if (!p) return;
+      const days = Math.max(0, parseInt(document.getElementById('rp-days').value || '0', 10) || 0);
+      p.durationDays = days;
+      p.expiresAt = days > 0 ? addDays(todayStr(), days) : '';
+      p.active = true;
+      p.expired = false;
+      saveState(); closeModal(); showToast('Oferta reactivada y publicada'); render();
+    };
     window.delPromo = id => { state.webPromos = state.webPromos.filter(x => x.id !== id); saveState(); render(); };
+    window.addPosPromo = promoId => {
+      const p = getActivePromos().find(x => x.id === promoId);
+      if (!p) return showToast('Esta oferta ya venció o no está activa', 'warn');
+      const key = 'PROMO_' + p.id;
+      const ex = posCart.find(c => c.cartKey === key);
+      if (ex) ex.qty += 1;
+      else posCart.push({
+        cartKey: key,
+        serviceId: (p.serviceIds && p.serviceIds[0]) || p.id,
+        name: `[OFERTA] ${p.title}`,
+        brand: 'Meraki',
+        qty: 1,
+        unitPriceMXN: Number(p.price || 0),
+        originalPriceMXN: Number(p.originalPrice || 0),
+        specialistId: state.employees.find(e => empHasRole(e, 'SPECIALIST') && e.active)?.id || null
+      });
+      showToast(`Oferta aplicada: ${p.title} (${fmtMXN(p.price)})`);
+      render();
+    };
     window.togCourse = id => {
       const p = state.pausedCourseIds || [];
       state.pausedCourseIds = p.includes(id) ? p.filter(x => x !== id) : [...p, id];
@@ -2276,6 +2485,23 @@ Redes: @merakistudiojrz`;
                 </div>
               ` : ''}
 
+              ${(() => {
+                const actPromos = getActivePromos().filter(p => p.price > 0);
+                if (!actPromos.length) return '';
+                return `<div class="bg-amber-50/90 rounded-3xl p-4 border border-amber-300 shadow-tarjeta space-y-2">
+                  <div class="flex justify-between items-center"><b class="text-xs uppercase tracking-wider text-amber-900">🔥 Ofertas Vigentes (1 clic para cobrar con precio oferta)</b><span class="text-[10px] font-bold text-amber-800">${actPromos.length} activa${actPromos.length===1?'':'s'}</span></div>
+                  <div class="flex gap-2 overflow-x-auto pb-1">
+                    ${actPromos.map(p => {
+                      const dl = promoDaysLeft(p);
+                      return `<button type="button" onclick="addPosPromo('${p.id}')" class="min-w-[205px] text-left p-3 rounded-2xl bg-white border border-amber-300 hover:border-vino cursor-pointer shrink-0">
+                        <div class="flex justify-between items-center text-[10px] font-bold text-amber-800"><span>${p.promoType==='bundle'?'PAQUETE':'OFERTA'}</span><span>${dl!==null?(dl===0?'Hoy vence':`${dl}d`):'Vigente'}</span></div>
+                        <div class="font-bold text-xs text-tinta truncate mt-0.5">${esc(p.title)}</div>
+                        <div class="flex items-center gap-1.5 mt-1">${p.originalPrice>p.price?`<span class="text-[10px] line-through text-tintaSuave">${fmtMXN(p.originalPrice)}</span>`:''}<span class="text-sm font-extrabold text-vino">${fmtMXN(p.price)}</span></div>
+                      </button>`;
+                    }).join('')}
+                  </div>
+                </div>`;
+              })()}
               <div class="bg-[#fffdfb] rounded-3xl p-5 border border-arena shadow-tarjeta space-y-4">
                 <div class="flex flex-wrap justify-between gap-2">
                   <div class="flex flex-wrap gap-1.5">
@@ -2295,6 +2521,10 @@ Redes: @merakistudiojrz`;
                           ${s.unitLabel ? `<div class="text-[10px] text-tintaSuave">${esc(s.unitLabel)}</div>` : ''}
                         </div>
                         <div class="flex gap-1.5 pt-1">
+                          ${(() => {
+                            const spOffer = getActivePromos().find(p => p.promoType === 'service' && (p.serviceIds || []).includes(s.id) && p.price > 0);
+                            return spOffer ? `<button type="button" onclick="addPosPromo('${spOffer.id}')" class="py-1.5 px-2.5 rounded-xl bg-amber-100 border border-amber-400 text-amber-900 font-extrabold cursor-pointer">OFERTA ${fmtMXN(spOffer.price)}</button>` : '';
+                          })()}
                           <button type="button" onclick="addPosItem('${s.id}',false)" class="flex-1 py-1.5 px-2 rounded-xl bg-vino hover:bg-vinoOscuro text-white font-bold cursor-pointer">${s.brand==='Omnilife'?`Unidad ${fmtMXN(s.priceMXN)}`:fmtMXN(s.priceMXN)}</button>
                           ${s.brand==='Omnilife'&&s.boxPriceMXN ? `<button type="button" onclick="addPosItem('${s.id}',true)" class="py-1.5 px-2.5 rounded-xl bg-white border border-dorado font-extrabold cursor-pointer">Caja ${fmtMXN(s.boxPriceMXN)}</button>` : ''}
                         </div>
@@ -2532,21 +2762,62 @@ Redes: @merakistudiojrz`;
         const reqs = state.couponRequests.filter(r => r.status === 'PENDING');
         body = `<div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs"><div class="space-y-2"><b>Solicitudes de Caja</b>${!reqs.length?'<p class="text-tintaSuave">Sin pendientes.</p>':reqs.map(r=>`<div class="p-3 rounded-2xl bg-doradoSuave border border-dorado flex justify-between items-center"><span><b>${r.code}</b> · ${esc(r.clientName)}</span><div class="flex gap-1"><button type="button" onclick="resCoupon('${r.id}','APPROVED')" class="px-2.5 py-1 rounded bg-bosque text-white font-bold cursor-pointer">OK</button><button type="button" onclick="resCoupon('${r.id}','REJECTED')" class="px-2.5 py-1 rounded bg-vino text-white font-bold cursor-pointer">X</button></div></div>`).join('')}</div><div class="space-y-2"><b>Red Aliados</b>${state.referrals.map(f=>`<div class="p-3 rounded-2xl bg-crema border border-arena flex justify-between"><span><b>${esc(f.name)}</b> (${esc(f.niche)})</span><b>${f.count} ref</b></div>`).join('')}</div></div>`;
       } else if (mgrSubTab === 'web') {
+        enforcePromoExpirations();
         const ipList = state.inPersonCourses || [];
+        const merakiSrvs = state.services.filter(s => s.brand === 'Meraki' && s.active);
+        const srvOpts = merakiSrvs.map(s => `<option value="${s.id}">${esc(s.name)} — ${fmtMXN(s.priceMXN)}</option>`).join('');
         body = `
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs">
             <div class="space-y-3">
               <b class="text-sm block">Promociones en Ofertas (${state.webPromos.length}/5)</b>
-              ${state.webPromos.map(p=>`<div class="p-3 rounded-2xl bg-crema border border-arena flex justify-between items-center gap-2">
+              ${state.webPromos.map(p=>{
+                const exp = isPromoExpired(p);
+                const dLeft = promoDaysLeft(p);
+                const badge = exp
+                  ? '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold text-[10px]">Vencida (pausada)</span>'
+                  : (dLeft !== null ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px]">⏳ ${dLeft===0?'Último día':`Quedan ${dLeft} día${dLeft===1?'':'s'}`}</span>` : '');
+                return `<div class="p-3 rounded-2xl bg-crema border ${exp?'border-rose-300 opacity-85':'border-arena'} flex justify-between items-center gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
                   ${p.imageUrl?`<img src="${esc(p.imageUrl)}" onerror="this.style.display='none'" class="w-11 h-11 rounded-xl object-cover border border-arena shrink-0" />`:''}
-                  <div class="min-w-0"><b class="block truncate">${esc(p.title)}</b><span class="text-tintaSuave">${p.price>0?fmtMXN(p.price):''} ${p.tag?'· '+esc(p.tag):''}</span></div>
+                  <div class="min-w-0">
+                    <b class="block truncate">${esc(p.title)}</b>
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-tintaSuave">
+                      ${p.originalPrice>0 && p.originalPrice>p.price ? `<span class="line-through">${fmtMXN(p.originalPrice)}</span>` : ''}
+                      ${p.price>0?`<b class="text-vino">${fmtMXN(p.price)}</b>`:''}
+                      ${p.tag?`<span>· ${esc(p.tag)}</span>`:''}
+                      ${badge}
+                    </div>
+                  </div>
                 </div>
-                <div class="flex gap-1 shrink-0"><button type="button" onclick="togPromo('${p.id}')" class="px-2 py-1 rounded font-bold cursor-pointer ${p.active?'bg-emerald-100 text-bosqueOscuro':'bg-arena'}">${p.active?'Visible':'Oculta'}</button><button type="button" onclick="delPromo('${p.id}')" class="px-2 py-1 rounded bg-vinoClaro text-vino font-bold cursor-pointer">✕</button></div>
-              </div>`).join('')}
-              <form onsubmit="addPromo(event)" class="p-3 rounded-2xl bg-cremaSuave border border-arena space-y-2">
-                <input type="text" id="wp-t" required placeholder="Título promoción" class="w-full px-3 py-2 rounded-xl border bg-white" />
-                <div class="grid grid-cols-2 gap-2"><input type="text" id="wp-g" placeholder="Etiqueta" class="px-3 py-2 rounded-xl border bg-white" /><input type="number" id="wp-p" placeholder="Precio MXN (0 = sin precio)" class="px-3 py-2 rounded-xl border bg-white" /></div>
+                <div class="flex gap-1 shrink-0">
+                  ${exp ? `<button type="button" onclick="openReactivatePromoModal('${p.id}')" class="px-2 py-1 rounded bg-bosque text-white font-bold cursor-pointer">Reactivar</button>` : `<button type="button" onclick="togPromo('${p.id}')" class="px-2 py-1 rounded font-bold cursor-pointer ${p.active?'bg-emerald-100 text-bosqueOscuro':'bg-arena'}">${p.active?'Visible':'Pausada'}</button>`}
+                  <button type="button" onclick="delPromo('${p.id}')" class="px-2 py-1 rounded bg-vinoClaro text-vino font-bold cursor-pointer">✕</button>
+                </div>
+              </div>`;}).join('')}
+              <form onsubmit="addPromo(event)" class="p-3.5 rounded-2xl bg-cremaSuave border border-arena space-y-2.5">
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="setPromoDraftMode('service')" class="flex-1 py-1.5 rounded-xl font-bold cursor-pointer ${promoDraftMode==='service'?'bg-tinta text-white':'bg-white border border-arena text-tinta'}">Servicio en oferta</button>
+                  <button type="button" onclick="setPromoDraftMode('bundle')" class="flex-1 py-1.5 rounded-xl font-bold cursor-pointer ${promoDraftMode==='bundle'?'bg-tinta text-white':'bg-white border border-arena text-tinta'}">Paquete combo</button>
+                  <button type="button" onclick="setPromoDraftMode('free')" class="flex-1 py-1.5 rounded-xl font-bold cursor-pointer ${promoDraftMode==='free'?'bg-tinta text-white':'bg-white border border-arena text-tinta'}">Libre</button>
+                </div>
+                ${promoDraftMode === 'service' ? `
+                  <select id="wp-srv1" onchange="syncPromoDraftPreview()" class="w-full px-3 py-2 rounded-xl border bg-white font-semibold"><option value="">-- Elige servicio de Meraki --</option>${srvOpts}</select>
+                  <div id="wp-orig-info" class="text-[11px] font-bold text-vino">Selecciona un servicio de Meraki (no cambia su precio original).</div>
+                ` : promoDraftMode === 'bundle' ? `
+                  <div class="space-y-1.5">
+                    <select id="wp-srv1" onchange="syncPromoDraftPreview()" class="w-full px-3 py-2 rounded-xl border bg-white font-semibold"><option value="">-- Servicio 1 (requerido) --</option>${srvOpts}</select>
+                    <select id="wp-srv2" onchange="syncPromoDraftPreview()" class="w-full px-3 py-2 rounded-xl border bg-white font-semibold"><option value="">-- Servicio 2 (requerido) --</option>${srvOpts}</select>
+                    <select id="wp-srv3" onchange="syncPromoDraftPreview()" class="w-full px-3 py-2 rounded-xl border bg-white font-semibold"><option value="">-- Servicio 3 (opcional) --</option>${srvOpts}</select>
+                  </div>
+                  <div id="wp-orig-info" class="text-[11px] font-bold text-vino">Selecciona 2 o 3 servicios para armar el paquete.</div>
+                ` : ''}
+                <input type="text" id="wp-t" oninput="this.dataset.edited='1'" required placeholder="Título promoción" class="w-full px-3 py-2 rounded-xl border bg-white" />
+                <div class="grid grid-cols-3 gap-2">
+                  <input type="number" step="0.01" min="0" id="wp-p" placeholder="Precio oferta $" class="px-3 py-2 rounded-xl border bg-white font-bold" />
+                  <input type="number" min="0" max="365" id="wp-days" value="15" placeholder="Días vigencia" class="px-3 py-2 rounded-xl border bg-white font-bold" />
+                  <input type="text" id="wp-g" placeholder="Etiqueta" class="px-3 py-2 rounded-xl border bg-white" />
+                </div>
+                <p class="text-[10px] text-tintaSuave">Duración en días (ej. <b>15</b>). Al llegar a 0 se pausa sola y desaparece de <b>index.html</b> y <b>Caja</b>. Pon <b>0</b> si no vence.</p>
                 <input type="url" id="wp-img" placeholder="Enlace de imagen (URL opcional)" class="w-full px-3 py-2 rounded-xl border bg-white" />
                 <input type="text" id="wp-d" placeholder="Descripción..." class="w-full px-3 py-2 rounded-xl border bg-white" />
                 <button type="submit" class="w-full py-2 rounded-xl bg-vino text-white font-bold cursor-pointer">Publicar Oferta</button>
@@ -2811,7 +3082,7 @@ Redes: @merakistudiojrz`;
                 <div><label class="block font-bold mb-1">Enlace WebApp Apps Script (/exec)</label><input type="url" id="cfg-wa" value="${esc(state.config.webappUrl||DEFAULT_APPS_SCRIPT)}" class="w-full px-3.5 py-2.5 rounded-xl border border-arena bg-crema font-mono text-[11px]" /></div>
                 <div><label class="block font-bold mb-1">Enlace Google Sheet Principal</label><input type="url" id="cfg-sh" value="${esc(state.config.mainSheetUrl||DEFAULT_SHEET_URL)}" class="w-full px-3.5 py-2.5 rounded-xl border border-arena bg-crema font-mono text-[11px]" /></div>
                 <div><label class="block font-bold mb-1">ID / URL Hoja Espejo (Opcional)</label><input type="text" id="cfg-mr" value="${esc(state.config.mirrorSheetUrl||'')}" placeholder="Pega enlace o ID..." class="w-full px-3.5 py-2.5 rounded-xl border border-arena bg-crema font-mono text-[11px]" /></div>
-                <button type="submit" class="px-5 py-2.5 rounded-xl bg-bosque hover:bg-bosqueOscuro text-white font-extrabold cursor-pointer">☁️ Guardar y Sincronizar</button>
+                <div class="flex flex-wrap gap-2"><button type="submit" class="px-5 py-2.5 rounded-xl bg-bosque hover:bg-bosqueOscuro text-white font-extrabold cursor-pointer">☁️ Guardar y Subir</button><button type="button" onclick="loadFromGoogle(false)" class="px-5 py-2.5 rounded-xl bg-cremaSuave border border-arena text-tinta font-extrabold cursor-pointer">↓ Bajar de Google</button></div>
               </form>
             </div>
 
@@ -3425,8 +3696,10 @@ Redes: @merakistudiojrz`;
     };
 
     window.addEventListener('DOMContentLoaded', () => {
+      enforcePromoExpirations();
       if (currentUser) pullFromIndex();
       render();
+      loadFromGoogle(true);
     });
   })();
   </script>
